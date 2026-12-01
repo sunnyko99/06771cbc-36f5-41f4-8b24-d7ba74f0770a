@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杰出 AI 設計師</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday, calm and premium: a designer's studio, not a tech demo
+   IDEA   a material sample board: the room picture is the board, choices are swatches
+   PICTURE the drawn living room, before/after slider, restyled by every answer
+   COLOUR white ground, deep studio green #2f3d37, brass #a8823f accent, sage tint panels
+   TYPE   Noto Serif TC for titles + Noto Sans TC for text
+   LAYOUT laptop: picture left 60%, AI guide panel right; phone: picture, then guide */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1c2420,#e9ece9);--mute:light-dark(#5d6762,#a3ada8);--green:light-dark(#2f3d37,#9fc2b0);--deep:#2f3d37;--brass:light-dark(#a8823f,#d0ab66);--tint:light-dark(#eef2ee,#1c2420);--line:light-dark(#d9dfda,#2e3833);--card:light-dark(#ffffff,#18201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#f2f4f1}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:60px}
+.logo{font-family:"Noto Serif TC",serif;font-weight:700;font-size:19px;margin-right:auto;cursor:pointer;background:none;border:0;color:inherit;padding:8px 0}
+.logo small{font:500 12px "Noto Sans TC";opacity:.7;margin-left:8px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#dfe6e1;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
+nav button.on,nav button:hover{background:rgba(255,255,255,.1);color:#fff}
+nav .who{border:1px solid rgba(255,255,255,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--green);background:var(--green);color:var(--bg);font-weight:500;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.brass{background:var(--brass);border-color:var(--brass);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--brass);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--green)}
+.chip:hover{border-color:var(--green)}
+.chip.on{background:var(--green);color:var(--bg);border-color:var(--green)}
+.chip:disabled{color:var(--mute);cursor:not-allowed;border-style:dashed}
+.band{padding-block:clamp(28px,4vw,64px)}
+.hero{display:grid;gap:24px}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero-top p{color:var(--mute);font-size:17px;max-width:34em}
+.cmp{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#ddd;--x:50%;user-select:none}
+.cmp>div{position:absolute;inset:0}
+.hero .cmp{aspect-ratio:auto;height:clamp(260px,46vw,520px)}
+.cmp svg,.cmp img{width:100%;height:100%;display:block;object-fit:cover}
+.cmp .a{clip-path:inset(0 0 0 var(--x))}
+.cmp .h{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);pointer-events:none}
+.cmp .h::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tag{position:absolute;top:12px;padding:3px 10px;border-radius:999px;background:rgba(20,26,23,.72);color:#fff;font-size:13px;pointer-events:none}
+.tag.l{left:12px}.tag.r{right:12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:28px}
+.steps b{display:block;font-family:"Noto Serif TC";font-size:19px;margin-bottom:4px}
+.steps p{color:var(--mute)}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.sc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);cursor:pointer;text-align:left;padding:0;position:relative}
+.sc svg{display:block;width:100%;aspect-ratio:16/10}
+.sc div{padding:10px 14px}
+.sc b{display:block}.sc span{color:var(--mute);font-size:14px}
+.sc.on{outline:3px solid var(--green);outline-offset:-3px}
+.sc i{position:absolute;top:8px;left:8px;font-style:normal;background:var(--brass);color:#fff;font-size:13px;padding:2px 9px;border-radius:999px}
+.styles{gap:24px}
+.sc2{display:grid;align-content:start;gap:10px;text-align:left;padding:20px;border:1px solid var(--line);border-radius:20px;background:var(--card);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.sc2:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.sc2 h3{font-size:22px;margin-top:8px}
+.sc2 p{color:var(--mute);font-size:16px}
+.board{position:relative;aspect-ratio:3/2;border-radius:16px;padding:14px;display:grid;grid-template-columns:24% minmax(0,1fr);gap:14px;align-items:center}
+.pill{position:absolute;top:10px;left:12px;background:#fff;color:#333;font-size:11px;padding:2px 9px;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.sw{display:grid;gap:7px;padding-top:18px}
+.sw i{display:block;height:clamp(16px,2.4vw,28px);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.ph{height:88%;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.ph svg{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:reduce){.sc2{transition:none}}
+.tint{background:var(--tint)}
+.vers{border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;background:var(--card)}
+.vh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.vh .row{margin-left:auto}
+.vlist{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.vt{flex:none;width:136px;scroll-snap-align:start;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:0 0 6px;cursor:pointer;text-align:left;overflow:hidden}
+.vt svg{display:block;width:100%;aspect-ratio:16/10}
+.vt span{display:block;padding:4px 8px 0;font-weight:700;font-size:14px}
+.vt span i{font-style:normal;font-weight:500;font-size:12px;color:var(--brass);margin-left:4px}
+.vt small{display:block;padding:0 8px;font-size:12.5px;color:var(--mute)}
+.vt.on{border-color:var(--brass)}
+.vt.pk{border-color:var(--green)}
+.cmpbar{display:flex;flex-wrap:wrap;gap:12px}
+.cmpbar .fl{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.cmpbar select{min-height:40px;max-width:260px}
+.diff{width:100%;border-collapse:collapse;font-size:14px}
+.diff th,.diff td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.diff thead th{color:var(--mute);font-weight:500}
+.diff tbody th{font-weight:500;color:var(--mute);width:7em}
+.diff tr.df td{background:color-mix(in srgb,var(--brass) 10%,transparent);font-weight:700}
+.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.tabs{display:flex;gap:8px}
+.planbox{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fbfaf7}
+.planbox svg{display:block;width:100%;height:auto}
+.pn{margin:8px 0 6px;padding-left:20px}
+.pn li{margin:3px 0}
+footer{background:var(--deep);color:#dfe6e1;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;padding-block:28px}
+.studio{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+.stage{position:sticky;top:76px;display:grid;gap:10px}
+.note{font-size:13px;color:var(--mute)}
+.six{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;font-size:13px;line-height:1.3}
+.six li{border-top:4px solid var(--line);padding-top:6px;color:var(--mute)}
+.six li b{display:block;font-weight:500}
+.six li small{display:block;font-size:12px}
+.six li.done{border-color:var(--green);color:var(--ink)}
+.six li.now{border-color:var(--brass);color:var(--ink);font-weight:700}
+.six li.later{border-top-style:dashed}
+@media(max-width:420px){.six{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}}
+.prog{display:flex;gap:6px}.prog span{flex:1;height:4px;border-radius:4px;background:var(--line)}.prog span.on{background:var(--brass)}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px;display:grid;gap:16px}
+.ai{display:flex;gap:10px;align-items:flex-start}
+.ai .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--deep);color:#e8d3a6;display:grid;place-items:center;font:700 14px "Noto Serif TC"}
+.ai .msg{background:var(--tint);padding:12px 14px;border-radius:4px 14px 14px 14px}
+.me{justify-self:end;background:var(--green);color:var(--bg);padding:8px 14px;border-radius:14px 4px 14px 14px;max-width:85%}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mini .sc div{padding:8px 10px;font-size:14px}
+.know{border-top:1px solid var(--line);padding-top:14px}
+.know h3{font:500 14px "Noto Sans TC";color:var(--mute);margin-bottom:8px}
+.kt{display:flex;flex-wrap:wrap;gap:6px}
+.kt span{font-size:14px;padding:3px 10px;border-radius:6px;background:var(--tint);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.up{position:relative;overflow:hidden}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.spin{display:flex;align-items:center;gap:12px;color:var(--mute)}
+.spin::before{content:"";width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brass);animation:r 0.8s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+.gen-veil{position:absolute;inset:0;background:rgba(255,255,255,.35);backdrop-filter:blur(3px);display:grid;place-items:center}
+.quota{font-size:14px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:20px}
+.gc{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.gc svg{display:block;width:100%;aspect-ratio:16/10}
+.gc .m{padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gc .m b{margin-right:auto}
+.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair svg{width:100%;display:block;border-radius:10px;aspect-ratio:16/10}
+form.f{display:grid;gap:16px;max-width:560px}
+.fl{display:grid;gap:6px}
+.fl label{font-weight:500}
+input[type=text],input[type=tel],select,textarea{min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;width:100%}
+textarea{min-height:96px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.ck input{width:20px;height:20px;margin-top:3px;flex:none}
+.err{color:#c23b2a;font-size:14px}
+.ok{border:1px solid var(--green);border-radius:14px;padding:24px;display:grid;gap:10px;max-width:560px;background:var(--tint)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,20,18,.55);display:grid;place-items:center;padding:16px}
+.dlg{background:var(--bg);border-radius:16px;max-width:460px;width:100%;padding:24px;display:grid;gap:16px;max-height:calc(100% - 32px);overflow:auto}
+.dlg .x{justify-self:end;background:none;border:0;font-size:15px;color:var(--mute);cursor:pointer;min-height:44px;padding:0 8px}
+.sso{display:grid;gap:10px}
+.sso .btn{width:100%}
+.line{background:#06c755;border-color:#06c755;color:#fff}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:32px;text-align:center;display:grid;gap:12px;justify-items:center;color:var(--mute)}
+@media(max-width:900px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}.studio{grid-template-columns:minmax(0,1fr)}.stage{position:static}}
+@media(max-width:560px){.styles{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:700px){.hero-top{grid-template-columns:minmax(0,1fr)}.styles{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.spin::before{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><button class="logo" data-a="go:home">杰出 AI 設計師<small>新成屋客廳 · 測試版</small></button><nav id="nav"></nav></div></header>
+<main id="main"></main>
+<footer><div class="wrap"><span>杰出美學科技 × Shinspire</span><span>第一版開放：新成屋客廳</span><span>原型示意：生成圖為程式繪製的風格示意，不是真實 AI 產出；資料只存在這個頁面，重新整理就會清空。</span></div></footer>
+<div id="modal"></div>
+<script>
+{
+const STY={
+modern:{n:'現代簡約',d:'俐落線條、灰白基調',wall:'#ecebe7',ceil:'#e0dfda',floor:'#d3d1cc',fl:'tile',fline:'#bdbab3',sofa:'#8d9196',sofaD:'#797d82',cush:['#c9c6bf','#3a3d40'],acc:'#2c2d2f',rug:['#bcb8b0','#a9adb0'],feat:'panel',featC:'#dad8d3',lamp:'arc',frame:'#2c2d2f'},
+japandi:{n:'日式侘寂',d:'淺木、米白、低矮家具',wall:'#e8e0d4',ceil:'#dcd2c3',floor:'#c9a67b',fl:'plank',fline:'#b08c60',sofa:'#d6cbbb',sofaD:'#c3b7a4',cush:['#8c7a62','#efe9df'],acc:'#7a6248',rug:['#cfc2ac','#bdb39f'],feat:'slats',featC:'#b8946a',lamp:'paper',frame:'#7a6248'},
+nordic:{n:'北歐',d:'明亮、淺藍與芥末黃',wall:'#f3f1ec',ceil:'#e8e5de',floor:'#e0cba8',fl:'plank',fline:'#c8af87',sofa:'#9db1b8',sofaD:'#899ea5',cush:['#e2b34d','#f4efe6'],acc:'#c9a27a',rug:['#e8e3da','#d4dade'],feat:'shelves',featC:'#f3f1ec',lamp:'tripod',frame:'#d8c3a0'},
+hotel:{n:'輕奢飯店',d:'大理石、絨布、黃銅線條',wall:'#d8cec3',ceil:'#cdc2b6',floor:'#6d5848',fl:'plank',fline:'#5a4739',sofa:'#3f4c48',sofaD:'#333f3b',cush:['#b8955a','#ddd3c7'],acc:'#b8955a',rug:['#a89c8d','#8f877c'],feat:'marble',featC:'#ece7e1',lamp:'brass',frame:'#b8955a'},
+deco:{n:'新裝飾藝術',d:'深綠、拱形、扇形與黃銅',wall:'#2f3d37',ceil:'#26322d',floor:'#8a6a4f',fl:'herring',fline:'#6c513c',sofa:'#cbb89c',sofaD:'#b6a385',cush:['#2f3d37','#b8955a'],acc:'#b8955a',rug:['#5b4a3c','#46524b'],feat:'arch',featC:'#24302a',lamp:'globe',frame:'#b8955a'},
+natural:{n:'自然療癒',d:'溫潤木質與植栽',wall:'#e5e1d2',ceil:'#d9d4c3',floor:'#b48a5e',fl:'plank',fline:'#98714d',sofa:'#e6dccb',sofaD:'#d4c8b3',cush:['#6f7f5a','#c79a6b'],acc:'#6f7f5a',rug:['#d7ccb6','#c6bea6'],feat:'slats',featC:'#a9825b',lamp:'paper',frame:'#6f7f5a',plants:3}};
+const META={
+nordic:{en:'Scandinavian',g:['#efe4d6','#a9bfd0'],sw:[['#f4f1ea'],['#efe3c8'],['#d9b98a','wood'],['#b7aa9a'],['#a9bfd0']],t:'明亮牆面、淺色木材、輕盈布料，留白多。適合坪數不大、想讓客廳看起來更開闊明亮的新成屋。'},
+japandi:{en:'Japandi',g:['#efe5d6','#9fac8f'],sw:[['#f1ece3'],['#b8895a','wood'],['#a89a8a'],['#3d3a37'],['#8f9f84']],t:'柔和中性色、低矮家具、溫潤木質與紙燈，安靜的極簡。想要沉穩又不冰冷時最常選。'},
+modern:{en:'Modern',g:['#ede7df','#1f2a3a'],sw:[['#ffffff'],['#e3e3e1'],['#a9a6a1'],['#3b3d40'],['#141414']],t:'俐落線條、灰白黑的收斂色調、乾淨的面材。好整理，適合喜歡簡單、不想要太多裝飾的人。'},
+hotel:{en:'Hotel Luxe',g:['#efe6da','#3f4c48'],sw:[['#ece7e1','marble'],['#d8cec3'],['#b8955a'],['#3f4c48'],['#6d5848','wood']],t:'大理石電視牆、絨布沙發、黃銅細線與間接照明，回家像走進飯店大廳。適合重視質感的家。'},
+deco:{en:'Neo Art Deco',g:['#e9dcc4','#2f3d37'],sw:[['#2f3d37'],['#cbb89c'],['#b8955a'],['#8a6a4f','herring'],['#f3e6c8']],t:'深綠牆面、拱形與扇形圖案、黃銅與人字拼地板，經典又有個性。適合想讓客廳成為焦點的人。'},
+natural:{en:'Biophilic',g:['#ece4d2','#7d8c68'],sw:[['#e5e1d2'],['#b48a5e','wood'],['#e6dccb'],['#c79a6b'],['#6f7f5a']],t:'溫潤木質、亞麻布料與大量植栽，讓客廳像有陽光的小綠洲。適合喜歡在家放鬆、會養植物的人。'}};
+const swatch=([c,k])=>`<i style="background:${k==='wood'?`repeating-linear-gradient(100deg,${c} 0 7px,color-mix(in srgb,${c} 82%,#000) 7px 9px,${c} 9px 15px)`:k==='marble'?`linear-gradient(125deg,${c} 0 30%,#fff 42%,${c} 55%,#cdc4b8 70%,${c})`:k==='herring'?`repeating-linear-gradient(45deg,${c} 0 6px,color-mix(in srgb,${c} 80%,#000) 6px 7px),${c}`:c}"></i>`;
+const board=k=>`<div class="board" style="background:linear-gradient(135deg,${META[k].g[0]} 30%,${META[k].g[1]})"><span class="pill">${META[k].en}</span><div class="sw">${META[k].sw.map(swatch).join('')}</div><div class="ph">${room(k,null,5).replace('viewBox="0 0 800 500"','viewBox="190 70 580 410"')}</div></div>`;
+const EMPTY={wall:'#f1f0ec',ceil:'#e6e5e0',floor:'#cfcac2',fl:'tile',fline:'#bbb6ad',frame:'#e9e8e4'};
+const FEEL={'明亮簡潔':['nordic','modern','japandi'],'有質感的飯店風':['hotel','deco','modern'],'我不確定':[]};
+const TONE={'明亮':['#ffffff',.14],'溫暖':['#ffa64d',.09],'沉穩':['#0f1d17',.18]};
+const FU=[['沙發顏色你覺得？',['再深一點','剛好','再淺一點']],['客廳最常拿來做什麼？',['看電視','陪小孩玩','在家工作','招待朋友']],['家裡東西多嗎？',['很多，要大量收納','普通','越少越好']],['家裡有小孩或寵物嗎？',['有小孩','有寵物','都有','都沒有']],['燈光想要？',['明亮好做事','溫暖有氣氛','都要，可切換']]];
+const PQ=[['屋況','house',['新成屋','中古屋','老屋']],['室內坪數','size',['20 坪以下','20–30 坪','30–40 坪','40 坪以上']],['裝修預算','budget',['100 萬以下','101–150 萬','151–200 萬','201–250 萬','250 萬以上','還不確定']],['交屋時間','movein',['已交屋','半年內','半年到一年','一年以上']]];
+const S={view:'home',step:'room',photo:null,feel:null,unsure:null,styles:[],tone:null,gens:[],cur:null,busy:false,user:null,profile:{},answers:[],fu:0,pending:null,modal:null,pq:0,err:'',cmp:[],booked:null,bookErr:''};
+let uid=0;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+function room(k,tone,seed,empty){
+  const s=empty?EMPTY:STY[k];let r=(seed||1)*7919%2147483647||1;const rnd=()=>(r=r*16807%2147483647)/2147483647;const u='g'+(++uid);
+  let o=`<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${empty?'客廳現況':s.n+'客廳風格示意'}"><defs><linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f0"/><stop offset="1" stop-color="#eef6f6"/></linearGradient><radialGradient id="${u}l"><stop offset="0" stop-color="#fff6dc" stop-opacity=".7"/><stop offset="1" stop-color="#fff6dc" stop-opacity="0"/></radialGradient></defs>`;
+  o+=`<rect width="800" height="340" fill="${s.wall}"/><rect width="800" height="26" fill="${s.ceil}"/><rect y="340" width="800" height="160" fill="${s.floor}"/>`;
+  if(s.fl==='tile'){for(let x=-400;x<=1200;x+=110)o+=`<line x1="${400+(x-400)*.45}" y1="340" x2="${x}" y2="500" stroke="${s.fline}" stroke-width="1.2"/>`;for(const y of[362,392,436])o+=`<line x1="0" y1="${y}" x2="800" y2="${y}" stroke="${s.fline}" stroke-width="1.2"/>`;}
+  if(s.fl==='plank'){[352,368,388,412,440,472].forEach((y,i)=>{o+=`<line x1="0" y1="${y}" x2="800" y2="${y}" stroke="${s.fline}" stroke-width="1"/>`;for(let x=(i*97)%180;x<800;x+=180+i*12)o+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+(i<5?[16,20,24,28,32][i]:28)}" stroke="${s.fline}"/>`;});}
+  if(s.fl==='herring'){for(let y=346;y<500;y+=22)for(let x=-20;x<820;x+=40)o+=`<polyline points="${x},${y+11} ${x+20},${y} ${x+40},${y+11}" fill="none" stroke="${s.fline}" stroke-width="1.4"/>`;}
+  o+=`<rect y="334" width="800" height="7" fill="${s.fline}"/>`;
+  o+=`<rect x="582" y="64" width="178" height="262" fill="${s.frame}"/><rect x="592" y="74" width="158" height="242" fill="url(#${u}s)"/><path d="M592 250 Q640 226 690 238 T750 230 V316 H592Z" fill="#9fc3a2" opacity=".55"/><line x1="671" y1="74" x2="671" y2="316" stroke="${s.frame}" stroke-width="6"/>`;
+  if(empty){o+=`<rect x="96" y="118" width="96" height="216" fill="#e4e1da" stroke="#cfcbc3" stroke-width="3"/><circle cx="178" cy="232" r="4" fill="#9a958c"/><rect x="226" y="214" width="16" height="24" rx="2" fill="#fafaf8" stroke="#d2cfc8"/><rect x="40" y="312" width="22" height="14" rx="2" fill="#fafaf8" stroke="#d2cfc8"/><rect x="300" y="44" width="40" height="40" rx="20" fill="#fafaf8" stroke="#dcdad4"/><rect x="380" y="150" width="90" height="26" rx="6" fill="#fafaf8" stroke="#d8d6d0"/><text x="400" y="470" font-size="15" fill="#8d887f" font-family="sans-serif">現況照片（樣品空間）</text></svg>`;return o;}
+  o+=`<rect x="562" y="40" width="26" height="296" fill="${s.cush[1]}" opacity=".85"/><rect x="756" y="40" width="26" height="296" fill="${s.cush[1]}" opacity=".85"/>`;
+  const F=s.feat;
+  if(F==='panel')o+=`<rect x="40" y="26" width="270" height="308" fill="${s.featC}"/><rect x="52" y="38" width="246" height="284" fill="none" stroke="${s.acc}" stroke-width="2"/>`;
+  if(F==='slats'){o+=`<rect x="40" y="26" width="270" height="308" fill="${s.featC}"/>`;for(let x=46;x<306;x+=15)o+=`<rect x="${x}" y="26" width="8" height="308" fill="#000" opacity=".12"/>`;}
+  if(F==='marble'){o+=`<rect x="40" y="26" width="270" height="308" fill="${s.featC}"/>`;for(let i=0;i<7;i++){const x=40+rnd()*270;o+=`<path d="M${x} 26 C${x+40*rnd()-20} 120 ${x+60*rnd()-30} 220 ${x+50*rnd()-25} 334" fill="none" stroke="#8d8378" stroke-width="${.6+rnd()}" opacity=".35"/>`;}o+=`<rect x="40" y="26" width="3" height="308" fill="${s.acc}"/><rect x="307" y="26" width="3" height="308" fill="${s.acc}"/>`;}
+  if(F==='shelves'){for(const y of[110,170,230]){o+=`<rect x="70" y="${y}" width="200" height="6" fill="${s.acc}"/>`;for(let i=0;i<4;i++){const w=12+rnd()*22;o+=`<rect x="${80+i*48}" y="${y-18-rnd()*16}" width="${w}" height="40" fill="${[s.cush[0],'#9db1b8','#d9cfc0',s.acc][i]}" opacity=".9" transform="translate(0,${-22+40-40})"/>`;}}}
+  if(F==='arch'){o+=`<path d="M60 334 V140 A115 115 0 0 1 290 140 V334Z" fill="${s.featC}"/>`;for(let a=0;a<=180;a+=15){const t=a*Math.PI/180;o+=`<line x1="175" y1="140" x2="${175-Math.cos(t)*105}" y2="${140-Math.sin(t)*105}" stroke="${s.acc}" stroke-width="1.2" opacity=".8"/>`;}o+=`<path d="M60 334 V140 A115 115 0 0 1 290 140 V334" fill="none" stroke="${s.acc}" stroke-width="3"/>`;}
+  if(F!=='shelves')o+=`<rect x="98" y="176" width="154" height="88" rx="3" fill="#1b1d1f"/><rect x="104" y="182" width="142" height="76" fill="#2a2e31"/>`;
+  o+=`<rect x="70" y="296" width="210" height="36" rx="4" fill="${s.acc}"/><rect x="76" y="302" width="198" height="2" fill="#fff" opacity=".25"/>`;
+  const ax=400+Math.floor(rnd()*40),art=['#c5a47e',s.cush[0],'#7d8f86','#d9cfc0',s.acc];
+  o+=`<rect x="${ax}" y="110" width="138" height="96" fill="${s.frame}"/><rect x="${ax+6}" y="116" width="126" height="84" fill="#f4f1ea"/><circle cx="${ax+40+rnd()*40}" cy="${150+rnd()*20}" r="${16+rnd()*14}" fill="${art[Math.floor(rnd()*5)]}"/><rect x="${ax+60}" y="${130+rnd()*30}" width="${30+rnd()*30}" height="40" fill="${art[Math.floor(rnd()*5)]}" opacity=".8"/>`;
+  const rug=s.rug[Math.floor(rnd()*2)];
+  o+=`<ellipse cx="470" cy="430" rx="230" ry="48" fill="${rug}"/><ellipse cx="470" cy="430" rx="214" ry="42" fill="none" stroke="#fff" stroke-opacity=".35"/>`;
+  o+=`<ellipse cx="470" cy="368" rx="165" ry="12" fill="#000" opacity=".12"/>`;
+  o+=`<rect x="352" y="246" width="246" height="68" rx="16" fill="${s.sofa}"/><rect x="340" y="302" width="270" height="52" rx="12" fill="${s.sofaD}"/><rect x="326" y="278" width="40" height="80" rx="14" fill="${s.sofa}"/><rect x="584" y="278" width="40" height="80" rx="14" fill="${s.sofa}"/><rect x="342" y="356" width="8" height="12" fill="${s.acc}"/><rect x="600" y="356" width="8" height="12" fill="${s.acc}"/>`;
+  o+=`<rect x="378" y="262" width="58" height="46" rx="10" fill="${s.cush[0]}" transform="rotate(-6 407 285)"/><rect x="520" y="262" width="58" height="46" rx="10" fill="${s.cush[1]}" transform="rotate(5 549 285)"/>`;
+  o+=`<rect x="462" y="402" width="16" height="30" fill="${s.acc}"/><ellipse cx="470" cy="402" rx="76" ry="15" fill="${s.acc}"/><ellipse cx="470" cy="399" rx="76" ry="13" fill="#fff" opacity=".15"/><rect x="438" y="386" width="30" height="8" fill="${s.cush[1]}"/><rect x="490" y="372" width="10" height="22" rx="4" fill="${s.cush[0]}"/>`;
+  const L=s.lamp;
+  if(L==='arc')o+=`<ellipse cx="690" cy="352" rx="22" ry="5" fill="#222"/><path d="M690 350 V200 Q690 120 600 130" fill="none" stroke="#2c2d2f" stroke-width="4"/><path d="M576 130 h48 l-8 22 h-32z" fill="#2c2d2f"/><ellipse cx="600" cy="230" rx="90" ry="80" fill="url(#${u}l)"/>`;
+  if(L==='paper')o+=`<line x1="470" y1="26" x2="470" y2="66" stroke="#555" stroke-width="2"/><circle cx="470" cy="96" r="32" fill="#f6f0e2"/><ellipse cx="470" cy="96" rx="32" ry="8" fill="none" stroke="#d8cdb6"/><ellipse cx="470" cy="140" rx="120" ry="90" fill="url(#${u}l)"/>`;
+  if(L==='tripod')o+=`<line x1="690" y1="352" x2="700" y2="210" stroke="#7a6248" stroke-width="3"/><line x1="712" y1="352" x2="700" y2="210" stroke="#7a6248" stroke-width="3"/><line x1="698" y1="352" x2="700" y2="210" stroke="#7a6248" stroke-width="3"/><path d="M676 210 h48 l-10 -34 h-28z" fill="#e2b34d"/><ellipse cx="700" cy="250" rx="70" ry="60" fill="url(#${u}l)"/>`;
+  if(L==='brass')o+=`<line x1="470" y1="26" x2="470" y2="70" stroke="${s.acc}" stroke-width="2"/><rect x="400" y="70" width="140" height="6" rx="3" fill="${s.acc}"/><ellipse cx="470" cy="120" rx="150" ry="80" fill="url(#${u}l)"/>`;
+  if(L==='globe')o+=`<line x1="470" y1="26" x2="470" y2="58" stroke="${s.acc}" stroke-width="2"/><circle cx="470" cy="82" r="24" fill="#f3e6c8"/><circle cx="470" cy="82" r="24" fill="none" stroke="${s.acc}" stroke-width="2"/><ellipse cx="470" cy="130" rx="130" ry="90" fill="url(#${u}l)"/>`;
+  const np=(s.plants||0)+(rnd()>.4?1:0);
+  [[315,'#8c7a62'],[648,s.acc],[540,'#a8977f']].slice(0,np).forEach(([x,pc])=>{o+=`<rect x="${x-14}" y="322" width="28" height="30" rx="4" fill="${pc}"/>`;for(let i=0;i<6;i++){const a=-70+i*28;o+=`<ellipse cx="${x}" cy="296" rx="8" ry="28" fill="${['#5f7a4f','#6f8c5c','#4f6a42'][i%3]}" transform="rotate(${a} ${x} 322)"/>`;}});
+  if(tone&&TONE[tone])o+=`<rect width="800" height="500" fill="${TONE[tone][0]}" opacity="${TONE[tone][1]}"/>`;
+  return o+'</svg>';
+}
+
+const SIZE={'20 坪以下':[340,420],'20–30 坪':[380,500],'30–40 坪':[420,560],'40 坪以上':[480,620]};
+function makePlan(flip){
+  const k=S.cur?S.cur.k:(S.styles[0]||'modern'),[W,D]=SIZE[S.profile.size]||[380,500],A=S.answers.join('|'),has=x=>A.includes(x);
+  const P={k,W,D,flip:!!flip,desk:has('在家工作'),kids:has('小孩'),pets:has('寵物'),store:has('很多'),guests:has('招待'),plants:k==='natural'};
+  P.L=(['modern','hotel'].includes(k)&&D>=480)?'L':'3';P.Ls=P.L==='L'?Math.min(250,D-220):210;const band=(D-P.Ls)/2;P.chairs=['hotel','deco'].includes(k)||P.guests;
+  P.cb=P.chairs&&band>=90&&(!P.store||(D+P.Ls)/2+10+70<=D-45);P.ct=P.guests&&!P.kids&&band>=100;P.dk=P.desk&&band>=75;P.mat=P.kids&&band>=125;
+  const dist=W-104,tv=dist<230?'50–55 吋':dist<290?'55–65 吋':'65–75 吋';
+  const n=[`電視牆與沙發面對面，觀看距離約 ${dist} cm，適合 ${tv} 電視。`,P.L==='L'?`「${STY[k].n}」用 L 型沙發，長邊 ${P.Ls} cm，躺臥區朝向客廳中央。`:`「${STY[k].n}」用三人沙發 ${P.Ls} cm，兩側保留走道。`];
+  if(P.cb||P.ct)n.push(`依「${P.guests?'招待朋友':STY[k].n}」加上單椅，多人聊天時不用擠沙發。`);
+  if(P.dk)n.push('你常在家工作，窗邊放一張 120 cm 書桌，白天自然光最好。');else if(P.desk)n.push('你常在家工作，但客廳深度不夠放書桌，建議改在書房或臥室。');
+  if(P.kids)n.push(P.mat?'家有小孩：茶几改成圓形，窗邊留 110×110 cm 遊戲墊區，坐在沙發上看得到。':'家有小孩：茶几改成圓形，避免尖角。');
+  if(P.store)n.push('東西多：入口牆做整面收納櫃，深 40 cm。');
+  if(P.pets)n.push('有寵物：建議耐刮地板與可拆洗的沙發布。');
+  n.push('入口到客廳的主要動線保留 90 cm 以上。');
+  P.notes=n;P.ping=Math.round(W*D/33058*10)/10;return P;}
+function planSVG(P){
+  const {W,D,Ls}=P,s=Math.min(600/W,410/D),x0=(800-W*s)/2,y0=62+(410-D*s)/2,c=STY[P.k];
+  const fx=(x,w=0)=>x0+(P.flip?W-x-w:x)*s,Y=y=>y0+y*s;
+  const lab=(x,y,t,sz=12)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${sz}" fill="#2b2f2d" style="paint-order:stroke;stroke:#fbfaf7;stroke-width:3px">${t}</text>`;
+  const R=(x,y,w,h,f,t,ex='')=>`<rect x="${fx(x,w)}" y="${Y(y)}" width="${w*s}" height="${h*s}" fill="${f}" stroke="#3b3f3d" stroke-width="1.2" ${ex}/>`+(t?lab(fx(x,w)+w*s/2,Y(y)+h*s/2+4,t):'');
+  let o=`<svg viewBox="0 0 800 560" role="img" aria-label="AI 客廳平面配置圖"><defs><pattern id="pg" width="${50*s}" height="${50*s}" patternUnits="userSpaceOnUse" x="${x0}" y="${y0}"><path d="M${50*s} 0H0V${50*s}" fill="none" stroke="#e6e2d9" stroke-width="1"/></pattern></defs><rect width="800" height="560" fill="#fbfaf7"/>`;
+  o+=`<rect x="${x0}" y="${y0}" width="${W*s}" height="${D*s}" fill="url(#pg)" stroke="#262a28" stroke-width="8"/>`;
+  o+=`<rect x="${x0+W*.15*s}" y="${y0-5}" width="${W*.7*s}" height="10" fill="#fbfaf7"/><line x1="${x0+W*.15*s}" y1="${y0-3}" x2="${x0+W*.85*s}" y2="${y0-3}" stroke="#6b8fa3" stroke-width="2"/><line x1="${x0+W*.15*s}" y1="${y0+3}" x2="${x0+W*.85*s}" y2="${y0+3}" stroke="#6b8fa3" stroke-width="2"/>`+lab(x0+W*s/2,y0-14,'落地窗／陽台',11);
+  const h1=fx(20),h2=fx(110),dy=Y(D);
+  o+=`<rect x="${Math.min(h1,h2)}" y="${dy-5}" width="${90*s}" height="10" fill="#fbfaf7"/><line x1="${h1}" y1="${dy}" x2="${h1}" y2="${dy-90*s}" stroke="#3b3f3d" stroke-width="1.5"/><path d="M${h1} ${dy-90*s} A${90*s} ${90*s} 0 0 ${P.flip?0:1} ${h2} ${dy}" fill="none" stroke="#9a958c" stroke-dasharray="4 3"/>`+lab((h1+h2)/2,dy+18,'入口',11);
+  if(P.store)o+=R(130,D-40,W-240,40,'#e4dccd','整面收納櫃 深 40');
+  o+=R(0,(D-200)/2,45,200,c.acc,'')+R(8,D/2-70,6,140,'#1d1f1e','')+lab(fx(0,45)+22*s,Y((D+200)/2)+16,'電視櫃',11);
+  const cx=(45+W-90)/2,rw=Math.min(190,W-185),rh=Math.min(Ls-30,200);
+  o+=R(cx-rw/2,(D-rh)/2,rw,rh,c.rug[0],'',`rx="6" opacity=".45" stroke-dasharray="3 3"`);
+  o+=R(W-90,(D-Ls)/2,90,Ls,c.sofa,'')+R(W-22,(D-Ls)/2,22,Ls,c.sofaD,'');
+  if(P.L==='L')o+=R(W-165,(D+Ls)/2-80,75,80,c.sofa,'');
+  o+=lab(fx(W-90,90)+45*s,Y(D/2)+4,P.L==='L'?`L 型沙發 ${Ls}`:`三人沙發 ${Ls}`,12);
+  if(P.kids)o+=`<circle cx="${fx(cx)}" cy="${Y(D/2)}" r="${40*s}" fill="${c.acc}" stroke="#3b3f3d"/>`+lab(fx(cx),Y(D/2)+52*s,'圓茶几 Ø80',11);
+  else o+=R(cx-55,D/2-30,110,60,c.acc,'')+lab(fx(cx),Y(D/2)+46*s,'茶几 110×60',11);
+  const vy=D/2-Ls/2+25;o+=`<line x1="${fx(14)}" y1="${Y(vy)}" x2="${fx(W-90)}" y2="${Y(vy)}" stroke="#a8823f" stroke-width="1.5" stroke-dasharray="5 4"/>`+lab((fx(14)+fx(W-90))/2,Y(vy)-6,`觀看距離 ${W-104} cm`,11);
+  const band=(D-Ls)/2;
+  if(P.cb)o+=R(cx-35,(D+Ls)/2+10,70,70,c.cush[0],'單椅',`rx="10"`);
+  if(P.ct)o+=R(cx-35,band-85,70,70,c.cush[0],'單椅',`rx="10"`);
+  if(P.dk)o+=R(W-140,10,120,55,'#d9c3a0','書桌 120')+`<circle cx="${fx(W-80)}" cy="${Y(85)}" r="${20*s}" fill="#efe9df" stroke="#3b3f3d"/>`;
+  if(P.mat)o+=R(60,15,110,110,'#f4e6c8','遊戲墊',`rx="12" stroke-dasharray="5 3"`);
+  if(P.plants){o+=`<circle cx="${fx(W-115)}" cy="${Y(Math.max(25,band-25))}" r="${18*s}" fill="#7f9a6a"/>`;if(!P.kids)o+=`<circle cx="${fx(28)}" cy="${Y(28)}" r="${18*s}" fill="#7f9a6a"/>`;}
+  o+=`<path d="M${(h1+h2)/2} ${dy-12} V${Y(D-150)}" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6f8f"/></marker></defs>`+lab((h1+h2)/2+(P.flip?-1:1)*48,Y(D-110),'動線 ≥ 90',11);
+  o+=`<line x1="${x0}" y1="${y0-34}" x2="${x0+W*s}" y2="${y0-34}" stroke="#555"/><line x1="${x0}" y1="${y0-40}" x2="${x0}" y2="${y0-28}" stroke="#555"/><line x1="${x0+W*s}" y1="${y0-40}" x2="${x0+W*s}" y2="${y0-28}" stroke="#555"/>`+lab(x0+W*s/2,y0-38,`${W} cm`,12);
+  o+=`<line x1="${x0-30}" y1="${y0}" x2="${x0-30}" y2="${y0+D*s}" stroke="#555"/><text x="${x0-38}" y="${y0+D*s/2}" font-size="12" fill="#2b2f2d" text-anchor="middle" transform="rotate(-90 ${x0-38} ${y0+D*s/2})">${D} cm</text>`;
+  o+=lab(400,548,`客廳約 ${P.ping} 坪（${W} × ${D} cm）· ${STY[P.k].n} · AI 配置初稿`,13);
+  return o+'</svg>';}
+function cmp(before,after,lb,la){return `<div class="cmp"><div class="b">${before}</div><div class="a">${after}</div><div class="h"></div><span class="tag l">${lb}</span><span class="tag r">${la}</span><input type="range" min="0" max="100" value="50" aria-label="拖曳比較前後"></div>`;}
+const photoHTML=()=>S.photo&&S.photo!=='sample'?`<img src="${S.photo}" alt="你上傳的客廳照片">`:room(null,null,1,true);
+const quota=()=>10;
+const left=()=>quota()-S.gens.length;
+const rec=()=>S.unsure?[S.unsure,...(FEEL[S.unsure==='nordic'?'明亮簡潔':'有質感的飯店風'])].filter((v,i,a)=>a.indexOf(v)===i):(FEEL[S.feel]||[]);
+
+function nav(){const v=S.view;$('nav').innerHTML=[['studio','開始設計'],['mine','我的設計'],['book','預約諮詢']].map(([k,t])=>`<button data-a="go:${k}" class="${v===k?'on':''}">${t}</button>`).join('')+(S.user?`<button class="who" data-a="go:mine">${esc(S.user.name)}</button>`:`<button class="who" data-a="login">登入／註冊</button>`);}
+
+function home(){return `<section class="band"><div class="wrap hero"><div class="hero-top"><h1>還沒動工，先看見你家客廳的樣子</h1><div><p>上傳一張客廳照片，回答幾個簡單問題，AI 設計師幫你排出風格方向。免費註冊，每月 10 張。</p><div class="row" style="margin-top:16px"><button class="btn brass" data-a="start">免費試試看</button><button class="btn ghost" data-a="go:book">直接預約設計師</button></div></div></div>${cmp(room(null,null,1,true),room('japandi','溫暖',3),'交屋現況','日式侘寂 · 溫暖')}<p class="note">拖曳中間的把手比較前後。圖片為風格示意。</p></div></section>
+<section class="band tint"><div class="wrap"><div class="steps"><div><b>免費註冊、拍一張照片</b><p>用 LINE、Google 或手機註冊；客廳現況照就好，還沒交屋可先用樣品空間。</p></div><div><b>點選你的感覺</b><p>不用懂設計術語，AI 一次問一題，看圖選就可以。</p></div><div><b>保存、比較、找設計師</b><p>喜歡的方向存起來，覺得可以了就預約真人設計諮詢。</p></div></div></div></section>
+<section class="band"><div class="wrap"><h2>從一個風格開始</h2><p class="note" style="margin-top:6px">點任一個風格，直接用它開始設計。</p><div class="styles">${Object.keys(STY).map(k=>`<button class="sc2" data-a="start:${k}">${board(k)}<h3>${STY[k].n}</h3><p>${META[k].t}</p></button>`).join('')}</div></div></section>`;}
+
+function studio(){
+  const at=S.compare?4:({room:0,photo:0,q1:1,q2:1,q3:1,result:2}[S.step]||0);
+  const SIX=[['開始需求',''],['對話問需求',''],['初步提案',''],['指定修改','下一階段'],['比較取捨','我的設計'],['交付銜接','預約']];
+  const steps=`<ol class="six">${SIX.map(([n,x],i)=>`<li class="${i<at?'done':i===at?'now':''}${x==='下一階段'?' later':''}"><b>0${i+1}</b>${n}${x?`<small>${x}</small>`:''}</li>`).join('')}</ol>`;
+  const g=S.cur,veil=S.busy?`<div class="gen-veil"><div class="spin">${S.busyMsg||'正在依照你的偏好排出風格…'}</div></div>`:'';let pic;
+  const lab=x=>`v${x.v} · ${STY[x.k].n} · ${x.tone}`;
+  if(S.compare&&S.gens.length>=2){const A=gid(S.cA),B=gid(S.cB),both=A.plan&&B.plan;
+    const view=S.tab==='plan'&&both?`<div class="pair">${[A,B].map(x=>`<div><div class="planbox">${planSVG(x.plan)}</div><p class="note" style="margin-top:4px">${lab(x)}</p></div>`).join('')}</div>`:cmp(room(A.k,A.tone,A.seed),room(B.k,B.tone,B.seed),lab(A),lab(B));
+    const opt=sel=>S.gens.map(x=>`<option value="${x.id}" ${x.id===sel?'selected':''}>${lab(x)}</option>`).join('');
+    const rate=x=>x.liked===true?'喜歡':x.liked===false?'不太對':'—';
+    pic=(both?`<div class="tabs"><button class="chip ${S.tab!=='plan'?'on':''}" data-a="tab:img">風格示意</button><button class="chip ${S.tab==='plan'?'on':''}" data-a="tab:plan">平面配置圖</button></div>`:'')+view+
+    `<div class="cmpbar"><label class="fl">左邊<select id="cA">${opt(A.id)}</select></label><label class="fl">右邊<select id="cB">${opt(B.id)}</select></label></div>
+    <div class="scroll"><table class="diff"><thead><tr><th></th><th>v${A.v}</th><th>v${B.v}</th></tr></thead><tbody>${[['風格',x=>STY[x.k].n],['色調',x=>x.tone],['你的評價',rate],['平面配置圖',x=>x.plan?'有':'—'],['保存',x=>x.saved?'已保存':'—']].map(([t,f])=>`<tr class="${f(A)!==f(B)?'df':''}"><th>${t}</th><td>${f(A)}</td><td>${f(B)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="row"><button class="btn" data-a="keep:${A.id}">保留 v${A.v}</button><button class="btn" data-a="keep:${B.id}">保留 v${B.v}</button><button class="btn ghost" data-a="cmpoff">結束比較</button></div>`;}
+  else if(g){const img=S.tab==='plan'&&S.plan?`<div class="planbox">${planSVG(S.plan)}</div>`:cmp(photoHTML(),room(g.k,g.tone,g.seed),'現況',lab(g));
+    pic=(S.plan?`<div class="tabs" role="tablist"><button class="chip ${S.tab!=='plan'?'on':''}" data-a="tab:img">風格示意</button><button class="chip ${S.tab==='plan'?'on':''}" data-a="tab:plan">平面配置圖</button></div>`:'')+`<div style="position:relative">${img}${veil}</div>`;}
+  else pic=`<div style="position:relative"><div class="cmp">${S.photo?photoHTML():room(S.styles[0]||'modern',null,2)}</div>${veil}${!S.photo&&!S.busy?'<span class="tag l">範例</span>':''}</div>`;
+  if(S.gens.length){const i=S.gens.indexOf(g);pic+=`<div class="vers"><div class="vh"><b>版本紀錄</b><span class="note">共 ${S.gens.length} 版，點任一版回到那一版</span><div class="row"><button class="btn ghost sm" data-a="prev" ${i>0&&!S.compare?'':'disabled'}>回到前一版</button><button class="btn ghost sm" data-a="${S.compare?'cmpoff':'cmpon'}" ${S.gens.length>=2?'':'disabled'}>${S.compare?'結束比較':'兩版比較'}</button></div></div>
+    <div class="vlist">${S.gens.map(x=>`<button class="vt ${x===g&&!S.compare?'on':''} ${S.compare&&(x.id===S.cA||x.id===S.cB)?'pk':''}" data-a="ver:${x.id}" aria-label="${lab(x)}">${room(x.k,x.tone,x.seed)}<span>v${x.v} ${x.saved?'<i>已保存</i>':''}</span><small>${STY[x.k].n} · ${x.tone}${x.plan?' · 平面圖':''}</small></button>`).join('')}</div></div>`;}
+  return `<section class="band"><div class="wrap studio"><div class="stage">${pic}<div class="row" style="justify-content:space-between;align-items:center"><span class="note">風格示意圖，不是施工圖；尺寸與施工由真人設計師確認。</span><span class="quota">${S.user?`本月額度：剩 ${Math.max(0,left())} 張`:'登入後每月 10 張免費額度'}</span></div></div><div class="panel">${steps}${chat()}${know()}</div></div></section>`;}
+
+function ai(t){return `<div class="ai"><div class="av">杰</div><div class="msg">${t}</div></div>`;}
+function chat(){
+  const st=S.step;
+  if(st==='room')return ai('嗨，我是杰出 AI 設計師。今天想先看看哪個空間？')+`<div class="chips"><button class="chip" data-a="room">客廳</button><button class="chip" disabled>臥室 · 即將開放</button><button class="chip" disabled>廚房 · 即將開放</button><button class="chip" disabled>書房 · 即將開放</button></div>`;
+  if(st==='photo')return `<div class="me">客廳</div>`+ai('拍一張客廳現況給我。站在角落、橫拍，盡量拍到整面牆和窗戶。還沒交屋的話，先用樣品空間也可以。')+`<div class="row"><label class="btn up">上傳照片<input id="photo" type="file" accept="image/*"></label><button class="btn ghost" data-a="sample">用樣品空間</button></div>`;
+  if(st==='q1'){let h=ai('收到。你偏好明亮簡潔的客廳，還是較有層次、帶一點飯店感的空間？可以直接點選。')+`<div class="chips">${Object.keys(FEEL).map(f=>`<button class="chip ${S.feel===f?'on':''}" data-a="feel:${f}">${f}</button>`).join('')}</div>`;
+    if(S.feel==='我不確定')h+=ai('沒關係，看圖選就好。哪一張比較像你下班後想回去的家？')+`<div class="mini">${['nordic','hotel'].map(k=>`<button class="sc" data-a="unsure:${k}">${room(k,null,9)}<div>${k==='nordic'?'這種，明亮放鬆':'這種，有質感'}</div></button>`).join('')}</div>`;return h;}
+  if(st==='q2'){const R=rec();const keys=[...R,...Object.keys(STY).filter(k=>!R.includes(k))];return ai('這幾種風格裡，挑 1–2 個你最想住進去的。我把最接近你感覺的排在前面。')+`<div class="mini">${keys.map(k=>`<button class="sc ${S.styles.includes(k)?'on':''}" data-a="sty:${k}" aria-pressed="${S.styles.includes(k)}">${R.slice(0,2).includes(k)?'<i>推薦</i>':''}${room(k,null,4)}<div><b>${STY[k].n}</b><span>${STY[k].d}</span></div></button>`).join('')}</div><button class="btn" data-a="q2next" ${S.styles.length?'':'disabled'}>下一步（已選 ${S.styles.length}/2）</button>`;}
+  if(st==='q3')return ai('最後一題：整體色調想要哪一種？')+`<div class="chips">${Object.keys(TONE).map(t=>`<button class="chip" data-a="tone:${t}">${t}</button>`).join('')}</div>`;
+  if(st==='result'&&S.cur){const g=S.cur,q=FU[S.fu%FU.length];return ai(`這是依照「${STY[g.k].n}」與「${g.tone}」色調排出的方向。拖曳圖片可以比較前後。`)+`<div class="row"><button class="chip ${g.liked===true?'on':''}" data-a="like:1">喜歡</button><button class="chip ${g.liked===false?'on':''}" data-a="like:0">不太對</button></div>`+(S.fu<FU.length?ai(q[0])+`<div class="chips">${q[1].map(a=>`<button class="chip" data-a="fu:${a}">${a}</button>`).join('')}</div>`:ai('我已經大致了解你的偏好了，可以再生幾張比較，或直接請設計師幫你看。'))+`<div class="row"><button class="btn" data-a="regen">再生一張</button><button class="btn ghost" data-a="restyle">換個風格</button><button class="btn ghost" data-a="save">${g.saved?`v${g.v} 已保存`:`保存這一版（v${g.v}）`}</button></div>${S.plan?ai('這是依照你的選擇排出的客廳平面配置：<ul class="pn">'+S.plan.notes.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul><span class="note">AI 配置初稿，實際尺寸以建商平面圖與現場丈量為準。</span>')+`<div class="row"><button class="btn ghost" data-a="replan">左右對調再排一次</button></div>`:''}<button class="btn brass" data-a="plan">${S.plan?'依最新選擇重新生成平面圖':'生成 AI 平面配置圖'}</button><button class="btn ghost" data-a="book">預約設計諮詢</button>`;}
+  return '';}
+function know(){const t=[];if(S.step!=='room')t.push('客廳');if(S.photo)t.push(S.photo==='sample'?'樣品空間':'已上傳照片');if(S.feel)t.push(S.feel);S.styles.forEach(k=>t.push(STY[k].n));if(S.tone)t.push(S.tone+'色調');S.answers.forEach(a=>t.push(a));if(!t.length)return '';return `<div class="know"><h3>AI 目前了解到的你</h3><div class="kt">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`;}
+
+function mine(){
+  if(!S.user)return `<section class="band"><div class="wrap"><div class="empty"><h2>登入後就能保存設計</h2><p>保存喜歡的方向、並排比較，也能預約設計師。</p><button class="btn" data-a="login">登入／註冊</button></div></div></section>`;
+  const p=S.profile,info=PQ.map(q=>p[q[1]]).filter(Boolean);
+  if(!S.gens.length)return `<section class="band"><div class="wrap"><h1>我的設計</h1><div class="empty" style="margin-top:20px"><p>還沒有設計。</p><button class="btn" data-a="go:studio">開始第一張</button></div></div></section>`;
+  const c=S.cmp.map(id=>S.gens.find(g=>g.id===id)).filter(Boolean);
+  return `<section class="band"><div class="wrap"><h1>我的設計</h1><p class="note" style="margin-top:8px">${esc(S.user.name)}${info.length?' · '+info.map(esc).join(' · '):''} · 共 ${S.gens.length} 張，勾選兩張可以並排比較</p>
+  ${c.length===2?`<div class="panel" style="margin-top:20px"><h3>並排比較</h3><div class="pair">${c.map(g=>`<div>${room(g.k,g.tone,g.seed)}<p style="margin-top:6px">v${g.v} · ${STY[g.k].n} · ${g.tone}${g.plan?' · 有平面圖':''}</p></div>`).join('')}</div></div>`:''}
+  <div class="grid">${S.gens.slice().reverse().map(g=>`<div class="gc">${room(g.k,g.tone,g.seed)}<div class="m"><b>v${g.v} · ${STY[g.k].n} · ${g.tone}</b><button class="chip sm ${g.saved?'on':''}" data-a="fav:${g.id}">${g.saved?'已收藏':'收藏'}</button><button class="chip sm ${S.cmp.includes(g.id)?'on':''}" data-a="pick:${g.id}">比較</button><button class="chip sm" data-a="openv:${g.id}">回到這一版</button></div></div>`).join('')}</div>
+  ${S.gens.filter(g=>g.plan).length?`<div class="panel" style="margin-top:24px"><h3>AI 平面配置圖</h3><div class="pair">${S.gens.filter(g=>g.plan).map(g=>`<div><div class="planbox">${planSVG(g.plan)}</div><p class="note" style="margin-top:4px">v${g.v} · ${STY[g.k].n}</p></div>`).join('')}</div></div>`:''}
+  <div class="row" style="margin-top:24px"><button class="btn" data-a="go:studio">繼續設計</button><button class="btn brass" data-a="book">預約設計諮詢</button></div></div></section>`;}
+
+function book(){
+  if(S.booked){const b=S.booked;return `<section class="band"><div class="wrap"><div class="ok"><h2>預約已送出</h2><p>${esc(b.name)}，設計顧問會在 1 個工作天內，於「${esc(b.slot)}」打電話到 ${esc(b.phone)} 和你聯絡。</p><p class="note">我們會一併參考你在「我的設計」裡收藏的 ${S.gens.filter(g=>g.saved).length} 張方向。</p><div class="row"><button class="btn" data-a="go:mine">回到我的設計</button></div></div></div></section>`;}
+  if(!S.user)return `<section class="band"><div class="wrap"><div class="empty"><h2>預約前請先登入</h2><p>設計師需要知道你的房屋資料與喜歡的風格，才能準備諮詢。</p><button class="btn" data-a="login">登入／註冊</button></div></div></section>`;
+  const p=S.profile;
+  return `<section class="band"><div class="wrap"><h1>預約設計諮詢</h1><p class="note" style="margin:8px 0 24px">免費 30 分鐘電話諮詢，由杰出設計顧問說明下一步：現場確認、真人審核定稿與施工。</p>
+  <form class="f" id="bk"><div class="fl"><label for="bn">姓名</label><input id="bn" type="text" value="${esc(S.user.name)}"></div><div class="fl"><label for="bp">手機</label><input id="bp" type="tel" value="${esc(S.user.phone)}"></div>
+  <div class="fl"><label for="ba">房屋所在縣市</label><select id="ba">${['台北市','新北市','桃園市','新竹縣市','台中市','台南市','高雄市','其他'].map(c=>`<option>${c}</option>`).join('')}</select></div>
+  <div class="fl"><span style="font-weight:500">方便聯絡的時段</span><div class="chips" id="slots">${['平日白天','平日晚上','週末'].map((t,i)=>`<button type="button" class="chip ${i===1?'on':''}" data-a="slot:${t}">${t}</button>`).join('')}</div></div>
+  <div class="fl"><label for="bt">想先聊什麼（選填）</label><textarea id="bt" placeholder="例如：想確認電視牆的做法、預算能不能做到收藏的那張"></textarea></div>
+  <p class="note">${PQ.map(q=>p[q[1]]?q[0]+'：'+esc(p[q[1]]):'').filter(Boolean).join('　')||'房屋資料尚未填寫，設計顧問會在電話中詢問。'}</p>
+  ${S.bookErr?`<p class="err">${S.bookErr}</p>`:''}<button class="btn brass" type="submit">送出預約</button></form></div></section>`;}
+
+function modal(){
+  const m=$('modal');if(!S.modal){m.innerHTML='';return;}
+  if(S.modal==='signup')m.innerHTML=`<div class="modal" data-a="close"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt"><button class="x" data-a="close">關閉</button><h2 id="mt">免費註冊，開始設計</h2><p class="note">登入後，你的照片、偏好與每一張設計都會存在「我的設計」，隨時回來繼續；每月 10 張免費額度。</p>
+  <div class="sso"><button class="btn line" data-a="sso:LINE">用 LINE 繼續</button><button class="btn ghost" data-a="sso:Google">用 Google 繼續</button></div><div class="or">或用手機號碼</div>
+  <form class="f" id="su"><div class="fl"><label for="un">姓名</label><input id="un" type="text" autocomplete="name"></div><div class="fl"><label for="up">手機</label><input id="up" type="tel" inputmode="numeric" placeholder="0912345678" autocomplete="tel"></div>
+  <label class="ck"><input id="c1" type="checkbox">我已閱讀並同意個人資料蒐集告知與隱私權政策（必填）</label><label class="ck"><input id="c2" type="checkbox">願意收到裝修新知與優惠（可不勾）</label>${S.err?`<p class="err">${S.err}</p>`:''}<button class="btn" type="submit">註冊並繼續</button></form></div></div>`;
+  if(S.modal==='profile'){const q=PQ[S.pq];m.innerHTML=`<div class="modal"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="prog">${PQ.map((_,i)=>`<span class="${i<=S.pq?'on':''}"></span>`).join('')}</div>${ai(`${esc(S.user.name)}，歡迎！最後 ${PQ.length-S.pq} 題，讓設計更貼近你家。`)}<h2 id="mt">${q[0]}</h2><div class="chips">${q[2].map(v=>`<button class="chip" data-a="pq:${v}">${v}</button>`).join('')}</div><p class="note">這些資料只用來讓設計更貼近你家，也方便設計師在諮詢時準備。</p></div></div>`;}
+  const f=m.querySelector('input,button.chip');if(f)f.focus();
+}
+
+function render(){nav();$('main').innerHTML=S.view==='studio'?studio():S.view==='mine'?mine():S.view==='book'?book():home();modal();
+  const ph=$('photo');if(ph)ph.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;S.photo=URL.createObjectURL(f);S.step='q1';render();});
+  const bk=$('bk');if(bk)bk.addEventListener('submit',e=>{e.preventDefault();const n=$('bn').value.trim(),p=$('bp').value.trim();if(!n||!/^09\d{8}$/.test(p)){S.bookErr='請填寫姓名與 10 碼手機號碼（09 開頭）。';render();return;}S.bookErr='';S.booked={name:n,phone:p,slot:S.slot||'平日晚上',city:$('ba').value,note:$('bt').value};render();scrollTo(0,0);});
+  const su=$('su');if(su)su.addEventListener('submit',e=>{e.preventDefault();const n=$('un').value.trim(),p=$('up').value.trim();if(!n){S.err='請填寫姓名。';}else if(!/^09\d{8}$/.test(p)){S.err='手機號碼請填 09 開頭的 10 碼。';}else if(!$('c1').checked){S.err='請先同意個人資料蒐集告知。';}else{S.err='';join({name:n,phone:p,via:'手機',mkt:$('c2').checked});return;}render();});
+}
+function join(u){S.user=u;S.modal='profile';S.pq=0;render();}
+function need(fn){if(S.user)fn();else{S.pending=fn;S.modal='signup';S.err='';render();}}
+const gid=id=>S.gens.find(x=>x.id===id);
+function useVer(x){S.cur=x;S.plan=x.plan||null;S.tone=x.tone;if(!S.plan&&S.tab==='plan')S.tab='img';S.step='result';render();}
+function generate(){if(left()<=0){S.view='mine';render();return;}
+  S.busy=true;S.busyMsg='';render();setTimeout(()=>{const ks=S.styles.length?S.styles:['modern'];const k=ks[S.gens.length%ks.length];const g={id:++uid,v:S.gens.length+1,k,tone:S.tone||'明亮',seed:Math.floor(Math.random()*1e6)+1,liked:null,saved:false,plan:null};S.gens.push(g);S.cur=g;S.plan=null;S.tab='img';S.compare=false;S.busy=false;S.step='result';render();},1400);}
+
+const GATED=['ver','prev','cmpon','keep','room','sample','feel','unsure','sty','q2next','tone','like','fu','regen','restyle','save','book','plan','replan'];
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const [a,v]=t.dataset.a.split(/:(.*)/s);
+  if(a==='close'&&e.target!==t&&!e.target.matches('.x'))return;
+  if(GATED.includes(a)&&!S.user){need(()=>act(a,v,t));return;}
+  act(a,v,t);});
+function act(a,v,t){
+  switch(a){
+  case 'go':S.view=v;S.cmp=[];render();scrollTo(0,0);break;
+  case 'start':S.view='studio';if(v)S.styles=[v];if(!S.gens.length)S.step='room';render();scrollTo(0,0);break;
+  case 'room':S.step='photo';render();break;
+  case 'sample':S.photo='sample';S.step='q1';render();break;
+  case 'feel':S.feel=v;S.unsure=null;if(v!=='我不確定'){if(!S.styles.length)S.styles=FEEL[v].slice(0,1);S.step='q2';}render();break;
+  case 'unsure':S.unsure=v;if(!S.styles.length)S.styles=[v];S.step='q2';render();break;
+  case 'sty':{const i=S.styles.indexOf(v);if(i>=0)S.styles.splice(i,1);else{if(S.styles.length>=2)S.styles.shift();S.styles.push(v);}render();break;}
+  case 'q2next':S.step='q3';render();break;
+  case 'tone':S.tone=v;generate();break;
+  case 'like':S.cur.liked=v==='1';if(!S.answers.includes(STY[S.cur.k].n+(v==='1'?' 喜歡':' 不太對')))S.answers.push(STY[S.cur.k].n+(v==='1'?' 喜歡':' 不太對'));render();break;
+  case 'fu':S.answers.push(v);S.fu++;render();break;
+  case 'regen':generate();break;
+  case 'plan':case 'replan':S.busy=true;S.busyMsg='AI 正在依你的選擇排平面配置…';S.tab='plan';if(!S.plan)S.plan=makePlan(false);render();setTimeout(()=>{S.plan=makePlan(a==='replan'?!S.plan.flip:false);S.cur.plan=S.plan;S.busy=false;render();},1400);break;
+  case 'ver':{const x=gid(+v);if(S.compare){if(x.id!==S.cA&&x.id!==S.cB){S.cA=S.cB;S.cB=x.id;}render();break;}useVer(x);break;}
+  case 'prev':{const i=S.gens.indexOf(S.cur);if(i>0)useVer(S.gens[i-1]);break;}
+  case 'cmpon':{const i=S.gens.indexOf(S.cur);S.cB=S.cur.id;S.cA=(S.gens[i-1]||S.gens[i+1]).id;S.compare=true;S.tab='img';render();break;}
+  case 'openv':S.view='studio';useVer(gid(+v));scrollTo(0,0);break;
+  case 'cmpoff':S.compare=false;render();break;
+  case 'keep':{const x=gid(+v);x.saved=true;S.compare=false;useVer(x);break;}
+  case 'tab':S.tab=v;render();break;
+  case 'restyle':S.step='q2';S.cur=null;render();break;
+  case 'save':if(S.cur)S.cur.saved=true;render();break;
+  case 'book':S.view='book';render();scrollTo(0,0);break;
+  case 'login':need(()=>render());break;
+  case 'sso':join({name:v==='LINE'?'LINE 使用者':'Google 使用者',phone:'',via:v,mkt:false});break;
+  case 'close':S.modal=null;S.pending=null;render();break;
+  case 'pq':S.profile[PQ[S.pq][1]]=v;S.pq++;if(S.pq>=PQ.length)finish();else render();break;
+  case 'pqskip':finish();break;
+  case 'fav':{const g=S.gens.find(x=>x.id==v);g.saved=!g.saved;render();break;}
+  case 'pick':{const id=+v,i=S.cmp.indexOf(id);if(i>=0)S.cmp.splice(i,1);else{if(S.cmp.length>=2)S.cmp.shift();S.cmp.push(id);}render();break;}
+  case 'slot':S.slot=v;document.querySelectorAll('#slots .chip').forEach(c=>c.classList.toggle('on',c===t));break;
+  }}
+function finish(){S.modal=null;const f=S.pending;S.pending=null;render();if(f)f();}
+document.addEventListener('change',e=>{if(e.target.id==='cA'||e.target.id==='cB'){S[e.target.id]=+e.target.value;render();}});
+document.addEventListener('input',e=>{if(e.target.matches('.cmp input'))e.target.closest('.cmp').style.setProperty('--x',e.target.value+'%');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal==='signup'){S.modal=null;S.pending=null;render();}});
+render();
+}
+</script>
+</body>
+</html>
