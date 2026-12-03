@@ -330,7 +330,7 @@ function toast(t){A.toast=t;const el=document.createElement('div');el.className=
 /* ---------- sidebar ---------- */
 function side(){const pend=M.filter(m=>m.booking&&m.booking.st==='待聯絡').length,newc=M.filter(m=>m.status==='新名單').length;
   const N=[['dash','數據總覽',''],['members','會員名單',newc],['book','預約管理',pend],['ai','AI 用量與成本',''],['styles','風格圖庫',''],['kb','大師題庫',''],['acct','帳號與權限','']];
-  $('side').innerHTML=`<div class="brand">杰初 AI 設計師<small>後台 · 第一階段</small></div>${N.map(([k,t,c])=>`<button class="nv ${A.view===k||(k==='members'&&A.view==='member')?'on':''}" data-a="go:${k}"><span>${t}</span>${c?`<b>${c}</b>`:''}</button>`).join('')}<a class="nv" href="studio.html" style="text-decoration:none"><span>設計師工作台 ↗</span></a><a class="nv" href="frontend.html" style="text-decoration:none"><span>屋主前台 ↗</span></a>
+  $('side').innerHTML=`<div class="brand">杰初 AI 設計師<small>後台 · 第一階段</small></div>${N.map(([k,t,c])=>`<button class="nv ${A.view===k||(k==='members'&&A.view==='member')?'on':''}" data-a="go:${k}"><span>${t}</span>${c?`<b>${c}</b>`:''}</button>`).join('')}
   <div class="role"><label for="role">目前身分（示意權限）</label><select id="role">${Object.keys(PERM).map(r=>`<option ${r===A.role?'selected':''}>${r}</option>`).join('')}</select></div>
   <div class="side-foot">資料為示意樣本，共 ${M.length} 位會員；正式版接前台會員資料庫。</div>`;}
 
