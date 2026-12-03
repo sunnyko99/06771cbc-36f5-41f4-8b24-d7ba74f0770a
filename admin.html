@@ -31,6 +31,7 @@ aside{background:var(--deep);color:#dfe6e1;padding:20px 14px;position:sticky;top
 .nv:hover{background:rgba(255,255,255,.08)}
 .nv.on{background:rgba(255,255,255,.14);color:#fff;font-weight:700}
 .nv b{background:#a8823f;color:#fff;font-size:12px;border-radius:999px;padding:0 8px;line-height:20px}
+.navgroup{display:grid;gap:2px}.navtoggle .chev{font-size:12px;opacity:.8;transition:transform .15s}.navtoggle[aria-expanded="true"] .chev{transform:rotate(90deg)}.subnav{display:grid;gap:2px;padding:0 0 4px 12px}.subnav[hidden]{display:none}.subnav button{width:100%;text-align:left;background:none;border:0;border-left:2px solid rgba(255,255,255,.2);color:#dfe6e1;padding:8px 10px 8px 12px;border-radius:0 7px 7px 0;cursor:pointer;font-size:13px}.subnav button:hover{background:rgba(255,255,255,.08)}.subnav button.on{border-left-color:#d0ab66;background:rgba(255,255,255,.12);color:#fff;font-weight:700}.tkrefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}.tkrefs figure{margin:0;display:grid;gap:6px}.tkrefs img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}.stage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.stage-card{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)}.stage-card.on{border-color:var(--brass);box-shadow:0 0 0 1px color-mix(in srgb,var(--brass) 22%,transparent)}.stageflow{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.5;margin-top:8px}
 .side-foot{margin-top:auto;font-size:12px;opacity:.75;padding:12px 10px 0;border-top:1px solid rgba(255,255,255,.15)}
 .role{display:grid;gap:6px;padding:12px 10px}
 .role label{font-size:12px;opacity:.75}
@@ -143,9 +144,33 @@ dt{color:var(--mute)}dd{margin:0}
 @media(max-width:700px){.pair{grid-template-columns:minmax(0,1fr)}}
 .empty{padding:28px;text-align:center;color:var(--mute)}
 @media(max-width:1100px){.grid2,.cols3,.plan{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;z-index:10;align-items:center}.brand{padding:0 12px 0 0;white-space:nowrap}.brand small,.side-foot{display:none}.nv{width:auto;white-space:nowrap;gap:6px}aside>*{flex:none}.role{padding:0 0 0 8px}.role label{display:none}.mh{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}aside{position:sticky;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;z-index:10;align-items:center}.brand{padding:0 12px 0 0;white-space:nowrap}.brand small,.side-foot{display:none}.nv{width:auto;white-space:nowrap;gap:6px}.navgroup{display:flex;align-items:center;gap:4px}.subnav{display:flex;align-items:center;padding:0}.subnav button{width:auto;white-space:nowrap;padding:7px 9px;border-left:0;border-bottom:2px solid rgba(255,255,255,.2);border-radius:0}.subnav button.on{border-bottom-color:#d0ab66}aside>*{flex:none}.role{padding:0 0 0 8px}.role label{display:none}.mh{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fr{grid-template-columns:6.5em minmax(0,1fr) 3.6em}.fr .pc{display:none}table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 4px;text-align:right}table.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}table.stack td.num{text-align:right}}
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}.cases figure{margin:0;display:grid;gap:6px}.cases img{width:100%;height:100%;object-fit:cover;display:block}
+
+.ctboard{display:grid;grid-template-columns:repeat(6,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.ctcol{background:var(--tint);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;align-content:start;gap:8px;min-height:160px}
+.ctch{display:flex;justify-content:space-between;align-items:baseline}.ctcol>p.note{margin:0;font-size:12px}
+.ctcard{display:grid;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;color:inherit;font:inherit}
+.ctcard:hover{border-color:var(--brass)}.ctcard .tg{justify-self:start}
+.ctbar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.ctbar i{display:block;height:100%;background:var(--green)}
+.ctstep{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0;padding:0;counter-reset:x}
+.ctstep li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--mute);background:var(--card)}
+.ctstep li b{display:block;font-size:12px}.ctstep li.done{color:var(--green);border-color:var(--green)}.ctstep li.done b::after{content:" ✓"}
+.ctstep li.now{color:var(--ink);border-color:var(--brass);background:color-mix(in srgb,var(--brass) 10%,var(--card));font-weight:700}
+.ctt{margin-bottom:12px;flex-wrap:wrap}
+.ctpick{display:grid;gap:6px;text-align:left;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;color:inherit;font:inherit}
+.ctpick b{font-size:18px}.ctpick span{color:var(--mute);font-size:14px;line-height:1.6}.ctpick:hover,.ctpick.on{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 8%,var(--card))}
+.ctpick.on b::after{content:"  ✓ 已選"; font-size:13px;color:var(--brass)}
+.ctchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ctchip{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;background:var(--card)}
+.cttr{border-top:1px solid var(--line);padding:14px 0}.cttr:first-of-type{border-top:0}
+.gantt{display:grid;gap:8px}.gr{display:grid;grid-template-columns:150px minmax(0,1fr) 230px;gap:10px;align-items:center}
+.gl{display:grid}.gl .note{font-size:12px}.gt{position:relative;height:28px;background:var(--tint);border-radius:6px}
+.gb{position:absolute;top:3px;bottom:3px;border-radius:5px;background:color-mix(in srgb,var(--mute) 35%,var(--card));display:flex;align-items:center;padding:0 6px;font-size:12px;color:var(--ink);min-width:28px}
+.gb.run{background:color-mix(in srgb,var(--brass) 55%,var(--card))}.gb.done{background:var(--green);color:#fff}
+.gtoday{position:absolute;top:-3px;bottom:-3px;width:2px;background:#c0392b;z-index:2}
+.ge{display:flex;gap:6px}.ge input{min-height:34px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:inherit;font-size:13px;width:100%}.ge input[type=number]{width:70px}
+@media(max-width:820px){.ctstep{grid-template-columns:repeat(2,minmax(0,1fr))}.gr{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -276,7 +301,7 @@ const TODAY=Date.parse('2026-12-01T10:00:00+08:00'),DAY=864e5;
 const fmt=t=>{const d=new Date(t+8*36e5);return `${d.getUTCMonth()+1}/${d.getUTCDate()}`;};
 const fmtT=t=>{const d=new Date(t+8*36e5);return `${d.getUTCMonth()+1}/${d.getUTCDate()} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;};
 const SUR='陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴周'.split(''),GIV=['怡君','雅婷','家豪','冠宇','佩珊','志明','淑芬','俊傑','宜蓁','承恩','詩涵','柏翰','欣怡','建宏','雅雯','宗翰','思妤','偉倫','佳穎','彥廷'];
-const STATUS=['新名單','已聯絡','已預約諮詢','成交','暫不需要'],BST=['待聯絡','已聯絡','已安排丈量','成交','取消'];
+const STATUS=['新名單','已聯絡','已預約諮詢','已成交','暫不需要'],BST=['待聯絡','已聯絡','已安排丈量','成交','取消'];
 const OWN=['Amy 林','Kevin 陳','未指派'],CITY=['台北市','新北市','桃園市','新竹縣市','台中市','台南市','高雄市'];
 const NOTES=['想確認電視牆的做法','預算能不能做到收藏的那張','小孩快出生，想先規劃遊戲區','交屋前想先估價','想知道統包大概多久','希望週末可以到現場'];
 const M=[];
@@ -292,7 +317,7 @@ for(let i=0;i<64;i++){
     styles,tone:gens[0]?gens[0].tone:'明亮',answers,gens,planFlip:rr()<.3,hasPlan:gens.some(g=>g.plan),vev:[],notes:[],
     booking:book?{slot:pick(['平日白天','平日晚上','週末']),note:pick(NOTES),t:joined+DAY*Math.floor(rr()*Math.max(1,ago)),st:wpick(BST,[40,25,18,10,7])}:null,
     owner:book?wpick(OWN,[4,4,2]):wpick(OWN,[2,2,6])};
-  m.status=book?(m.booking.st==='成交'?'成交':'已預約諮詢'):wpick(['新名單','已聯絡','暫不需要'],[60,28,12]);
+  m.status=book?(m.booking.st==='成交'?'已成交':'已預約諮詢'):wpick(['新名單','已聯絡','暫不需要'],[60,28,12]);
   m.last=Math.max(joined,...gens.map(g=>g.t),book?m.booking.t:0);if(m.last>TODAY)m.last=TODAY-36e5;
   if(m.status==='已聯絡'||book)m.notes.push({t:joined+DAY,who:m.owner==='未指派'?'Amy 林':m.owner,txt:book?'電話確認預約時段，客戶希望先看估價範圍。':'已致電，客戶表示交屋後再聯絡。'});
   if(gens.length>=2){const nc=rr()<.45?1+Math.floor(rr()*3):0,nb=rr()<.4?1+Math.floor(rr()*2):0;for(let c=0;c<nc;c++){const i=1+Math.floor(rr()*(gens.length-1)),j=Math.floor(rr()*i);m.vev.push({t:Math.min(TODAY,gens[i].t+6e4),type:'cmp',a:j+1,b:i+1});}for(let c=0;c<nb;c++){const i=1+Math.floor(rr()*(gens.length-1));m.vev.push({t:Math.min(TODAY,gens[i].t+9e4),type:'back',a:i});}}
@@ -318,7 +343,7 @@ const VIS=Math.round(M.length*3.6);
 let quota=10;const off=new Set();const LOG=[{t:TODAY-2*36e5,who:'Amy 林',act:'匯出會員名單（篩選：預算 151–200 萬，18 筆）'},{t:TODAY-DAY-5*36e5,who:'Kevin 陳',act:'查看會員 '+M[3].id+' 詳細資料'}];
 const STAFF=[['Sunny','管理員','sunny@…'],['Amy 林','業務','amy@…'],['Kevin 陳','業務','kevin@…'],['王設計師','設計師','design@…']];
 const PERM={'管理員':[1,1,1,1,1,1],'業務':[1,1,1,1,0,0],'設計師':[1,0,0,0,1,0]};
-const A={view:'dash',role:'管理員',q:'',f:{budget:'',size:'',movein:'',style:'',status:'',book:'',mkt:''},sort:['joined',-1],page:0,cur:null,bf:'待聯絡',modal:null,toast:''};
+const A={view:'dash',role:'管理員',q:'',f:{budget:'',size:'',movein:'',style:'',status:'',book:'',mkt:''},sort:['joined',-1],page:0,cur:null,bf:'待聯絡',modal:null,toast:'',contractOpen:false,ctView:'board',ctJob:null,ctTab:'now'};
 const can=i=>PERM[A.role][i];
 function planFor(m,g){const bak=[S.profile,S.answers,S.cur,S.styles];S.profile={size:m.size};S.answers=m.answers;S.cur={k:g?g.k:m.styles[0]};S.styles=m.styles;const P=makePlan(g?g.flip:m.planFlip);[S.profile,S.answers,S.cur,S.styles]=bak;return P;}
 const maskP=p=>can(1)?`${p.slice(0,4)}-${p.slice(4,7)}-${p.slice(7)}`:`${p.slice(0,4)}-***-${p.slice(7)}`;
@@ -327,28 +352,238 @@ const stc=s=>'s'+STATUS.indexOf(s);const bsc=s=>'s'+[0,1,2,3,4][BST.indexOf(s)];
 const log=act=>LOG.unshift({t:Date.now()>TODAY?TODAY+((Date.now()/1000)%3600)*1000:Date.now(),who:A.role==='管理員'?'Sunny':A.role==='業務'?'Amy 林':'王設計師',act});
 function toast(t){A.toast=t;const el=document.createElement('div');el.className='toast';el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2200);}
 
+/* ===================== 工程承包：平台發包管理系統 =====================
+   會員「已成交」＝委託平台。平台建立工程案件，選擇發包模式：
+   統包（整案交給一家統包商）或 分工種（平台統籌，拆工種派給工班）。
+   流程：01 前台 AI 諮詢（已完成）→ 02 丈量與工程範圍 → 招標比價 → 簽約 → 施工管理 → 驗收 → 保固
+   資料存在這台瀏覽器（kb.js 的共用資料）；金額、廠商皆為示範。 */
+function CT_STAGES(){return [
+  {k:'consult',t:'前台 AI 諮詢',d:'屋主在前台與邱大師數位分身完成諮詢、風格報告並成交'},
+  {k:'scope',t:'丈量・範圍・發包模式',d:'安排現場丈量，確認施作工種，選擇統包或分工種'},
+  {k:'tender',t:'招標比價',d:'邀請承包商報價，比較價格、工期與評分後選定'},
+  {k:'contract',t:'簽約',d:'屋主、平台、承包商三方合約，訂付款節點'},
+  {k:'build',t:'施工管理',d:'排程、施工回報、品管查驗、追加減'},
+  {k:'accept',t:'驗收',d:'缺失清單、改善、屋主簽收'},
+  {k:'warranty',t:'保固',d:'保固期、報修與承包商評價'}];}
+function CT_TRADES(){return ['保護拆除','水電','泥作防水','空調','木作','系統櫃','油漆','地坪','廚具衛浴','清潔'];}
+function CT_WEIGHT(){return {'保護拆除':.06,'水電':.15,'泥作防水':.11,'空調':.13,'木作':.20,'系統櫃':.12,'油漆':.07,'地坪':.08,'廚具衛浴':.06,'清潔':.02};}
+function CT_DAYS(){return {'保護拆除':5,'水電':10,'泥作防水':10,'空調':6,'木作':15,'系統櫃':8,'油漆':8,'地坪':5,'廚具衛浴':3,'清潔':2};}
+function CT_ORDER(){return [['保護拆除',0],['水電',5],['泥作防水',10],['空調',12],['木作',20],['系統櫃',32],['油漆',36],['地坪',42],['廚具衛浴',46],['清潔',49]];}
+function CT_CHECKS(){return [['水電配管查驗','水電',15],['防水試水 48 小時','泥作防水',20],['木作封板前查驗','木作',30],['油漆批土面檢查','油漆',42],['設備試運轉','廚具衛浴',49]];}
+function CT_SEED_CONTRACTORS(){return [
+  {id:'C01',name:'築境統包工程（示範）',type:'統包',trades:CT_TRADES(),region:'雙北',rating:4.8,cases:36,license:'室內裝修業登記證',state:'合作中'},
+  {id:'C02',name:'森居室內裝修（示範）',type:'統包',trades:CT_TRADES(),region:'雙北、桃園',rating:4.6,cases:52,license:'室內裝修業登記證',state:'合作中'},
+  {id:'C03',name:'禾豐營造裝修（示範）',type:'統包',trades:CT_TRADES(),region:'全台',rating:4.3,cases:88,license:'室內裝修業登記證',state:'合作中'},
+  {id:'C11',name:'阿明拆除工程行（示範）',type:'工班',trades:['保護拆除'],region:'雙北',rating:4.5,cases:120,license:'—',state:'合作中'},
+  {id:'C12',name:'正光水電（示範）',type:'工班',trades:['水電'],region:'雙北',rating:4.9,cases:95,license:'室內配線乙級技術士',state:'合作中'},
+  {id:'C13',name:'宏泰水電（示範）',type:'工班',trades:['水電'],region:'雙北、桃園',rating:4.4,cases:61,license:'室內配線乙級技術士',state:'合作中'},
+  {id:'C14',name:'穩固泥作防水（示範）',type:'工班',trades:['泥作防水'],region:'雙北',rating:4.6,cases:73,license:'—',state:'合作中'},
+  {id:'C15',name:'冷暖空調工程（示範）',type:'工班',trades:['空調'],region:'雙北',rating:4.7,cases:140,license:'冷凍空調乙級技術士',state:'合作中'},
+  {id:'C16',name:'木本木作（示範）',type:'工班',trades:['木作'],region:'雙北',rating:4.8,cases:66,license:'—',state:'合作中'},
+  {id:'C17',name:'匠心木作（示範）',type:'工班',trades:['木作'],region:'桃園',rating:4.2,cases:40,license:'—',state:'合作中'},
+  {id:'C18',name:'方格系統櫃（示範）',type:'工班',trades:['系統櫃'],region:'雙北、桃園',rating:4.5,cases:210,license:'—',state:'合作中'},
+  {id:'C19',name:'彩境油漆（示範）',type:'工班',trades:['油漆'],region:'雙北',rating:4.6,cases:150,license:'—',state:'合作中'},
+  {id:'C20',name:'平穩地坪工程（示範）',type:'工班',trades:['地坪'],region:'雙北',rating:4.4,cases:88,license:'—',state:'合作中'},
+  {id:'C21',name:'廚衛設備安裝（示範）',type:'工班',trades:['廚具衛浴'],region:'雙北',rating:4.7,cases:77,license:'—',state:'合作中'},
+  {id:'C22',name:'淨家細清（示範）',type:'工班',trades:['清潔'],region:'雙北、桃園',rating:4.5,cases:300,license:'—',state:'暫停合作'}];}
+
+const CT_DB=(()=>{const d=dbGet();return {jobs:(d.jobs||[]).filter(j=>M.some(m=>m.id===j.memberId)),cons:(d.contractors&&d.contractors.length)?d.contractors:CT_SEED_CONTRACTORS()};})();
+function CT_save(){dbSet({jobs:CT_DB.jobs,contractors:CT_DB.cons});}
+const CT_money=n=>'NT$ '+Math.round(n).toLocaleString();
+const CT_today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const CT_addDays=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const CT_diff=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+function CT_budget(m){const r=String(m.budget||'');const n=r.match(/(\d+)\D+(\d+)/);if(n)return (+n[1]+ +n[2])/2*1e4;if(/250/.test(r))return 300e4;if(/100 萬以下/.test(r))return 85e4;return 180e4;}
+const CT_STAGE_IX=k=>CT_STAGES().findIndex(s=>s.k===k);
+
+/* 由會員資料建立工程案件 */
+function ensureProject(m){let j=CT_DB.jobs.find(x=>x.memberId===m.id);if(j)return j;
+  j={id:'J'+String(CT_DB.jobs.length+101),memberId:m.id,name:m.name,stage:'scope',mode:'',created:CT_today(),budget:CT_budget(m),
+     scope:{date:'',done:false,trades:CT_TRADES().slice(),note:''},bids:[],award:{},contract:null,pays:[],start:'',tasks:[],logs:[],checks:[],changes:[],punch:[],handover:null,warranty:null,review:null};
+  CT_DB.jobs.push(j);CT_save();return j;}
+const PROJECTS=CT_DB.jobs;
+
+/* 示範案件：讓系統一打開就有正在施工的案子 */
+function CT_demo(){if(CT_DB.jobs.some(j=>j.demo))return;const m=M.find(x=>x.status==='已成交');if(!m)return;
+  const j=ensureProject(m);j.demo=true;j.mode='分工種';const st=CT_addDays(CT_today(),-26);
+  j.scope={date:CT_addDays(st,-30),done:true,trades:CT_TRADES().slice(),note:'全室翻修，保留主臥浴室格局'};
+  CT_TRADES().forEach(tr=>{const c=CT_DB.cons.filter(x=>x.type==='工班'&&x.trades.includes(tr));c.slice(0,2).forEach((x,i)=>j.bids.push({con:x.id,trade:tr,amount:Math.round(j.budget*CT_WEIGHT()[tr]*(i?1.08:.97)/1000)*1000,days:CT_DAYS()[tr]+(i?2:0),note:i?'含材料':'含材料、含清運'}));j.award[tr]=c[0]?c[0].id:'';});
+  CT_sign(j,st);j.stage='build';
+  j.tasks.forEach(t=>{const e=CT_diff(t.start,CT_today());t.pct=e>=t.dur?100:e>0?Math.round(e/t.dur*100):0;});
+  j.checks.forEach(c=>{if(CT_diff(c.date,CT_today())>0){c.state='合格';c.by='平台品管 王工務';}});
+  j.logs=[{date:CT_addDays(st,1),trade:'保護拆除',by:'阿明拆除工程行',text:'完成公共區域與電梯保護，開始拆除舊天花與廚房壁磚。',photo:'',ok:true},
+    {date:CT_addDays(st,7),trade:'水電',by:'正光水電',text:'全室配管完成 70%，廚房與主浴給排水管已到位，待平台查驗。',photo:'',ok:true},
+    {date:CT_addDays(st,15),trade:'水電',by:'平台品管 王工務',text:'水電配管查驗合格，迴路與插座位置與施工圖一致。',photo:'',ok:true},
+    {date:CT_addDays(st,19),trade:'泥作防水',by:'穩固泥作防水',text:'主浴、客浴防水塗佈完成，開始 48 小時試水。',photo:'',ok:true},
+    {date:CT_addDays(st,24),trade:'木作',by:'木本木作',text:'客廳弧形天花骨架完成，等候封板前查驗。',photo:'',ok:false}];
+  j.changes=[{date:CT_addDays(st,9),trade:'水電',item:'書房增設 2 組插座與網路線',amount:8500,state:'屋主已同意'},{date:CT_addDays(st,22),trade:'木作',item:'玄關高櫃加深 10 公分',amount:12000,state:'待屋主同意'}];
+  j.pays[0].state='已收款';j.pays[0].date=st;j.pays[1].state='已請款';CT_save();}
+
+/* 簽約：產生付款節點、排程與品管查驗點 */
+function CT_sign(j,start){const total=CT_total(j);j.start=start;
+  j.contract={date:CT_addDays(start,-5),total,parties:j.mode==='統包'?['屋主',''+'平台','統包商']:['屋主','平台','各工種工班'],signed:true};
+  j.pays=[['簽約',.3,'合約簽訂'],['水電完成',.3,'水電查驗合格'],['木作完成',.3,'木作封板查驗合格'],['驗收完成',.1,'屋主驗收簽收']].map(([n,p,c])=>({name:n,pct:p,cond:c,amount:Math.round(total*p),state:'未請款',date:''}));
+  j.tasks=CT_ORDER().filter(([tr])=>j.scope.trades.includes(tr)).map(([tr,off])=>({trade:tr,con:j.mode==='統包'?j.award['統包']:j.award[tr],start:CT_addDays(start,off),dur:CT_DAYS()[tr],pct:0}));
+  j.checks=CT_CHECKS().filter(([,tr])=>j.scope.trades.includes(tr)).map(([n,tr,off])=>({name:n,trade:tr,date:CT_addDays(start,off),state:'待查驗',by:''}));}
+function CT_total(j){if(j.mode==='統包'){const b=j.bids.find(x=>x.trade==='統包'&&x.con===j.award['統包']);return b?b.amount:0;}
+  return j.scope.trades.reduce((s,tr)=>{const b=j.bids.find(x=>x.trade===tr&&x.con===j.award[tr]);return s+(b?b.amount:0);},0);}
+const CT_con=id=>CT_DB.cons.find(c=>c.id===id)||{name:'—'};
+
+/* ---------- 畫面 ---------- */
+function CT_nav(){const j=A.ctJob&&CT_DB.jobs.find(x=>x.id===A.ctJob);
+  const b=(a,t,on)=>`<button class="${on?'on':''}" data-ct="${a}">${t}</button>`;
+  return b('board','案件看板',A.ctView==='board'&&!j)+b('cons','承包商管理',A.ctView==='cons')+(j?b('job:'+j.id,'▸ '+esc(j.id)+' '+esc(j.name.replace('（前台真實資料）','')),A.ctView==='job'):'');}
+function contracting(){CT_demo();const v=A.ctView||'board';return v==='cons'?CT_consView():v==='job'?CT_jobView():CT_board();}
+function CT_board(){const S=CT_STAGES(),J=CT_DB.jobs;
+  const money=J.filter(j=>j.contract).reduce((s,j)=>s+j.contract.total,0);
+  return `<div class="head"><div><h1>工程承包<small style="font-size:16px;font-weight:400;color:var(--mute);margin-left:10px">（第二階段，待後續訪談）</small></h1><p>01 前台 AI 諮詢在前台完成；會員設為「已成交」即委託平台，系統自動建立工程案件，從 02 丈量開始。每案可選「統包」整案交給一家統包商，或「分工種」由平台統籌派給工班。</p></div><button class="btn ghost" data-ct="cons">承包商管理</button></div>
+  <div class="kpis"><div class="kpi"><span>工程案件</span><b>${J.length}</b></div><div class="kpi"><span>施工中</span><b>${J.filter(j=>j.stage==='build').length}</b></div><div class="kpi"><span>招標中</span><b>${J.filter(j=>j.stage==='tender').length}</b></div><div class="kpi act"><span>待屋主同意的追加減</span><b>${J.reduce((s,j)=>s+j.changes.filter(c=>c.state==='待屋主同意').length,0)}</b></div><div class="kpi"><span>已簽約工程總額</span><b style="font-size:22px">${CT_money(money)}</b><small>示範金額</small></div></div>
+  <div class="ctboard">${S.slice(1).map(s=>{const L=J.filter(j=>j.stage===s.k);return `<div class="ctcol"><div class="ctch"><b>${String(CT_STAGE_IX(s.k)+1).padStart(2,'0')} ${s.t}</b><span class="note">${L.length}</span></div><p class="note">${s.d}</p>${L.map(j=>{const m=M.find(x=>x.id===j.memberId)||{};return `<button class="ctcard" data-ct="job:${j.id}"><b>${esc(j.id)}｜${esc(j.name.replace('（前台真實資料）',''))}</b><span class="note">${esc(m.house||'')} · ${esc(m.size||'')}</span><span class="tg">${j.mode||'待選模式'}</span>${j.stage==='build'?`<div class="ctbar"><i style="width:${CT_progress(j)}%"></i></div><span class="note">施工進度 ${CT_progress(j)}%</span>`:''}</button>`;}).join('')||'<p class="note" style="padding:8px 0">—</p>'}</div>`;}).join('')}</div>
+  ${J.length?'':'<div class="empty">目前沒有工程案件。到會員名單把會員狀態改為「已成交」，就會在這裡建立案件。</div>'}`;}
+function CT_progress(j){if(!j.tasks.length)return 0;const tot=j.tasks.reduce((s,t)=>s+t.dur,0);return Math.round(j.tasks.reduce((s,t)=>s+t.dur*t.pct/100,0)/tot*100);}
+function CT_consView(){const C=CT_DB.cons;
+  return `<div class="head"><div><h1>承包商管理</h1><p>平台合作的統包商與各工種工班。招標時依工種、地區與評分邀請報價。</p></div><button class="btn ghost" data-ct="board">← 回到案件看板</button></div>
+  <div class="box"><h2>新增承包商</h2><div class="tools"><input id="cnName" placeholder="公司或工班名稱"><select id="cnType"><option>工班</option><option>統包</option></select><select id="cnTrade">${CT_TRADES().map(t=>`<option>${t}</option>`).join('')}</select><input id="cnRegion" placeholder="服務地區" style="max-width:140px"><input id="cnLic" placeholder="證照" style="max-width:180px"><button class="btn sm" data-ct="conAdd">新增</button></div></div>
+  <div class="box scroll"><table class="stack"><thead><tr><th>承包商</th><th>類型</th><th>工種</th><th>地區</th><th>證照</th><th class="num">評分</th><th class="num">完工案件</th><th>狀態</th></tr></thead><tbody>${C.map(c=>`<tr><td class="nm"><b>${esc(c.name)}</b><span>${c.id}</span></td><td data-l="類型">${c.type}</td><td data-l="工種">${c.type==='統包'?'全工種':c.trades.map(esc).join('、')}</td><td data-l="地區">${esc(c.region)}</td><td data-l="證照">${esc(c.license)}</td><td class="num" data-l="評分">★ ${c.rating.toFixed(1)}</td><td class="num" data-l="完工案件">${c.cases}</td><td data-l="狀態"><select data-ctcon="${c.id}">${['合作中','暫停合作'].map(s=>`<option ${s===c.state?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`;}
+
+function CT_stepper(j){const S=CT_STAGES(),cur=CT_STAGE_IX(j.stage);return `<ol class="ctstep">${S.map((s,i)=>`<li class="${i<cur?'done':i===cur?'now':''}" ${i===0?'data-ct="tab:consult" style="cursor:pointer"':''}><b>${String(i+1).padStart(2,'0')}</b>${s.t}</li>`).join('')}</ol>`;}
+function CT_jobView(){const j=CT_DB.jobs.find(x=>x.id===A.ctJob);if(!j)return CT_board();const m=M.find(x=>x.id===j.memberId)||{};const tab=A.ctTab||'now';
+  const tabs=[['consult','01 前台 AI 諮詢'],['now','目前階段'],['schedule','排程'],['log','施工回報'],['money','合約與付款'],['change','追加減'],['punch','驗收缺失'],['info','案件資料']];
+  const body={consult:CT_consult,now:CT_now,schedule:CT_schedule,log:CT_logs,money:CT_money2,change:CT_changes,punch:CT_punch,info:CT_info}[tab](j,m);
+  return `<button class="back" data-ct="board">← 回到案件看板</button>
+  <div class="mh"><div><h1>${esc(j.id)}｜${esc(j.name.replace('（前台真實資料）',''))}</h1><p class="note" style="margin-top:6px">${esc(m.house||'')} · ${esc(m.size||'')} · 預算 ${esc(m.budget||'')} · 建案 ${j.created}${j.mode?' · 發包模式：<b>'+j.mode+'</b>':''}${j.contract?' · 合約 '+CT_money(j.contract.total):''}</p></div><button class="btn ghost sm" data-a="open:${m.id}">會員資料</button></div>
+  ${CT_stepper(j)}
+  <div class="tools ctt">${tabs.map(([k,t])=>`<button class="btn ${tab===k?'':'ghost'} sm" data-ct="tab:${k}">${t}</button>`).join('')}</div>${body}`;}
+
+/* 目前階段：每一步要做的事 */
+function CT_now(j,m){const s=j.stage;
+  if(s==='scope')return `<div class="box"><h2>02 丈量・工程範圍・發包模式</h2><p class="sub">01 前台 AI 諮詢的屋況、預算、風格已帶入（見「01 前台 AI 諮詢」頁籤）。平台工務到現場丈量後，確認範圍與發包方式。</p>
+   <h2 style="margin-top:14px;font-size:16px">① 現場丈量</h2><div class="tools"><label class="fld">丈量日期<input type="date" id="scDate" value="${j.scope.date}"></label><label class="fld" style="flex:1">現場備註<input id="scNote" value="${esc(j.scope.note)}" placeholder="例如：保留主臥浴室格局、管委會只能平日施工"></label></div>
+   <h2 style="margin-top:16px;font-size:16px">② 施作工種</h2><p class="note">招標與排程都依這裡勾選的工種</p><div class="ctchips">${CT_TRADES().map(t=>`<label class="ctchip"><input type="checkbox" data-sctrade="${t}" ${j.scope.trades.includes(t)?'checked':''}> ${t}</label>`).join('')}</div>
+   <h2 style="margin-top:16px;font-size:16px">③ 發包模式</h2><div class="grid2"><button class="ctpick ${j.mode==='統包'?'on':''}" data-ct="mode:統包"><b>統包</b><span>整案交給一家統包商，平台負責招標比價、品管查驗、代收代付與驗收保固。屋主只有單一窗口。</span></button><button class="ctpick ${j.mode==='分工種'?'on':''}" data-ct="mode:分工種"><b>分工種</b><span>平台統籌排程與監工，拆工種分別派給工班，逐項比價。適合工種明確、預算要精算的案子。</span></button></div>
+   <div class="tools" style="margin-top:14px"><button class="btn" data-ct="scopeDone">確認範圍與模式，開始招標</button></div></div>`;
+  if(s==='tender')return CT_tender(j);
+  if(s==='contract'){const total=CT_total(j);return `<div class="box"><h2>04 簽約</h2><p class="sub">三方合約：屋主、平台、${j.mode==='統包'?'統包商 '+esc(CT_con(j.award['統包']).name):'各工種工班'}。工程款由平台代收，依付款節點撥付給承包商。</p>
+   <dl><dt>合約金額</dt><dd><b>${CT_money(total)}</b>（示範）</dd><dt>付款節點</dt><dd>簽約 30%｜水電完成 30%｜木作完成 30%｜驗收 10%</dd><dt>預計開工</dt><dd><input type="date" id="ctStart" value="${CT_addDays(CT_today(),7)}"></dd></dl>
+   <div class="tools" style="margin-top:14px"><button class="btn" data-ct="sign">三方簽約完成，產生排程</button></div></div>`;}
+  if(s==='build'){const pend=j.checks.filter(c=>c.state==='待查驗'&&CT_diff(c.date,CT_today())>=-3),chg=j.changes.filter(c=>c.state==='待屋主同意');
+    return `<div class="kpis"><div class="kpi"><span>施工進度</span><b>${CT_progress(j)}%</b><small>開工 ${j.start}</small></div><div class="kpi"><span>預計完工</span><b style="font-size:22px">${CT_end(j)}</b></div><div class="kpi act"><span>近期品管查驗</span><b>${pend.length}</b></div><div class="kpi act"><span>待屋主同意追加減</span><b>${chg.length}</b></div></div>
+    <div class="box"><h2>品管查驗點</h2><p class="sub">平台在關鍵工序前查驗，合格後才能進行下一步並撥付對應款項。</p><table class="stack"><thead><tr><th>查驗項目</th><th>工種</th><th>預定日</th><th>結果</th><th>查驗人</th></tr></thead><tbody>${j.checks.map((c,i)=>`<tr><td><b>${c.name}</b></td><td data-l="工種">${c.trade}</td><td data-l="預定日">${c.date}</td><td data-l="結果"><select data-ctchk="${i}">${['待查驗','合格','不合格，需改善'].map(x=>`<option ${x===c.state?'selected':''}>${x}</option>`).join('')}</select></td><td data-l="查驗人">${esc(c.by||'—')}</td></tr>`).join('')}</tbody></table></div>
+    <div class="tools"><button class="btn" data-ct="toAccept">施工完成，進入驗收</button><button class="btn ghost" data-ct="tab:schedule">看排程</button><button class="btn ghost" data-ct="tab:log">施工回報</button></div>`;}
+  if(s==='accept')return `<div class="box"><h2>06 驗收</h2><p class="sub">平台與屋主一起逐空間驗收，列出缺失並限期改善。全部改善後屋主簽收，撥付驗收款。</p>${CT_punch(j)}<div class="tools" style="margin-top:12px"><button class="btn" data-ct="handover" ${j.punch.some(p=>p.state!=='已改善')?'disabled title="還有缺失未改善"':''}>屋主簽收，進入保固</button></div></div>`;
+  return `<div class="box"><h2>07 保固</h2><dl><dt>交屋日</dt><dd>${j.handover||'—'}</dd><dt>保固期限</dt><dd>${j.warranty||'—'}（示範：一年）</dd></dl>
+   <h2 style="margin-top:16px">承包商評價</h2>${j.review?`<p>★ ${j.review.score}｜${esc(j.review.text)}</p>`:`<div class="tools"><select id="rvScore">${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select><input id="rvText" placeholder="屋主或平台對承包商的評價" style="flex:1"><button class="btn sm" data-ct="review">送出評價</button></div>`}</div>`;}
+function CT_end(j){if(!j.tasks.length)return '—';return j.tasks.map(t=>CT_addDays(t.start,t.dur)).sort().pop();}
+
+function CT_consult(j,m){const g=m.gens||[];return `<div class="box"><h2>01 前台 AI 諮詢（已完成）</h2><p class="sub">屋主在前台跟邱大師數位分身完成諮詢與風格報告，由業務跟進後成交、委託平台。以下資料自動帶入工程案件，不需重填。</p>
+  <div class="grid2"><div><dl><dt>屋況</dt><dd>${esc(m.house||'—')}</dd><dt>坪數</dt><dd>${esc(m.size||'—')}</dd><dt>預算</dt><dd>${esc(m.budget||'—')}</dd><dt>交屋</dt><dd>${esc(m.movein||'—')}</dd><dt>縣市</dt><dd>${esc(m.city||'—')}</dd><dt>負責業務</dt><dd>${esc(m.owner||'—')}</dd></dl></div>
+  <div><p class="note">AI 了解到的屋主</p><div>${(m.styles||[]).map(k=>`<span class="tg">${STY[k]?STY[k].n:esc(k)}</span>`).join('')}${m.tone?`<span class="tg">${esc(m.tone)}色調</span>`:''}${(m.answers||[]).map(a=>`<span class="tg">${esc(a)}</span>`).join('')}</div>
+  <p class="note" style="margin-top:10px">AI 生成 ${g.length} 版風格圖${g.some(x=>x.saved)?'，屋主有保存的版本':''}${m.booking?'；預約：'+esc(m.booking.slot):''}</p></div></div>
+  <div class="tools" style="margin-top:12px"><button class="btn ghost sm" data-a="open:${m.id}">看完整會員資料</button>${j.stage==='scope'?'<button class="btn sm" data-ct="tab:now">前往 02 丈量與範圍</button>':''}</div></div>`;}
+
+/* 招標比價 */
+function CT_tender(j){const trades=j.mode==='統包'?['統包']:j.scope.trades;
+  const pool=tr=>CT_DB.cons.filter(c=>c.state==='合作中'&&(tr==='統包'?c.type==='統包':c.type==='工班'&&c.trades.includes(tr)));
+  const all=trades.every(tr=>j.award[tr]);
+  return `<div class="box"><h2>03 招標比價</h2><p class="sub">${j.mode==='統包'?'邀請統包商報價，比較總價、工期與評分後選定一家。':'每個工種邀請工班報價，逐項選定。'}報價為示範金額。</p>
+  ${trades.map(tr=>{const B=j.bids.filter(b=>b.trade===tr),inv=pool(tr).filter(c=>!B.some(b=>b.con===c.id));
+    return `<div class="cttr"><div class="vh"><b>${tr}</b>${j.award[tr]?`<span class="st s2">已選定：${esc(CT_con(j.award[tr]).name)}</span>`:'<span class="st s0">待選定</span>'}</div>
+    ${B.length?`<table class="stack"><thead><tr><th>承包商</th><th class="num">報價</th><th class="num">工期</th><th class="num">評分</th><th>說明</th><th></th></tr></thead><tbody>${B.map(b=>{const c=CT_con(b.con),low=Math.min(...B.map(x=>x.amount))===b.amount;return `<tr><td><b>${esc(c.name)}</b></td><td class="num" data-l="報價">${CT_money(b.amount)}${low?' <span class="tg">最低</span>':''}</td><td class="num" data-l="工期">${b.days} 天</td><td class="num" data-l="評分">★ ${c.rating.toFixed(1)}</td><td data-l="說明">${esc(b.note)}</td><td><button class="btn ${j.award[tr]===b.con?'':'ghost'} sm" data-ct="award:${tr}|${b.con}">${j.award[tr]===b.con?'已選定':'選定'}</button></td></tr>`;}).join('')}</tbody></table>`:'<p class="note">還沒有報價。</p>'}
+    ${inv.length?`<div class="tools" style="margin-top:8px"><select data-ctinv="${tr}">${inv.map(c=>`<option value="${c.id}">${esc(c.name)}（★${c.rating.toFixed(1)}，${esc(c.region)}）</option>`).join('')}</select><button class="btn ghost sm" data-ct="invite:${tr}">邀請報價</button></div>`:''}</div>`;}).join('')}
+  <div class="vh" style="margin-top:14px"><b>合計 ${CT_money(CT_total(j))}</b><button class="btn" data-ct="toContract" ${all?'':'disabled title="每個工種都要選定承包商"'}>選定完成，進入簽約</button></div></div>`;}
+
+function CT_schedule(j){if(!j.tasks.length)return '<div class="box empty">簽約後會依工種自動產生排程。</div>';
+  const s0=j.start,end=CT_end(j),span=Math.max(1,CT_diff(s0,end)),td=CT_diff(s0,CT_today());
+  return `<div class="box"><h2>工程排程</h2><p class="sub">開工 ${s0}，預計完工 ${end}，共 ${span} 天。右側可直接調整開始日與完成百分比。</p><div class="gantt">${j.tasks.map((t,i)=>{const l=CT_diff(s0,t.start)/span*100,w=t.dur/span*100;return `<div class="gr"><div class="gl"><b>${t.trade}</b><span class="note">${esc(CT_con(t.con).name)}</span></div><div class="gt">${td>=0&&td<=span?`<i class="gtoday" style="left:${td/span*100}%"></i>`:''}<div class="gb ${t.pct>=100?'done':t.pct>0?'run':''}" style="left:${l}%;width:${w}%"><span>${t.pct}%</span></div></div><div class="ge"><input type="date" data-ctts="${i}" value="${t.start}"><input type="number" min="0" max="100" step="10" data-ctpct="${i}" value="${t.pct}" aria-label="${t.trade} 進度"></div></div>`;}).join('')}</div><p class="note" style="margin-top:8px">直線為今天。</p></div>`;}
+function CT_logs(j){return `<div class="box"><h2>新增施工回報</h2><div class="tools"><input type="date" id="lgDate" value="${CT_today()}"><select id="lgTrade">${(j.scope.trades||CT_TRADES()).map(t=>`<option>${t}</option>`).join('')}</select><input id="lgBy" placeholder="回報人（工班或平台工務）" style="max-width:200px"></div><textarea id="lgText" placeholder="今天完成的工作、遇到的問題" style="width:100%;margin-top:8px;min-height:70px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit"></textarea><div class="tools" style="margin-top:8px"><label class="btn ghost sm" style="position:relative;overflow:hidden">附照片<input type="file" id="lgPhoto" accept="image/*" style="position:absolute;inset:0;opacity:0"></label><span class="note" id="lgPh"></span><button class="btn sm" data-ct="logAdd">送出回報</button></div></div>
+  <div class="box"><h2>施工回報紀錄</h2>${j.logs.length?`<ul class="tl">${j.logs.slice().sort((a,b)=>a.date<b.date?1:-1).map(l=>`<li><time>${l.date}</time><span><b>${esc(l.trade)}｜${esc(l.by)}</b>：${esc(l.text)}${l.photo?`<br><img src="${l.photo}" alt="施工照片" style="max-width:260px;border-radius:8px;margin-top:6px">`:''}</span></li>`).join('')}</ul>`:'<p class="note">還沒有回報。</p>'}</div>`;}
+function CT_money2(j){if(!j.contract)return '<div class="box empty">簽約後產生付款節點。</div>';const add=j.changes.filter(c=>c.state==='屋主已同意').reduce((s,c)=>s+c.amount,0);
+  return `<div class="kpis"><div class="kpi"><span>合約金額</span><b style="font-size:22px">${CT_money(j.contract.total)}</b></div><div class="kpi"><span>已同意追加減</span><b style="font-size:22px">${CT_money(add)}</b></div><div class="kpi"><span>已收款</span><b style="font-size:22px">${CT_money(j.pays.filter(p=>p.state==='已收款').reduce((s,p)=>s+p.amount,0))}</b></div></div>
+  <div class="box"><h2>付款節點（平台代收代付）</h2><p class="sub">屋主付款給平台，平台在查驗合格後撥付給承包商。金額為示範。</p><table class="stack"><thead><tr><th>節點</th><th>條件</th><th class="num">比例</th><th class="num">金額</th><th>狀態</th></tr></thead><tbody>${j.pays.map((p,i)=>`<tr><td><b>${p.name}</b></td><td data-l="條件">${p.cond}</td><td class="num" data-l="比例">${Math.round(p.pct*100)}%</td><td class="num" data-l="金額">${CT_money(p.amount)}</td><td data-l="狀態"><select data-ctpay="${i}">${['未請款','已請款','已收款','已撥付承包商'].map(x=>`<option ${x===p.state?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>
+  <div class="box"><h2>合約</h2><dl><dt>簽約日</dt><dd>${j.contract.date}</dd><dt>簽約方</dt><dd>${j.contract.parties.join('、')}</dd><dt>承包商</dt><dd>${j.mode==='統包'?esc(CT_con(j.award['統包']).name):j.scope.trades.map(t=>t+'：'+esc(CT_con(j.award[t]).name)).join('<br>')}</dd></dl></div>`;}
+function CT_changes(j){return `<div class="box"><h2>新增追加減</h2><p class="sub">施工中的變更都要記錄，屋主同意後才施作與計價。</p><div class="tools"><select id="chTrade">${(j.scope.trades||CT_TRADES()).map(t=>`<option>${t}</option>`).join('')}</select><input id="chItem" placeholder="變更內容" style="flex:1"><input type="number" id="chAmt" placeholder="金額（減項填負數）" style="max-width:180px"><button class="btn sm" data-ct="chAdd">新增</button></div></div>
+  <div class="box"><h2>追加減紀錄</h2>${j.changes.length?`<table class="stack"><thead><tr><th>日期</th><th>工種</th><th>內容</th><th class="num">金額</th><th>屋主</th></tr></thead><tbody>${j.changes.map((c,i)=>`<tr><td>${c.date}</td><td data-l="工種">${c.trade}</td><td data-l="內容">${esc(c.item)}</td><td class="num" data-l="金額">${CT_money(c.amount)}</td><td data-l="屋主"><select data-ctchg="${i}">${['待屋主同意','屋主已同意','屋主不同意'].map(x=>`<option ${x===c.state?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`:'<p class="note">沒有追加減。</p>'}</div>`;}
+function CT_punch(j){return `<div class="box"><h2>驗收缺失</h2><div class="tools"><input id="pnSpace" placeholder="空間" style="max-width:120px"><input id="pnIssue" placeholder="缺失內容" style="flex:1"><select id="pnTrade">${(j.scope.trades||CT_TRADES()).map(t=>`<option>${t}</option>`).join('')}</select><input type="date" id="pnDue" value="${CT_addDays(CT_today(),7)}"><button class="btn sm" data-ct="pnAdd">新增缺失</button></div>
+  ${j.punch.length?`<table class="stack" style="margin-top:10px"><thead><tr><th>空間</th><th>缺失</th><th>負責工種</th><th>改善期限</th><th>狀態</th></tr></thead><tbody>${j.punch.map((p,i)=>`<tr><td>${esc(p.space)}</td><td data-l="缺失">${esc(p.issue)}</td><td data-l="負責工種">${p.trade}</td><td data-l="改善期限">${p.due}</td><td data-l="狀態"><select data-ctpn="${i}">${['待改善','改善中','已改善'].map(x=>`<option ${x===p.state?'selected':''}>${x}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`:'<p class="note" style="margin-top:8px">沒有缺失。</p>'}</div>`;}
+function CT_info(j,m){return `<div class="grid2"><div class="box"><h2>會員帶入資料</h2><dl><dt>屋況</dt><dd>${esc(m.house||'—')}</dd><dt>坪數</dt><dd>${esc(m.size||'—')}</dd><dt>預算</dt><dd>${esc(m.budget||'—')}</dd><dt>交屋</dt><dd>${esc(m.movein||'—')}</dd><dt>縣市</dt><dd>${esc(m.city||'—')}</dd><dt>偏好</dt><dd>${(m.styles||[]).map(k=>STY[k]?STY[k].n:k).join('、')}</dd></dl></div>
+  <div class="box"><h2>工程範圍</h2><dl><dt>丈量日</dt><dd>${j.scope.date||'—'}</dd><dt>備註</dt><dd>${esc(j.scope.note||'—')}</dd><dt>工種</dt><dd>${j.scope.trades.join('、')}</dd><dt>發包模式</dt><dd>${j.mode||'—'}</dd></dl></div></div>`;}
+
+/* ---------- 操作 ---------- */
+function CT_go(v,extra){A.view='contracting';A.contractOpen=true;A.ctView=v;Object.assign(A,extra||{});render();scrollTo(0,0);}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ct]');if(!t)return;const [a,v]=t.dataset.ct.split(/:(.*)/s);const j=CT_DB.jobs.find(x=>x.id===A.ctJob);const val=id=>{const el=document.getElementById(id);return el?el.value.trim():'';};
+  if(a==='board')return CT_go('board',{ctJob:null});
+  if(a==='cons')return CT_go('cons');
+  if(a==='job')return CT_go('job',{ctJob:v,ctTab:'now'});
+  if(a==='tab'){A.ctTab=v;render();return;}
+  if(a==='conAdd'){const n=val('cnName');if(!n){toast('請填承包商名稱');return;}const ty=val('cnType');CT_DB.cons.push({id:'C'+(CT_DB.cons.length+30),name:n,type:ty,trades:ty==='統包'?CT_TRADES():[val('cnTrade')],region:val('cnRegion')||'—',rating:4.0,cases:0,license:val('cnLic')||'—',state:'合作中'});CT_save();render();toast('已新增承包商');return;}
+  if(!j)return;
+  if(a==='mode'){j.scope.date=val('scDate')||j.scope.date;j.scope.note=val('scNote')||j.scope.note;if(j.mode!==v){j.award={};j.bids=[];}j.mode=v;log(`工程 ${j.id} 選擇發包模式：${v}`);}
+  else if(a==='scopeDone'){j.scope.date=val('scDate');j.scope.note=val('scNote');if(!j.scope.date){toast('請填丈量日期');return;}if(!j.scope.trades.length){toast('至少勾選一個工種');return;}if(!j.mode){toast('請選擇發包模式：統包或分工種');return;}j.scope.done=true;j.stage='tender';}
+  else if(a==='invite'){const sel=document.querySelector(`[data-ctinv="${v}"]`);if(!sel)return;const c=CT_con(sel.value);const base=v==='統包'?j.scope.trades.reduce((s,tr)=>s+CT_WEIGHT()[tr],0)*j.budget*1.05:j.budget*CT_WEIGHT()[v];const k=0.9+((c.id.charCodeAt(2)*7)%20)/100;
+    j.bids.push({con:c.id,trade:v,amount:Math.round(base*k/1000)*1000,days:v==='統包'?50+((c.cases)%15):CT_DAYS()[v]+((c.cases)%4),note:'示範報價，含材料與清運'});toast(`已邀請 ${c.name} 報價（示範：立即回覆）`);}
+  else if(a==='award'){const [tr,cid]=v.split('|');j.award[tr]=cid;}
+  else if(a==='toContract'){j.stage='contract';}
+  else if(a==='sign'){CT_sign(j,val('ctStart')||CT_today());j.stage='build';j.pays[0].state='已請款';log(`工程 ${j.id} 三方簽約完成`);toast('已簽約，排程與付款節點已產生');}
+  else if(a==='toAccept'){if(j.checks.some(c=>c.state!=='合格')&&!confirmLike(t)){return;}j.tasks.forEach(x=>x.pct=100);j.stage='accept';}
+  else if(a==='logAdd'){const tx=val('lgText');if(!tx){toast('請填回報內容');return;}j.logs.push({date:val('lgDate')||CT_today(),trade:val('lgTrade'),by:val('lgBy')||'平台工務',text:tx,photo:CT_photo||'',ok:true});CT_photo=null;toast('已送出施工回報');}
+  else if(a==='chAdd'){const it=val('chItem'),am=Number(val('chAmt'));if(!it||!am){toast('請填變更內容與金額');return;}j.changes.push({date:CT_today(),trade:val('chTrade'),item:it,amount:am,state:'待屋主同意'});}
+  else if(a==='pnAdd'){const is=val('pnIssue');if(!is){toast('請填缺失內容');return;}j.punch.push({space:val('pnSpace')||'—',issue:is,trade:val('pnTrade'),due:val('pnDue'),state:'待改善'});}
+  else if(a==='handover'){j.handover=CT_today();j.warranty=CT_addDays(CT_today(),365);j.stage='warranty';const last=j.pays[j.pays.length-1];if(last)last.state='已請款';}
+  else if(a==='review'){j.review={score:val('rvScore'),text:val('rvText')||'—'};}
+  CT_save();render();});
+function confirmLike(t){if(t.dataset.sure){return true;}t.dataset.sure='1';t.textContent='還有查驗未合格，再按一次確認';setTimeout(()=>{delete t.dataset.sure;t.textContent='施工完成，進入驗收';},3000);return false;}
+let CT_photo=null;
+document.addEventListener('change',e=>{const t=e.target,j=CT_DB.jobs.find(x=>x.id===A.ctJob);
+  if(t.dataset.ctcon){const c=CT_DB.cons.find(x=>x.id===t.dataset.ctcon);c.state=t.value;CT_save();toast('已更新');return;}
+  if(t.id==='lgPhoto'&&t.files[0]){const f=t.files[0],img=new Image();img.onload=()=>{const k=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);CT_photo=c.toDataURL('image/jpeg',.75);const n=document.getElementById('lgPh');if(n)n.textContent='已附：'+f.name;};img.src=URL.createObjectURL(f);return;}
+  if(!j)return;let re=true;
+  if(t.dataset.sctrade){const tr=t.dataset.sctrade;j.scope.trades=t.checked?CT_TRADES().filter(x=>j.scope.trades.includes(x)||x===tr):j.scope.trades.filter(x=>x!==tr);re=false;}
+  else if(t.dataset.ctchk){const c=j.checks[+t.dataset.ctchk];c.state=t.value;c.by='平台品管';if(t.value==='合格'){const p=j.pays.find(p=>p.cond.startsWith(c.trade==='水電'?'水電':c.trade==='木作'?'木作':'__'));if(p&&p.state==='未請款')p.state='已請款';}}
+  else if(t.dataset.ctpct){j.tasks[+t.dataset.ctpct].pct=Math.max(0,Math.min(100,+t.value||0));}
+  else if(t.dataset.ctts){j.tasks[+t.dataset.ctts].start=t.value;}
+  else if(t.dataset.ctpay){const p=j.pays[+t.dataset.ctpay];p.state=t.value;p.date=CT_today();}
+  else if(t.dataset.ctchg){j.changes[+t.dataset.ctchg].state=t.value;}
+  else if(t.dataset.ctpn){j.punch[+t.dataset.ctpn].state=t.value;}
+  else return;
+  CT_save();if(re)render();});
+
+M.filter(m=>m.status==='已成交').forEach(ensureProject);
+
 /* ---------- sidebar ---------- */
 function side(){const pend=M.filter(m=>m.booking&&m.booking.st==='待聯絡').length,newc=M.filter(m=>m.status==='新名單').length;
   const N=[['dash','數據總覽',''],['members','會員名單',newc],['book','預約管理',pend],['ai','AI 用量與成本',''],['styles','風格圖庫',''],['kb','大師題庫',''],['acct','帳號與權限','']];
+  const inContract=A.view==='contracting';
   $('side').innerHTML=`<div class="brand">杰初 AI 設計師<small>後台 · 第一階段</small></div>${N.map(([k,t,c])=>`<button class="nv ${A.view===k||(k==='members'&&A.view==='member')?'on':''}" data-a="go:${k}"><span>${t}</span>${c?`<b>${c}</b>`:''}</button>`).join('')}
+  <div class="navgroup"><button class="nv navtoggle ${inContract?'on':''}" data-a="contractToggle" aria-expanded="${A.contractOpen?'true':'false'}" aria-controls="contractSub"><span>工程承包<small style="display:block;font-size:11px;opacity:.75;font-weight:400">第二階段・待後續訪談</small></span>${CT_DB.jobs.length?`<b>${CT_DB.jobs.length}</b>`:''}<span class="chev">▶</span></button></div><div class="subnav" id="contractSub" ${A.contractOpen?'':'hidden'}>${CT_nav()}</div>
   <div class="role"><label for="role">目前身分（示意權限）</label><select id="role">${Object.keys(PERM).map(r=>`<option ${r===A.role?'selected':''}>${r}</option>`).join('')}</select></div>
   <div class="side-foot">資料為示意樣本，共 ${M.length} 位會員；正式版接前台會員資料庫。</div>`;}
+
 
 /* ---------- dashboard ---------- */
 function dash(){
   const n=M.length,wk=M.filter(m=>m.joined>TODAY-7*DAY).length,pwk=M.filter(m=>m.joined<=TODAY-7*DAY&&m.joined>TODAY-14*DAY).length;
-  const g1=M.filter(m=>m.gens.length).length,pl=M.filter(m=>m.hasPlan).length,bk=M.filter(m=>m.booking).length,pend=M.filter(m=>m.booking&&m.booking.st==='待聯絡').length,newc=M.filter(m=>m.status==='新名單').length;
-  const F=[['訪客（示意）',VIS],['註冊會員',n],['完成房屋資料',n],['生成第一張',g1],['生成平面圖',pl],['預約諮詢',bk]];
-  const sc={};M.forEach(m=>m.styles.forEach(k=>sc[k]=(sc[k]||0)+1));const sk=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);const smax=sc[sk[0]];
-  const bc=PQ[2][2].map(b=>[b,M.filter(m=>m.budget===b).length]);const bmax=Math.max(...bc.map(x=>x[1]));
-  return `<div class="head"><div><h1>本月新增 ${M.filter(m=>m.joined>TODAY-30*DAY).length} 位會員，${pend} 筆預約等你聯絡</h1><p>資料截至 12/1 10:00 · 最近 30 天</p></div><button class="btn brass" data-a="go:book">處理待聯絡預約</button></div>
-  <div class="kpis"><div class="kpi"><span>註冊會員</span><b>${n}</b><small>近 7 天 +${wk}（前 7 天 +${pwk}）</small></div><div class="kpi"><span>訪客 → 註冊</span><b>${Math.round(n/VIS*100)}%</b><small>任何設計動作前需登入</small></div><div class="kpi"><span>生成風格圖</span><b>${M.reduce((s,m)=>s+m.gens.length,0)}</b><small>平均每人 ${(M.reduce((s,m)=>s+m.gens.length,0)/n).toFixed(1)} 張</small></div><div class="kpi"><span>預約諮詢</span><b>${bk}</b><small>註冊後 ${Math.round(bk/n*100)}% 預約</small></div><div class="kpi act"><span>新名單未聯絡</span><b>${newc}</b><small>建議 48 小時內聯絡</small></div></div>
-  <div class="grid2"><div class="box"><h2>從訪客到預約，最大的流失在「${(()=>{let w=1,r=1;for(let i=1;i<F.length;i++){const x=F[i][1]/F[i-1][1];if(x<r){r=x;w=i;}}return F[w-1][0].replace('（示意）','')+' → '+F[w][0];})()}」</h2><p class="sub">每一步的人數與相對上一步的比例</p><div class="fn">${F.map(([t,v],i)=>`<div class="fr"><span>${t}</span><div class="tr"><i style="width:${v/VIS*100}%"></i></div><span class="n">${v}</span><span class="pc">${i?Math.round(v/F[i-1][1]*100)+'%':''}</span></div>`).join('')}</div><p class="note" style="margin-top:10px">訪客數為示意值，正式版接網站分析工具。</p></div>
-  <div class="box"><h2>每日新註冊</h2><p class="sub">最近 30 天</p><div class="fig" id="trend"></div></div></div>
+  const bk=M.filter(m=>m.booking).length,pend=M.filter(m=>m.booking&&m.booking.st==='待聯絡').length,newc=M.filter(m=>m.status==='新名單').length;
+  const incomplete=m=>[m.house,m.size,m.budget,m.movein,m.city].some(v=>!v||v==='—'||v==='還不確定');
+  const incompleteN=M.filter(incomplete).length;
+  const leads=M.filter(m=>m.status==='新名單').sort((a,b)=>b.joined-a.joined).slice(0,8);
+  const row=m=>`<tr class="rw" data-a="open:${m.id}" tabindex="0"><td class="nm"><b>${esc(m.name)}</b><span>${maskP(m.phone)} · ${m.via}</span></td><td data-l="房屋與預算">${m.house} · ${m.size}<br><span class="note">${m.budget} · ${m.movein}</span></td><td data-l="註冊">${fmt(m.joined)}</td><td data-l="狀態"><span class="st ${stc(m.status)}">${m.status}</span></td><td data-l="負責">${m.owner}</td><td><button class="btn ghost sm" data-a="open:${m.id}">查看／跟進</button></td></tr>`;
+  const F=[['訪客（示意）',Math.round(M.length*3.6)],['註冊會員',n],['完成房屋資料',M.filter(m=>!incomplete(m)).length],['生成第一張',M.filter(m=>m.gens.length).length],['生成平面圖',M.filter(m=>m.hasPlan).length],['預約諮詢',bk]];
+  const sc={};M.forEach(m=>m.styles.forEach(k=>sc[k]=(sc[k]||0)+1));const sk=Object.keys(sc).sort((a,b)=>sc[b]-sc[a]);const smax=sc[sk[0]]||1;
+  const bc=PQ[2][2].map(b=>[b,M.filter(m=>m.budget===b).length]);const bmax=Math.max(1,...bc.map(x=>x[1]));
+  return `<div class="head"><div><h1>會員經營總覽</h1><p>先補齊會員資料、安排聯絡追蹤；預約、收費與施工列為後續承接。</p></div><div class="tools"><button class="btn brass" data-a="leadlist">查看待聯絡會員 ${newc}</button><button class="btn ghost" data-a="go:members">開啟會員名單</button></div></div>
+  <div class="kpis"><div class="kpi"><span>會員總數</span><b>${n}</b><small>近 7 天新增 ${wk} 位（前 7 天 ${pwk} 位）</small></div><div class="kpi act"><span>新名單待聯絡</span><b>${newc}</b><small>建議 48 小時內安排跟進</small></div><div class="kpi"><span>資料待補齊</span><b>${incompleteN}</b><small>屋況、坪數、預算、時程或縣市未完整</small></div><div class="kpi"><span>已同意行銷聯絡</span><b>${M.filter(m=>m.mkt).length}</b><small>聯絡前仍請依會員同意範圍處理</small></div></div>
+  <div class="box"><div class="vh"><div><h2 style="margin:0">待聯絡會員</h2><p class="sub">先處理新加入且尚未完成首次聯絡的名單；點選會員可查看資料並新增跟進紀錄。</p></div><button class="btn ghost sm" data-a="leadlist">查看全部待聯絡</button></div>
+  ${leads.length?`<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>會員／聯絡方式</th><th>房屋與預算</th><th>註冊</th><th>狀態</th><th>負責</th><th></th></tr></thead><tbody>${leads.map(row).join('')}</tbody></table></div>`:'<div class="empty">目前沒有新名單待聯絡。</div>'}</div>
+  <div class="grid2"><div class="box"><h2>會員資料收集狀況</h2><p class="sub">房屋、坪數、預算、交屋時程、縣市五項基本資料</p><div class="kpis"><div class="kpi"><span>資料完整</span><b>${M.length-incompleteN}</b></div><div class="kpi"><span>尚待補齊</span><b>${incompleteN}</b></div><div class="kpi"><span>會員有預約</span><b>${bk}</b><small>待聯絡預約 ${pend} 筆</small></div></div><div class="tools" style="margin-top:12px"><button class="btn ghost sm" data-a="go:members">搜尋／篩選會員</button><button class="btn ghost sm" data-a="pendingbook">查看待聯絡預約 ${pend}</button></div></div>
+  <div class="box"><div class="vh"><div><h2 style="margin:0">工程承包（第二階段，待後續訪談）</h2><p class="sub">會員名單狀態改為「已成交」代表已委託平台；狀態設為已成交後自動帶入工程案件。</p></div><button class="btn ghost sm" data-a="contractToggle">開啟工程承包</button></div>
+  ${(()=>{const J=CT_DB.jobs;return `<div class="kpis" style="margin-top:14px"><div class="kpi"><span>工程案件</span><b>${J.length}</b></div><div class="kpi"><span>02 丈量／範圍</span><b>${J.filter(j=>j.stage==='scope').length}</b></div><div class="kpi"><span>03 招標比價</span><b>${J.filter(j=>j.stage==='tender').length}</b></div><div class="kpi"><span>05 施工中</span><b>${J.filter(j=>j.stage==='build').length}</b></div><div class="kpi act"><span>待屋主同意追加減</span><b>${J.reduce((s,j)=>s+j.changes.filter(c=>c.state==='待屋主同意').length,0)}</b></div></div>`;})()}
+  <p class="note" style="margin:12px 0 0">01 前台 AI 諮詢在前台完成；成交後平台從 02 丈量開始，依案件選擇統包或分工種發包。金額與廠商為示範資料。</p></div></div>
+  <details class="box" style="margin-top:18px"><summary style="cursor:pointer;font-weight:700">進階營運分析（次要）：轉換漏斗、AI 使用與會員偏好</summary><div style="margin-top:14px">
+  <div class="grid2"><div class="box"><h2>訪客到預約流程</h2><p class="sub">每一步的人數與相對上一步比例；訪客數為示意值。</p><div class="fn">${F.map(([t,v],i)=>`<div class="fr"><span>${t}</span><div class="tr"><i style="width:${v/Math.max(1,F[0][1])*100}%"></i></div><span class="n">${v}</span><span class="pc">${i?Math.round(v/Math.max(1,F[i-1][1])*100)+'%':''}</span></div>`).join('')}</div><p class="note" style="margin-top:10px">訪客數為示意值，正式版接網站分析工具。</p></div><div class="box"><h2>每日新註冊</h2><p class="sub">最近 30 天</p><div class="fig" id="trend"></div></div></div>
   ${verStats()}
-  <div class="grid2"><div class="box"><h2>最多人選「${STY[sk[0]].n}」</h2><p class="sub">會員選過的風格（可複選）</p><div class="bars">${sk.map(k=>`<div class="br"><span>${STY[k].n}</span><div class="tr"><i style="width:${sc[k]/smax*100}%"></i></div><span class="n">${sc[k]}</span></div>`).join('')}</div></div>
-  <div class="box"><h2>預算最多落在 ${bc.slice().sort((a,b)=>b[1]-a[1])[0][0]}</h2><p class="sub">會員填寫的裝修預算</p><div class="bars">${bc.map(([b,v])=>`<div class="br"><span>${b}</span><div class="tr"><i style="width:${v/bmax*100}%"></i></div><span class="n">${v}</span></div>`).join('')}</div></div></div>
-  <div class="box"><h2>最新註冊</h2><div class="scroll">${mtable(M.slice(0,6),false)}</div></div>`;}
+  <div class="grid2"><div class="box"><h2>最多人選「${STY[sk[0]].n}」</h2><p class="sub">會員選過的風格（可複選）</p><div class="bars">${sk.map(k=>`<div class="br"><span>${STY[k].n}</span><div class="tr"><i style="width:${sc[k]/smax*100}%"></i></div><span class="n">${sc[k]}</span></div>`).join('')}</div></div><div class="box"><h2>預算分布</h2><p class="sub">會員填寫的裝修預算</p><div class="bars">${bc.map(([b,v])=>`<div class="br"><span>${b}</span><div class="tr"><i style="width:${v/bmax*100}%"></i></div><span class="n">${v}</span></div>`).join('')}</div></div></div>
+  </div></details>`;
+}
 function drawTrend(){const el=$('trend');if(!el)return;const draw=()=>{const W=el.clientWidth,H=el.clientHeight,pad=[28,10,24,10];const d=[];for(let i=29;i>=0;i--){const a=TODAY-(i+1)*DAY,b=TODAY-i*DAY;d.push({t:b,v:M.filter(m=>m.joined>a&&m.joined<=b).length});}
   const mx=Math.max(4,...d.map(x=>x.v)),X=i=>pad[3]+i*(W-pad[1]-pad[3])/29,Yv=v=>H-pad[2]-v/mx*(H-pad[0]-pad[2]);
   const pts=d.map((x,i)=>`${X(i)},${Yv(x.v)}`).join(' ');let o=`<svg viewBox="0 0 ${W} ${H}">`;
@@ -378,6 +613,7 @@ function member(){const m=M.find(x=>x.id===A.cur);if(!m)return '';
   return `<button class="back" data-a="go:members">← 回到會員名單</button>${m.live?`<a class="btn" href="studio.html#studio-client" style="float:right;text-decoration:none">交給設計師（開啟工作台）</a>`:''}
   <div class="mh"><div><h1>${esc(m.name)}</h1><p class="note" style="margin-top:6px">${m.id} · ${fmt(m.joined)} 註冊 · 最後活動 ${ago(m.last)}</p></div>
   <div class="ctl"><label class="fld">跟進狀態<select data-m="status" ${can(3)?'':'disabled'}>${STATUS.map(s=>`<option ${s===m.status?'selected':''}>${s}</option>`).join('')}</select></label><label class="fld">負責業務<select data-m="owner" ${can(3)?'':'disabled'}>${OWN.map(s=>`<option ${s===m.owner?'selected':''}>${s}</option>`).join('')}</select></label></div></div>
+  ${m.status==='已成交'?`<div class="box" style="border-color:var(--brass);background:color-mix(in srgb,var(--brass) 6%,var(--card))"><div class="vh"><div><h2 style="margin:0">已成交｜已委託平台</h2><p class="note">此會員已自動納入工程承包案件，工程進度會連結回這筆會員資料。</p></div><button class="btn brass" data-a="openContract:${m.id}">查看工程案件</button></div></div>`:''}
   <div class="cols3"><div class="box"><h2>聯絡</h2><dl><dt>手機</dt><dd>${maskP(m.phone)}</dd><dt>註冊方式</dt><dd>${m.via}</dd><dt>個資同意</dt><dd>已同意</dd><dt>行銷訊息</dt><dd>${m.mkt?'同意':'未同意，勿主動行銷'}</dd><dt>縣市</dt><dd>${m.city}</dd></dl></div>
   <div class="box"><h2>房屋與預算</h2><dl><dt>屋況</dt><dd>${m.house}</dd><dt>室內坪數</dt><dd>${m.size}</dd><dt>裝修預算</dt><dd>${m.budget}</dd><dt>交屋時間</dt><dd>${m.movein}</dd></dl></div>
   <div class="box"><h2>AI 了解到的他</h2><div>${m.styles.map(k=>`<span class="tg">${STY[k].n}</span>`).join('')}<span class="tg">${m.tone}色調</span>${m.answers.map(a=>`<span class="tg">${esc(a)}</span>`).join('')}</div>${m.booking?`<h2 style="margin-top:14px">預約</h2><dl><dt>時段</dt><dd>${m.booking.slot}</dd><dt>想聊</dt><dd>${esc(m.booking.note)}</dd><dt>狀態</dt><dd><span class="st ${bsc(m.booking.st)}">${m.booking.st}</span></dd></dl>`:''}</div></div>
@@ -459,10 +695,14 @@ function kbView(){const k=getKB(),d=dbGet(),asked=(d.asked||[]).slice().reverse(
   <div class="box"><h2>大師提醒</h2><p class="sub">一行一條：選項｜提醒。屋主選到這個選項時，會看到這條提醒。</p>${ta('kbT',Object.entries(k.tips).map(([a,b])=>a+'｜'+b).join('\n'),260)}</div>
   <div class="box"><h2>常見問題</h2><p class="sub">一行一題：問題｜邱大師的回答。屋主可以直接點選，也會作為 AI 回答的參考。</p>${ta('kbF',k.faq.map(f=>f.q+'｜'+f.a).join('\n'),200)}</div>`;}
 
-function render(){side();const v=A.view;$('main').innerHTML=v==='dash'?dash():v==='members'?members():v==='member'?member():v==='book'?book():v==='ai'?ai():v==='styles'?styles():v==='kb'?kbView():acct();modal();if(v==='dash')drawTrend();}
+function render(){side();const v=A.view;$('main').innerHTML=v==='dash'?dash():v==='members'?members():v==='member'?member():v==='book'?book():v==='contracting'?contracting():v==='ai'?ai():v==='styles'?styles():v==='kb'?kbView():acct();modal();if(v==='dash')drawTrend();}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const [a,v]=t.dataset.a.split(/:(.*)/s);
   if(a==='close'&&e.target!==t)return;
   if(a==='go'){A.view=v;render();scrollTo(0,0);}
+  if(a==='leadlist'){A.view='members';A.f.status='新名單';A.page=0;render();scrollTo(0,0);}
+  if(a==='pendingbook'){A.view='book';A.bf='待聯絡';render();scrollTo(0,0);}
+  if(a==='contractToggle'){A.contractOpen=!A.contractOpen;A.view='contracting';A.ctView='board';A.ctJob=null;render();}
+  if(a==='openContract'){const m=M.find(x=>x.id===v);const j=m&&ensureProject(m);A.contractOpen=true;A.view='contracting';A.ctView='job';A.ctJob=j&&j.id;A.ctTab='now';render();}
   if(a==='open'){A.vi=null;A.vm='one';A.cur=v;A.view='member';log(`查看會員 ${v} 詳細資料`);render();scrollTo(0,0);}
   if(a==='sort'){A.sort=[v,A.sort[0]===v?-A.sort[1]:-1];render();}
   if(a==='pg'){A.page+=+v;render();}
@@ -488,8 +728,8 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='va'||t.id==='vb'){A[t.id]=+t.value;render();return;}
   if(t.id==='role'){A.role=t.value;if(A.view==='ai'&&!can(5))A.view='dash';render();toast(`已切換為「${t.value}」身分`);}
   if(t.dataset.f!==undefined){A.f[t.dataset.f]=t.value;A.page=0;render();}
-  if(t.dataset.m){const m=M.find(y=>y.id===A.cur);m[t.dataset.m]=t.value;render();toast('已更新');}
-  if(t.dataset.b){const m=M.find(y=>y.id===t.dataset.b);m.booking.st=t.value;if(t.value==='成交')m.status='成交';render();toast(`${m.name} 的預約改為「${t.value}」`);}
+  if(t.dataset.m){const m=M.find(y=>y.id===A.cur),field=t.dataset.m;m[field]=t.value;if(field==='status'&&t.value==='已成交'){ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);A.contractOpen=true;}render();toast(field==='status'&&t.value==='已成交'?'已標記為已成交，並帶入工程承包案件':'已更新');}
+  if(t.dataset.b){const m=M.find(y=>y.id===t.dataset.b);m.booking.st=t.value;if(t.value==='成交'){m.status='已成交';ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);}render();toast(`${m.name} 的預約改為「${t.value}」`);}
   if(t.dataset.s){t.checked?off.delete(t.dataset.s):off.add(t.dataset.s);render();}
 });
 render();
