@@ -1,0 +1,93 @@
+/* 杰初 AI 設計師：三端共用的資料存取與「邱大師題庫」預設值。
+   屋主前台、業務後台、設計師工作台都讀寫同一份資料（目前存在這台瀏覽器）。 */
+(function(){
+"use strict";
+var STORE="jc-ai-v2";
+window.STORE=STORE;
+window.dbGet=function(){try{return JSON.parse(localStorage.getItem(STORE))||{};}catch(e){return {};}};
+window.dbSet=function(patch){var d=window.dbGet();Object.keys(patch).forEach(function(k){d[k]=patch[k];});try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}return d;};
+
+/* 預設題庫：範例內容，請由邱大師團隊在後台「大師題庫」替換成真正的提問、提醒與常見問題 */
+window.KB0={
+  persona:"你是杰初美學科技「邱大師」的數位學生，熟悉台灣住宅室內設計，說話親切、具體、不浮誇。",
+  philosophy:"（範例，請由邱大師團隊替換）先問生活，再談風格；先定中心思想，再花錢。收納量看物品清單，不看感覺。看不到的水電與防水最不能省。",
+  questions:[
+    {key:"成員",q:"你好，我是邱大師的數位學生。我先不問預算，想先認識住在這裡的人：家裡會有誰一起住？",opts:["一個人住","兩人小家庭","有小孩的家庭","三代同住"],multi:false},
+    {key:"生活重心",q:"平常回到家，你最常待在哪裡？在那裡做什麼？",opts:["客廳追劇","餐桌吃飯聊天","書房工作","陪小孩玩","廚房做菜"],multi:true},
+    {key:"主要困擾",q:"現在住起來，最讓你困擾的是什麼？可以多選，也可以上傳現況照片。",opts:["收納不足","玄關雜亂","採光偏暗","動線卡卡","空間太小"],multi:true},
+    {key:"文化藝術",q:"家裡有想好好安排的收藏、藝術品，或有紀念意義的物件嗎？",opts:["畫作或版畫","雕塑擺件","大量藏書","佛堂或祖先牌位","旅行紀念品","沒有特別的"],multi:true},
+    {key:"房屋",q:"房子是新成屋、中古屋，還是老屋翻新？",opts:["新成屋","10 年內中古屋","10–30 年中古屋","30 年以上老屋"],multi:false},
+    {key:"喜歡的感覺",q:"想像理想的家，走進門的第一個感覺是？",opts:["溫暖放鬆","乾淨俐落","有質感的精緻","自然療癒","有個性"],multi:true},
+    {key:"風格偏好",q:"下面哪些風格你看了會心動？選直覺喜歡的就好。",opts:["新極簡","侘寂","日式北歐","現代奢華","新裝飾主義","自然療癒"],multi:true},
+    {key:"預算",q:"這次裝修大概的預算範圍？還沒想好也沒關係。",opts:["100 萬以下","101–150 萬","151–200 萬","201–250 萬","250 萬以上","還不確定"],multi:false},
+    {key:"時程",q:"希望什麼時候入住？",opts:["3 個月內","半年內","一年內","不急"],multi:false}
+  ],
+  tips:{
+    "三代同住":"三代同住，先想好長輩的動線：玄關能坐著穿鞋，浴室預留扶手和夜燈。",
+    "有小孩的家庭":"有小孩，茶几和櫃子避開尖角，插座做高一點或加安全蓋。",
+    "一個人住":"一個人住，空間可以更大膽地打開，少做隔間，用家具來分區。",
+    "客廳追劇":"先決定電視尺寸，再定沙發位置，觀看距離和螢幕大小要一起想。",
+    "餐桌吃飯聊天":"餐桌常是全家的中心，桌子選大一點，燈直接打在桌面上。",
+    "書房工作":"在家工作先想好插座和網路的位置，桌子側對窗戶，螢幕比較不會反光。",
+    "陪小孩玩":"有小孩的客廳，動線與收納比造型更重要，先把「玩具回家的位置」想好。",
+    "廚房做菜":"常做菜，先排好冰箱、水槽、爐台的工作動線，再談櫃子造型。",
+    "收納不足":"收納量用「每位家人的物品清單」來估，比憑感覺做滿櫃子更實際。",
+    "玄關雜亂":"玄關先規劃落塵區和高櫃，鞋子、雨具、包包都有固定位置。",
+    "採光偏暗":"採光偏暗時先別選深色木皮，牆面與地板用淺色把光放大，再用多點間接照明補足。",
+    "動線卡卡":"先把主要走道抓出 90 公分以上，家具再往兩側排。",
+    "空間太小":"空間小就少做固定櫃，多用可移動的家具，之後生活改變也好調整。",
+    "10–30 年中古屋":"屋齡較高時，水電與防水要先預留預算，看不到的地方最不能省。",
+    "30 年以上老屋":"老屋先預留水電與防水的預算，看不到的地方最不能省。",
+    "有個性":"想要有個性，選一面牆或一件家具當主角就好，其他地方收斂，才不會亂。",
+    "畫作或版畫":"有畫作的牆，先留好掛畫軌道和洗牆燈的位置，之後換畫也方便。",
+    "雕塑擺件":"雕塑和擺件需要深一點的層板和重點照明，展示櫃先預留燈光管線。",
+    "大量藏書":"書很多就先算書的總長度，書牆的層板要選不會變形的厚度。",
+    "佛堂或祖先牌位":"佛堂或祖先牌位要先定好位置和方向，再排其他空間，避免之後動格局。",
+    "旅行紀念品":"旅行紀念品適合集中在一面展示牆，比分散在各處更好看也好整理。",
+    "還不確定":"預算還不確定沒關係，先分成「一定要做」和「之後再補」兩欄，帶去和設計師討論。"
+  },
+  faq:[
+    {q:"裝修預算怎麼抓？",a:"（範例）先分成「一定要做」和「之後再補」兩欄。水電、防水、空調這些基礎工程放第一欄，家具和軟裝可以之後再補。"},
+    {q:"新成屋要不要做客變？",a:"（範例）如果確定要改格局，或移動衛浴、廚房的位置，趁客變做最省；只是換風格，就不一定需要。"},
+    {q:"設計費怎麼算？",a:"（範例）常見有按坪數計價和按工程總價比例計價兩種。簽約前先問清楚包含哪些圖面、幾次修改，以及有沒有監工。"},
+    {q:"系統櫃和木作怎麼選？",a:"（範例）系統櫃價格透明、工期短；木作造型彈性大。常見做法是收納用系統櫃，造型牆和特殊尺寸用木作。"},
+    {q:"裝修大概要多久？",a:"（範例）要看工程範圍和屋況，差異很大。預約設計諮詢時，設計師會依你的實際屋況估算。"}
+  ]
+};
+window.getKB=function(){var k=window.dbGet().kb;return k&&k.questions&&k.questions.length&&k.questions[0].key?k:window.KB0;};
+
+
+/* 風格圖庫：依 2026 台灣住宅風格趨勢與邱德光的新裝飾主義整理 */
+window.STYLE_LIB=[
+  {n:"新裝飾主義",en:"Neo Art Deco",star:true,d:"木飾面、皮革、石材、不鏽鋼、藝術塗料、藝術玻璃",t:"邱德光的招牌風格：把裝飾元素融進當代設計，華麗又帶東方韻味。適合想讓家有藝術感與故事的人。",sw:["#2f3d37","#cbb89c","#b8955a","#6d5848","#f3e6c8"],img:"green_real"},
+  {n:"現代奢華",en:"Modern Luxe",d:"灰色基調、鍍鈦金屬、大理石、原色木皮",t:"用藝術吊燈和間接光做出層次，精緻但不浮誇。適合重視質感、常招待客人的家。",sw:["#ece7e1","#8f9396","#b9b2a6","#6d5848","#3f4448"],img:"dining_real"},
+  {n:"新極簡",en:"New Minimal",d:"暖灰白、俐落線條、自然材質",t:"從冷灰的現代簡約走向更溫暖的極簡，加入木質與柔和中性色。好整理，適合不想要太多裝飾的人。",sw:["#ffffff","#e7e2da","#c9b79c","#8e8a84","#2f2e2c"]},
+  {n:"日式北歐",en:"Japandi",d:"米色大地色、淺木、大量留白",t:"北歐的簡潔實用加上日式的天然材質。特別適合小坪數和開放式格局。",sw:["#f4efe7","#e6dccb","#d2b48c","#a89a86","#6f6659"]},
+  {n:"侘寂",en:"Wabi-Sabi",d:"灰泥牆、原木、石材、手作陶",t:"低飽和的灰與泥土色，保留自然老化的痕跡。用減法少做隔間，讓空間安靜下來。",sw:["#dcd6cc","#b8895a","#a89a8a","#6b6258","#3d3a37"]},
+  {n:"自然療癒",en:"Biophilic",d:"溫潤木質、亞麻、藤編、植栽",t:"把度假感帶回家。適合喜歡在家放鬆、會養植物的人。",sw:["#e5e1d2","#b48a5e","#e6dccb","#c79a6b","#6f7f5a"]}
+];
+window.CASES=[["living","客廳"],["green","電視主牆"],["dining","餐廚"],["bed","主臥"]];
+
+/* 風格對照：前台風格 → 名稱；前台風格 → 「未來裝修圖說」的風格選項 */
+window.STYLE_KEY={"新極簡":"modern","侘寂":"japandi","日式北歐":"nordic","現代奢華":"hotel","新裝飾主義":"deco","自然療癒":"natural"};
+window.STYLE_NAME={modern:"新極簡",japandi:"侘寂",nordic:"日式北歐",hotel:"現代奢華",deco:"新裝飾主義",natural:"自然療癒"};
+window.RENDER_STYLE={modern:"極簡風",japandi:"侘寂美學",nordic:"日系無印風",hotel:"時尚質感",deco:"自訂風格",natural:"輕奢自然風"};
+
+/* 全室分區草圖（外框寬 100、高 70，下方為採光面），前台與設計師工作台共用 */
+window.zoneSVG=function(o){
+  var z=(o&&o.zones)||[];if(!z.length)return "";
+  var e=function(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+  var col=function(n){if(/衛|浴|廁|儲|工作陽台|玄關|機/.test(n))return "#E4DED4";if(/臥|孝親|長輩|兒童|更衣/.test(n))return "#DCE3D8";return "#F4E3D9";};
+  var nb=function(v,d,lo,hi){v=Number(v);if(!isFinite(v))v=d;return Math.max(lo,Math.min(hi,v));};
+  return '<svg viewBox="-2 -2 104 80" role="img" aria-label="'+e(o.name)+' 分區草圖" style="width:100%;height:auto;display:block;background:#FBFAF7;border-radius:10px">'
+   +z.map(function(r){var x=nb(r.x,0,0,95),y=nb(r.y,0,0,65),w=nb(r.w,10,3,100-x),h=nb(r.h,10,3,70-y),n=String(r.name||"");
+     var fs=Math.max(2,Math.min(3.6,w/Math.max(n.length,1)*0.9,h*0.45));
+     return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+col(n)+'" stroke="#8C857A" stroke-width=".35"/>'
+      +'<text x="'+(x+w/2)+'" y="'+(y+h/2)+'" font-size="'+fs.toFixed(1)+'" text-anchor="middle" dominant-baseline="central" fill="#1F1D1A" font-family="Noto Sans TC,sans-serif">'+e(n)+'</text>';}).join("")
+   +'<rect x="0" y="0" width="100" height="70" fill="none" stroke="#1F1D1A" stroke-width="1"/>'
+   +'<line x1="8" y1="72.5" x2="92" y2="72.5" stroke="#a8823f" stroke-width=".8" stroke-dasharray="2 1.5"/>'
+   +'<text x="50" y="76.5" font-size="2.6" text-anchor="middle" fill="#8a6a30" font-family="Noto Sans TC,sans-serif">採光面</text></svg>';};
+
+/* 連到 claude.ai 的 AI（在 claude.ai 打開時可用） */
+window.aiReady=(async function(){try{return window.claude&&window.claude.use?await window.claude.use("sample"):null;}catch(e){return null;}})();
+})();

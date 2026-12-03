@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>杰初 AI 設計師｜設計師工作台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F4EF}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1F1D1A;color:#F7F4EF;padding:12px 20px;border-radius:10px;font-family:'Noto Sans TC',sans-serif;font-size:14px;max-width:86vw;opacity:0;pointer-events:none;transition:opacity .25s;z-index:99}
+#toast.on{opacity:1}
+#v-studio{font-family:'Noto Sans TC',sans-serif;color:#1F1D1A;background:#F7F4EF;min-height:100vh;font-size:16px;line-height:1.6}
+#v-studio *{box-sizing:border-box;min-width:0}
+.st-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:16px 32px;border-bottom:1px solid #E4DED4;background:#fff}
+.st-brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:#1F1D1A}.st-brand small{display:block;font-size:12px;color:#6B655C}
+.st-logo{width:32px;height:32px;border-radius:8px;background:#1F1D1A;color:#F7F4EF;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-weight:700}
+.st-nav{display:flex;flex-wrap:wrap;gap:20px;font-size:15px}.st-nav a{color:#1F1D1A;text-decoration:none}
+.st-band{max-width:1240px;margin:0 auto;padding:32px 5% 0}
+.st-h1{font-family:'Noto Serif TC',serif;font-size:clamp(28px,4vw,40px);margin:0;line-height:1.2}
+.st-sub{color:#4A4540;margin:10px 0 0;max-width:64ch}
+.st-sheet{background:#fff;border:1px solid #E4DED4;border-radius:16px}
+.st-tl{padding:30px 24px 22px;margin-top:22px}
+.st-axis{position:relative;height:112px;margin:0 32px}
+.st-axis::before{content:"";position:absolute;left:-32px;right:-32px;top:42px;border-top:2px solid #CFC7BA}
+.st-tick{position:absolute;top:0;transform:translateX(-50%);font-size:13px;color:#6B655C;white-space:nowrap}
+.st-node{position:absolute;top:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;font:inherit;color:#1F1D1A;cursor:pointer;padding:0;min-width:44px}
+.st-dot{width:44px;height:44px;border-radius:50%;background:#CFC7BA;color:#fff;display:grid;place-items:center;font-weight:700;box-shadow:0 0 0 5px #fff;transition:transform .25s}
+.st-node b{font-size:14px;white-space:nowrap}
+.st-node.done .st-dot{background:#5E6B5A}.st-node.front .st-dot{background:#C4521F}.st-node.on .st-dot{background:#1F1D1A;transform:scale(1.1)}
+.st-node:focus-visible{outline:none}.st-node:focus-visible .st-dot{outline:3px solid #C4521F;outline-offset:3px}
+.st-gate{position:absolute;top:98px;transform:translateX(-50%);font-size:13px;color:#9E3F15;white-space:nowrap}
+.st-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start;padding-top:24px;padding-bottom:64px}
+.st-pane{display:none;padding:28px}.st-pane.on{display:block}
+.st-pane h2{font-family:'Noto Serif TC',serif;font-size:26px;margin:0}
+.st-lead{color:#6B655C;margin:6px 0 20px}
+.st-f{display:grid;gap:6px;margin-bottom:16px}.st-f>span{font-weight:500;font-size:15px}
+.st-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+#v-studio input,#v-studio select,#v-studio textarea{font:inherit;font-size:16px;color:#1F1D1A;background:#FBFAF7;border:1px solid #CFC7BA;border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
+#v-studio textarea{min-height:80px;resize:vertical}
+#v-studio :focus-visible{outline:3px solid #C4521F;outline-offset:1px}
+.st-chips{display:flex;flex-wrap:wrap;gap:8px}
+.st-chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #CFC7BA;background:#fff;font:inherit;font-size:14px;color:#1F1D1A;cursor:pointer}
+.st-chip[aria-pressed=true]{background:#1F1D1A;color:#F7F4EF;border-color:#1F1D1A}
+.st-btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #CFC7BA;background:#fff;font:inherit;font-size:15px;color:#1F1D1A;cursor:pointer}
+.st-btn.go{background:#C4521F;border-color:#C4521F;color:#fff;font-weight:700}.st-btn:disabled{opacity:.5;cursor:not-allowed}
+.st-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.st-note{font-size:13px;color:#6B655C}
+.st-out{margin-top:20px;padding:18px 20px;border-radius:12px;background:#EAEDE6;color:#2F382C}.st-out:empty{display:none}
+.st-out h3{margin:0 0 6px;font-size:17px;color:#1F1D1A}.st-out ul{margin:4px 0 10px;padding-left:20px}
+.st-k{font-size:13px;color:#6B655C;margin-top:10px}.st-err{color:#A5361F;font-size:14px}
+.st-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.st-opt{display:block;border:1px solid #E4DED4;border-radius:12px;padding:14px;background:#fff;cursor:pointer}.st-opt.pick{border-color:#C4521F;box-shadow:0 0 0 2px #C4521F}
+.st-opt ul{padding-left:18px;margin:6px 0;font-size:14px}
+.st-round{border-top:1px dashed #CFC7BA;padding-top:16px;margin-top:20px}.st-round h3{margin:0}
+.st-sw{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}.st-sw figure{margin:0;font-size:12px;text-align:center}.st-sw i{display:block;width:52px;height:40px;border-radius:8px;border:1px solid #E4DED4}
+.st-side{position:sticky;top:16px;padding:22px}.st-side h3{margin:0;font-family:'Noto Serif TC',serif;font-size:18px}
+.st-side ol{list-style:none;padding:0;margin:12px 0}.st-side li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #E4DED4;font-size:15px}.st-side li.ok{color:#5E6B5A}
+.st-bar{height:8px;border-radius:999px;background:#E4DED4;overflow:hidden}.st-bar i{display:block;height:100%;background:#C4521F;transition:width .4s}
+.st-pre{overflow-x:auto;background:#FBFAF7;border:1px solid #E4DED4;border-radius:8px;padding:14px;font-size:13px;max-height:420px;white-space:pre-wrap;word-break:break-word}
+.st-img{max-height:220px;max-width:100%;border-radius:8px;border:1px solid #E4DED4;margin-top:8px;display:none}
+.st-qa{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 14px;font-size:15px;margin:10px 0}.st-qa dt{color:#6B655C}.st-qa dd{margin:0}
+@media(max-width:900px){.st-grid{grid-template-columns:minmax(0,1fr)}.st-side{position:static}}
+@media(max-width:600px){.st-top{padding:14px 16px}.st-axis{margin:0 22px}.st-node b{font-size:12px}.st-gate{display:none}.st-pane{padding:20px}.st-qa{grid-template-columns:minmax(0,1fr)}}
+.st-591{padding:16px;border:1px dashed #CFC7BA;border-radius:12px;margin-bottom:18px;background:#FBFAF7}
+.st-rcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.st-rcard{background:#fff;border:1px solid #E4DED4;border-radius:10px;padding:14px;font-size:14px;color:#1F1D1A}
+.st-rcard dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:2px 8px;margin:8px 0}.st-rcard dt{color:#6B655C}.st-rcard dd{margin:0}
+.st-tagc{font-size:12px;padding:2px 8px;border-radius:999px;background:#C4521F;color:#fff;font-weight:500;white-space:nowrap}
+.st-opt svg{margin:8px 0}.st-out svg{max-width:520px}
+@media(prefers-reduced-motion:reduce){#v-studio *{transition:none!important}}
+.st-rv{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#4A4540;margin-top:10px}
+#v-studio .st-rv select{width:auto;min-height:36px;padding:4px 10px}
+</style>
+</head>
+<body>
+<div id="v-studio"><div class="st">
+<header class="st-top">
+  <a href="index.html" class="st-brand"><span class="st-logo">杰</span><span><b>設計師工作台</b><small>杰初 AI 設計師・TK 設計流程前 50 天</small></span></a>
+  <nav class="st-nav"><a href="frontend.html">屋主前台</a><a href="admin.html">業務後台</a></nav>
+</header>
+<div class="st-band">
+  <h1 class="st-h1">前期作業到軟裝啟動（0–50 天）</h1>
+  <p class="st-sub">屋主在前台和邱大師的數位學生聊完、送出預約後，資料會直接進到這裡。設計師接手設計委託、需求書、平面方案和概念風格，確認後再回寫成屋主看到的報告。</p>
+  <div class="st-sheet st-tl"><div class="st-axis" id="stAxis"></div></div>
+</div>
+<div class="st-band st-grid">
+<div>
+<section class="st-pane st-sheet" id="sp-client">
+  <h2>屋主前台諮詢</h2>
+  <p class="st-lead">屋主在前台的房屋資料、風格選擇、問答、中心思想與風格概念。帶入後會自動填好工作台的對應欄位。</p>
+  <div id="stClient"></div>
+  <div class="st-acts"><button class="st-btn go" id="stImport">帶入工作台</button><a class="st-btn" href="frontend.html" style="display:inline-flex;align-items:center;text-decoration:none">開啟屋主端</a></div>
+</section>
+
+<section class="st-pane st-sheet" id="sp-site">
+  <h2>設計委託</h2>
+  <p class="st-lead">現場踏勘，向甲方索取建築概況資料。</p>
+  <div class="st-591">
+    <label class="st-f"><span>從 591 物件帶入屋況</span><textarea id="st591" placeholder="貼上 591 物件頁的文字，例如：電梯大樓｜3房2廳2衛｜權狀 45.2 坪｜主建物 30.1 坪｜屋齡 22 年｜12F/15F｜台北市信義區…"></textarea></label>
+    <div class="st-acts"><button class="st-btn go" data-sai="import591">AI 帶入屋況欄位</button><span class="st-note">網頁無法直接連到 591，請貼上物件頁文字，或在下方上傳格局圖截圖。</span></div>
+  </div>
+  <div class="st-row">
+    <label class="st-f"><span>案名</span><input data-sk="site.name"></label>
+    <label class="st-f"><span>地址／社區</span><input data-sk="site.addr"></label>
+    <label class="st-f"><span>建物型態</span><select data-sk="site.form"><option value="">未填</option><option>電梯大樓</option><option>華廈</option><option>公寓（無電梯）</option><option>透天厝</option><option>別墅</option></select></label>
+    <label class="st-f"><span>屋齡／屋況</span><select data-sk="site.type"><option value="">未填</option><option>新成屋</option><option>10 年內中古屋</option><option>10–30 年中古屋</option><option>30 年以上老屋</option><option>預售客變</option></select></label>
+    <label class="st-f"><span>交屋現況</span><select data-sk="site.status"><option value="">未填</option><option>預售未交屋</option><option>毛胚屋</option><option>已有裝潢（空屋）</option><option>有人居住</option></select></label>
+    <label class="st-f"><span>室內坪數</span><input data-sk="site.ping" inputmode="decimal"></label>
+    <label class="st-f"><span>權狀坪數</span><input data-sk="site.deed" inputmode="decimal"></label>
+    <label class="st-f"><span>現況格局</span><input data-sk="site.layout" placeholder="3房2廳2衛"></label>
+    <label class="st-f"><span>樓層</span><input data-sk="site.floor" placeholder="12F / 15F"></label>
+    <label class="st-f"><span>預計入住</span><input data-sk="site.move"></label>
+  </div>
+  <label class="st-f"><span>社區裝修規定（施工時段、電梯保護、管委會申請）</span><input data-sk="site.rules"></label>
+  <label class="st-f"><span>居住成員</span><textarea data-sk="site.family"></textarea></label>
+  <div class="st-f"><span>已取得圖資</span><div class="st-chips" data-sc="site.docs" data-so="DOCS"></div></div>
+  <label class="st-f"><span>現場踏勘紀錄</span><textarea data-sk="site.survey"></textarea></label>
+  <label class="st-f"><span>現況平面圖或 591 格局圖截圖（圖片）</span><input type="file" id="stFile" accept="image/*"></label>
+  <img id="stPrev" class="st-img" alt="現況平面圖預覽">
+  <div class="st-acts"><button class="st-btn go" data-sai="read">AI 解讀平面格局</button><span class="st-note" id="stReadNote"></span></div>
+  <div class="st-out" id="so-read"></div>
+</section>
+
+<section class="st-pane st-sheet" id="sp-needs">
+  <h2>前期概念文件溝通</h2>
+  <p class="st-lead">機能需求、喜好探索、文化藝術、風格傾向，並評估預算。</p>
+  <div class="st-f"><span>機能需求</span><div class="st-chips" data-sc="needs.rooms" data-so="ROOMS"></div></div>
+  <label class="st-f"><span>其他機能補充</span><textarea data-sk="needs.roomsNote"></textarea></label>
+  <label class="st-f"><span>喜好探索（生活習慣、日常動線、目前困擾）</span><textarea data-sk="needs.likes"></textarea></label>
+  <label class="st-f"><span>文化藝術（收藏、信仰、記憶物件）</span><textarea data-sk="needs.culture"></textarea></label>
+  <div class="st-f"><span>風格傾向</span><div class="st-chips" data-sc="needs.styles" data-so="STYLES"></div></div>
+  <label class="st-f"><span>預算評估</span><select data-sk="needs.budget"><option value="">尚未確認</option><option>100 萬以下</option><option>101–150 萬</option><option>151–200 萬</option><option>201–250 萬</option><option>250 萬以上</option><option>還不確定</option></select></label>
+  <div class="st-acts"><button class="st-btn go" data-sai="brief">AI 整理成需求書</button></div>
+  <div class="st-out" id="so-brief"></div>
+</section>
+
+<section class="st-pane st-sheet" id="sp-plans">
+  <h2>平面方案（三輪）</h2>
+  <p class="st-lead">初步平面規劃，多方案溝通，原流程是三輪。AI 先提出配置策略，圖面仍由設計師繪製；每一輪可以推送到屋主的報告頁，屋主的選擇與回饋會帶進下一輪。</p>
+  <div class="st-acts"><button class="st-btn go" data-sai="plans" id="stBtnPlans">AI 產生第 1 輪配置方案</button><span class="st-note">建議先完成需求書</span></div>
+  <div id="so-plans"></div>
+</section>
+
+<section class="st-pane st-sheet" id="sp-concept">
+  <h2>概念與風格意象匯報</h2>
+  <p class="st-lead">初步空間風格討論，準備「概念與風格意象匯報」。確認後可回寫成屋主的報告。</p>
+  <div class="st-f"><span>材質方向</span><div class="st-chips" data-sc="concept.mats" data-so="MATS"></div></div>
+  <label class="st-f"><span>氛圍關鍵字</span><input data-sk="concept.mood"></label>
+  <div class="st-acts"><button class="st-btn go" data-sai="concept">AI 產出概念風格提案</button><button class="st-btn" id="stWrite" disabled>回寫屋主報告</button><span class="st-note" id="stWriteNote"></span></div>
+  <div class="st-out" id="so-concept"></div>
+  <div id="so-render"></div>
+</section>
+
+<section class="st-pane st-sheet" id="sp-handoff">
+  <h2>平面定案・深化設計展開</h2>
+  <p class="st-lead">設計師送出平面定案，屋主在報告頁確認後，展開各專業深化設計。前台問答與前 50 天的所有決定整理成一份 JSON，交給後續的深化設計、效果圖與軟裝。</p>
+  <div id="stFinal"></div>
+  <div class="st-acts"><button class="st-btn" id="stCopy">複製 JSON</button><span class="st-note" id="stCopyNote"></span></div>
+  <pre class="st-pre" id="so-json"></pre>
+</section>
+<section class="st-pane st-sheet" id="sp-soft">
+  <h2>軟裝方案啟動</h2>
+  <p class="st-lead">平面定案後同步啟動：藝術品、傢俱、飾品的方向，之後在軟裝深化時再定尺寸與選品。</p>
+  <div class="st-acts"><button class="st-btn go" data-sai="soft">AI 產出軟裝方向</button><button class="st-btn" id="stSoftSend" disabled>推送給屋主</button></div>
+  <div class="st-out" id="so-soft"></div>
+</section>
+</div>
+
+<aside class="st-sheet st-side">
+  <h3>前 50 天交付清單</h3>
+  <ol id="stCheck"></ol>
+  <div class="st-bar"><i id="stBarI" style="width:0"></i></div>
+  <p class="st-note" id="stAiState">AI 連線中…</p>
+  <div class="st-acts"><button class="st-btn" id="stSample">載入示範資料</button><button class="st-btn" id="stClear">清空工作台</button></div>
+  <p class="st-note">示範資料改寫自 TK 流程圖中的住宅案例，僅供展示。資料只存在這台瀏覽器。</p>
+</aside>
+</div>
+</div></div>
+<div id="toast" role="status"></div>
+<script src="kb.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
