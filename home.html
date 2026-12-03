@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>杰初 AI 大師設計師</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#171A16; --panel:#1E211C; --line:#2E312B; --border:#4A4D45;
+    --text:#F3EEE6; --muted:#C9C2B6; --dim:#A8A196; --accent:#D9A066; --ink:#1C1A16;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans TC',system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+  .serif{font-family:'Noto Serif TC',serif}
+
+  header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-name{display:flex;flex-direction:column;line-height:1.2}
+  .brand-name b{font-family:'Noto Serif TC',serif;font-size:20px;letter-spacing:4px}
+  .brand-name small{font-size:12px;color:#B9B2A6;letter-spacing:2px}
+  nav{display:flex;flex-wrap:wrap;gap:28px;font-size:15px}
+  nav a{color:#D8D2C8} nav a:hover{color:var(--accent)}
+  .actions{display:flex;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-size:15px;transition:filter .15s}
+  .btn:hover{filter:brightness(1.08)}
+  .btn-primary{background:var(--accent);color:var(--ink);font-weight:700;padding:12px 22px}
+  .btn-ghost{padding:12px 18px}
+  .btn-lg{padding:16px 28px;font-size:16px}
+  .btn-outline{border:1px solid var(--border);padding:16px 26px;font-size:16px}
+  .btn-outline:hover{border-color:var(--accent)}
+
+  .hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:48px 0 56px}
+  .hero-text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:28px}
+  .eyebrow{margin:0;font-size:14px;letter-spacing:3px;color:var(--accent)}
+  h1{margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:clamp(30px,3.8vw,54px);line-height:1.3;letter-spacing:2px}
+  h1 span{display:inline-block;white-space:nowrap}
+  .lead{margin:0;font-size:17px;line-height:1.8;color:var(--muted);max-width:30em;text-wrap:pretty}
+  .ctas{display:flex;flex-wrap:wrap;gap:14px}
+  .hint{font-size:13px;color:var(--dim)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer;background:transparent;color:#E2DCD2;border:1px solid var(--border);transition:all .15s}
+  .chip:hover{border-color:var(--accent)}
+  .chip[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text);font-weight:700}
+  .chip .dot{width:12px;height:12px;border-radius:50%}
+
+  .hero-visual{flex:1.25 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .frame{position:relative;border-radius:24px;overflow:hidden;background:#F2EEE6;box-shadow:0 30px 80px rgba(0,0,0,.45);touch-action:none;cursor:ew-resize}
+  .frame svg{display:block;width:100%;height:auto}
+  .frame svg [data-fill]{transition:fill .5s ease}
+  .tag{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:rgba(23,26,22,.78);font-size:13px;pointer-events:none}
+  .tag.l{left:16px} .tag.r{right:16px}
+  .slider{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--dim)}
+  .slider input{flex:1;min-height:44px;accent-color:var(--accent)}
+
+  .steps{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border-radius:20px;overflow:hidden;margin-bottom:64px}
+  .step{flex:1 1 260px;background:var(--panel);padding:28px 30px;display:flex;gap:18px}
+  .step .num{font-family:'Noto Serif TC',serif;font-size:28px;color:var(--accent)}
+  .step h2{margin:0 0 6px;font-size:18px}
+  .step p{margin:0;font-size:14px;line-height:1.7;color:var(--dim)}
+
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    nav{display:none}
+    .hero{gap:36px;padding-top:24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a href="home.html" class="brand" aria-label="杰初 AI 大師設計師 首頁">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="10" fill="none" stroke="#D9A066" stroke-width="2"/><path d="M12 28 V14 L20 9 L28 14 V28" fill="none" stroke="#F3EEE6" stroke-width="2" stroke-linejoin="round"/><path d="M17 28 V20 H23 V28" fill="none" stroke="#D9A066" stroke-width="2"/></svg>
+      <span class="brand-name"><b>杰初</b><small>AI 大師設計師</small></span>
+    </a>
+    <nav aria-label="主選單">
+      <a href="frontend.html">靈感作品</a>
+      <a href="frontend.html">風格圖庫</a>
+      <a href="studio.html">設計師工作台</a>
+      <a href="#">方案價格</a>
+    </nav>
+    <div class="actions">
+      <a href="frontend.html" class="btn btn-ghost">登入</a>
+      <a href="frontend.html" class="btn btn-primary">免費試用</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">AI 室內設計 · 屋主與設計師共用</p>
+      <h1><span>從一張空間照片，</span><br><span>到你想住進去的家</span></h1>
+      <p class="lead">上傳現況照片或手繪線稿，挑一種風格，AI 幫你算出配色、家具與光線。看得見的提案，讓屋主和設計師在第一次見面就說同一種語言。</p>
+      <div class="ctas">
+        <a href="frontend.html" class="btn btn-primary btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+          上傳空間照片開始
+        </a>
+        <a href="frontend.html" class="btn btn-outline">瀏覽設計案例</a>
+      </div>
+      <div>
+        <span class="hint">試試看：切換風格，右邊的空間會跟著換</span>
+        <div class="chips" role="group" aria-label="風格" id="chips"></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="frame" id="frame">
+        <svg viewBox="0 0 600 420" role="img" aria-label="同一個客廳的線稿與 AI 渲染對比">
+          <defs><clipPath id="jcReveal"><rect id="clipRect" x="270" y="0" width="600" height="420"/></clipPath></defs>
+          <g fill="none" stroke="#7A746A" stroke-width="1.4" stroke-linejoin="round">
+            <polygon points="0,0 600,0 470,60 130,60"/>
+            <polygon points="0,0 130,60 130,290 0,420"/>
+            <polygon points="600,0 470,60 470,290 600,420"/>
+            <rect x="130" y="60" width="340" height="230"/>
+            <polygon points="130,290 470,290 600,420 0,420"/>
+            <rect x="320" y="90" width="120" height="140"/><path d="M380 90V230M320 160H440"/>
+            <rect x="165" y="105" width="90" height="66"/>
+            <polygon points="150,328 452,328 505,390 95,390"/>
+            <rect x="150" y="212" width="150" height="46" rx="8"/><rect x="145" y="250" width="160" height="40" rx="6"/>
+            <rect x="136" y="232" width="18" height="58" rx="5"/><rect x="296" y="232" width="18" height="58" rx="5"/>
+            <ellipse cx="305" cy="342" rx="64" ry="14"/><path d="M260 348v22M350 348v22"/>
+            <rect x="420" y="252" width="30" height="38" rx="3"/><ellipse cx="425" cy="228" rx="14" ry="26"/><ellipse cx="446" cy="222" rx="12" ry="30"/>
+            <path d="M305 0V118M282 140Q305 104 328 140Z"/>
+          </g>
+          <g clip-path="url(#jcReveal)">
+            <polygon points="0,0 600,0 470,60 130,60" data-fill="ceil"/>
+            <polygon points="0,0 130,60 130,290 0,420" data-fill="side"/>
+            <polygon points="600,0 470,60 470,290 600,420" data-fill="side"/>
+            <rect x="130" y="60" width="340" height="230" data-fill="wall"/>
+            <polygon points="130,290 470,290 600,420 0,420" data-fill="floor"/>
+            <rect x="320" y="90" width="120" height="140" fill="#EAF1F2"/>
+            <rect x="320" y="90" width="120" height="140" fill="#FFF4DC" opacity="0.55"/>
+            <path d="M380 90V230M320 160H440" stroke-width="4" data-stroke="wood"/>
+            <rect x="320" y="90" width="120" height="140" fill="none" stroke-width="5" data-stroke="wood"/>
+            <polygon points="320,230 440,230 520,380 260,380" fill="#FFF4DC" opacity="0.18"/>
+            <rect x="165" y="105" width="90" height="66" stroke-width="4" data-fill="art" data-stroke="wood"/>
+            <polygon points="150,328 452,328 505,390 95,390" data-fill="rug"/>
+            <rect x="150" y="212" width="150" height="46" rx="8" data-fill="sofaDark"/>
+            <rect x="145" y="250" width="160" height="40" rx="6" data-fill="sofa"/>
+            <rect x="136" y="232" width="18" height="58" rx="5" data-fill="sofaDark"/>
+            <rect x="296" y="232" width="18" height="58" rx="5" data-fill="sofaDark"/>
+            <path d="M260 348v22M350 348v22" stroke-width="4" data-stroke="wood"/>
+            <ellipse cx="305" cy="342" rx="64" ry="14" data-fill="wood"/>
+            <rect x="420" y="252" width="30" height="38" rx="3" data-fill="pot"/>
+            <ellipse cx="425" cy="228" rx="14" ry="26" data-fill="plant"/>
+            <ellipse cx="446" cy="222" rx="12" ry="30" opacity="0.85" data-fill="plant"/>
+            <path d="M305 0V118" stroke="#2A2824" stroke-width="1.5"/>
+            <path d="M282 140Q305 104 328 140Z" data-fill="lamp"/>
+            <ellipse cx="305" cy="150" rx="70" ry="20" fill="#FFE9B8" opacity="0.22"/>
+          </g>
+          <g id="handle">
+            <line x1="270" y1="0" x2="270" y2="420" stroke="#fff" stroke-width="3"/>
+            <circle cx="270" cy="210" r="18" fill="#fff"/>
+            <path d="M258 210l6-6v12zM282 210l-6-6v12z" fill="#1C1A16"/>
+          </g>
+        </svg>
+        <span class="tag l">線稿 / 現況</span>
+        <span class="tag r" id="styleTag">AI 渲染 · 侘寂</span>
+      </div>
+      <label class="slider">
+        <span>拖曳比較</span>
+        <input type="range" id="range" min="5" max="95" value="45">
+      </label>
+    </div>
+  </section>
+
+  <section class="steps" aria-label="使用流程">
+    <div class="step"><span class="num">01</span><div><h2>上傳空間</h2><p>手機拍的現況照、平面圖或手繪線稿都可以。</p></div></div>
+    <div class="step"><span class="num">02</span><div><h2>選擇風格</h2><p>從風格圖庫挑選，或用一句話描述你要的感覺。</p></div></div>
+    <div class="step"><span class="num">03</span><div><h2>生成與微調</h2><p>局部重繪、換材質、調光線，滿意再交給設計師深化。</p></div></div>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var P = {
+    wabi:   { name:'侘寂', ceil:'#E4DCD0', side:'#CFC4B5', wall:'#DAD0C2', floor:'#A8927B', rug:'#C8BAA6', sofa:'#EEE7DC', sofaDark:'#DDD3C4', wood:'#7E6450', art:'#B9AC98', pot:'#9C8A76', plant:'#6E7B5E', lamp:'#3A332C' },
+    nordic: { name:'北歐', ceil:'#F4F4F1', side:'#E3E5E2', wall:'#ECEEEB', floor:'#D7BF9B', rug:'#F6F2EA', sofa:'#93A7B2', sofaDark:'#7F94A0', wood:'#C29C72', art:'#E6B9A1', pot:'#F2F0EA', plant:'#5D8B62', lamp:'#F2F0EA' },
+    luxe:   { name:'現代奢華', ceil:'#2A292D', side:'#232226', wall:'#302F34', floor:'#4B3F37', rug:'#6D5C4E', sofa:'#CDBB9C', sofaDark:'#B6A383', wood:'#B48C4E', art:'#8E7A5C', pot:'#1D1C1F', plant:'#40604A', lamp:'#C9A15C' },
+    muji:   { name:'日式無印', ceil:'#F4EFE5', side:'#E9E1D2', wall:'#F0E9DC', floor:'#C6A87E', rug:'#DCCFB8', sofa:'#E4D8C4', sofaDark:'#D3C5AE', wood:'#A47E55', art:'#CFC2AC', pot:'#EFE8DA', plant:'#6B8A5A', lamp:'#EFE8DA' },
+    industrial: { name:'工業風', ceil:'#5F5B57', side:'#6E6964', wall:'#7B7671', floor:'#564D45', rug:'#958C82', sofa:'#8E5B3D', sofaDark:'#774A31', wood:'#3B3633', art:'#C9B79A', pot:'#2E2B29', plant:'#56704F', lamp:'#2E2B29' }
+  };
+  var chips = document.getElementById('chips');
+  var tag = document.getElementById('styleTag');
+  var current = 'wabi';
+
+  function applyStyle(key){
+    current = key;
+    var p = P[key];
+    document.querySelectorAll('[data-fill]').forEach(function(el){ el.setAttribute('fill', p[el.dataset.fill]); });
+    document.querySelectorAll('[data-stroke]').forEach(function(el){ el.setAttribute('stroke', p[el.dataset.stroke]); });
+    tag.textContent = 'AI 渲染 · ' + p.name;
+    chips.querySelectorAll('.chip').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.key === key ? 'true' : 'false'); });
+  }
+
+  Object.keys(P).forEach(function(k){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.dataset.key = k;
+    var d = document.createElement('span');
+    d.className = 'dot'; d.style.background = P[k].sofa; d.style.boxShadow = '0 0 0 2px ' + P[k].wall;
+    b.appendChild(d); b.appendChild(document.createTextNode(P[k].name));
+    b.addEventListener('click', function(){ applyStyle(k); });
+    chips.appendChild(b);
+  });
+
+  var range = document.getElementById('range');
+  var clip = document.getElementById('clipRect');
+  var handle = document.getElementById('handle');
+  function setPos(pct){
+    pct = Math.max(5, Math.min(95, pct));
+    range.value = pct;
+    var x = 600 * pct / 100;
+    clip.setAttribute('x', x);
+    handle.setAttribute('transform', 'translate(' + (x - 270) + ',0)');
+  }
+  range.addEventListener('input', function(){ setPos(+range.value); });
+
+  var frame = document.getElementById('frame'), dragging = false;
+  function fromEvent(e){ var r = frame.getBoundingClientRect(); setPos((e.clientX - r.left) / r.width * 100); }
+  frame.addEventListener('pointerdown', function(e){ dragging = true; frame.setPointerCapture(e.pointerId); fromEvent(e); });
+  frame.addEventListener('pointermove', function(e){ if (dragging) fromEvent(e); });
+  frame.addEventListener('pointerup', function(){ dragging = false; });
+
+  applyStyle(current);
+  setPos(45);
+})();
+</script>
+</body>
+</html>
