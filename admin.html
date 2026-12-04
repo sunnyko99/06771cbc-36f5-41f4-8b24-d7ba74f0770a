@@ -349,7 +349,7 @@ function CRM_save(m,note){const d=dbGet(),C=d.crm||{},k=CRM_KEY(m),o=C[k]||{};
   if(m.live&&d.case&&m.booking&&(d.case.st||'待聯絡')!==m.booking.st){const c=d.case;c.st=m.booking.st;(c.hist=c.hist||[]).push({st:c.st,t:Date.now()});patch.case=c;}
   dbSet(patch);}
 const VIS=Math.round(M.length*3.6);
-let quota=10;const off=new Set();const LOG=[{t:TODAY-2*36e5,who:'Amy 林',act:'匯出會員名單（篩選：預算 151–200 萬，18 筆）'},{t:TODAY-DAY-5*36e5,who:'Kevin 陳',act:'查看會員 '+M[3].id+' 詳細資料'}];
+let quota=3;const off=new Set();const LOG=[{t:TODAY-2*36e5,who:'Amy 林',act:'匯出會員名單（篩選：預算 151–200 萬，18 筆）'},{t:TODAY-DAY-5*36e5,who:'Kevin 陳',act:'查看會員 '+M[3].id+' 詳細資料'}];
 const STAFF=[['Sunny','管理員','sunny@…'],['Amy 林','業務','amy@…'],['Kevin 陳','業務','kevin@…'],['王設計師','設計師','design@…']];
 const PERM={'管理員':[1,1,1,1,1,1],'業務':[1,1,1,1,0,0],'設計師':[1,0,0,0,1,0]};
 const A={view:'dash',role:'管理員',q:'',f:{budget:'',size:'',movein:'',style:'',status:'',book:'',mkt:''},sort:['joined',-1],page:0,cur:null,bf:'待聯絡',modal:null,toast:'',contractOpen:false,ctView:'board',ctJob:null,ctTab:'now'};

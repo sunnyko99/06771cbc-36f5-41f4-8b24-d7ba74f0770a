@@ -79,8 +79,8 @@ window.__demoReport=function(round){round=round||0;
       prompt:lib.n+"風格"+sp+"，"+kw.slice(0,3).join("、")+"，"+tone[0]+"自然光，"+(who||"")+"使用，攝影級室內渲染"};}),
     by:"你的風格概念・由邱大師的數位學生整理"};
   DB.report=r;dbSet({report:r});return r;};
-/* 各方案每期渲染張數：免費 10、進階 100、專業 300（與會員中心方案卡一致） */
-window.planQuota=function(m){return ({plus:100,pro:300})[m&&!m.out&&m.plan]||10;};
+/* 各方案每期渲染張數：免費 3、進階 100、專業 300（與會員中心方案卡一致） */
+window.planQuota=function(m){return ({plus:100,pro:300})[m&&!m.out&&m.plan]||3;};
 window.__regen=function(){var r=DB.report||dbGet().report,m=(dbShared().member)||null,n=(r&&r.renders||[]).length||3,u=(r&&r.gen)||n;
   if(m){var Q=planQuota(m);if(u+n>Q){var need=u+n-Q;if((m.points||0)<need){toast("本期 "+Q+" 張已用完，點數也不夠了。可以到會員中心購買點數（示範）。");return;}
     m.points-=need;var d=dbShared();d.member=m;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}toast("本期 "+Q+" 張已用完，這次使用 "+need+" 點。");}}

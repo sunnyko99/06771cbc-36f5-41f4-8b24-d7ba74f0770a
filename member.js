@@ -2,14 +2,14 @@
    依賴 frontend.html 內的全域：DB, esc, toast, $, openLogin, openReg, saveState, dbShared, dbGet, isMember, dbLogout；以及 kb.js */
 (function(){
 "use strict";
-function QQ(){return window.planQuota?planQuota(mem()):10;}   /* 目前方案每期渲染張數：免費 10、進階 100、專業 300 */
+function QQ(){return window.planQuota?planQuota(mem()):3;}   /* 目前方案每期渲染張數：免費 3、進階 100、專業 300 */
 var CHECKIN=[5,5,5,5,5,5,20];       /* 連續簽到第 1～7 天可得點數（示範） */
 var NEWS=[                           /* 平台公告（示範內容，正式版由後台發布） */
   {d:"2026-12-01",t:"【上線通知】杰初 AI 大師設計師第一階段開放免費體驗"},
   {d:"2026-11-20",t:"【功能更新】風格概念報告新增色票與大師提醒"},
   {d:"2026-11-05",t:"【維護通知】11/08（六）02:00～04:00 系統維護"}];
 var PLANS=[
-  {n:"免費體驗",m:0,y:0,f:["AI 需求訪談與風格概念報告","每期渲染圖 10 張","設計師平面方案回覆"],key:"free"},
+  {n:"免費體驗",m:0,y:0,f:["AI 需求訪談與風格概念報告","每期渲染圖 3 張","設計師平面方案回覆"],key:"free"},
   {n:"進階方案",m:499,y:399,f:["每期渲染圖 100 張","多種風格與氛圍比較","報告可分享給家人"],hot:true,key:"plus"},
   {n:"專業方案",m:999,y:799,f:["每期渲染圖 300 張","局部修改與材質鎖定","優先預約設計師"],key:"pro"},
   {n:"深度設計委託",custom:true,f:["邱大師團隊到府丈量","完整設計與施工圖","軟裝與工程統籌"],key:"vip"}];
