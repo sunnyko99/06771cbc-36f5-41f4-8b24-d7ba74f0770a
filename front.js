@@ -38,7 +38,7 @@ window.__report=function(){
   fresh();var r=DB.report,g=function(id){return document.getElementById(id);};
   if(r){
     if(r.title)g("rTitle").textContent=r.title;if(r.summary)g("rSum").textContent=r.summary;
-    g("rIdea").textContent=r.idea||idea();g("rBy").textContent=r.by||"";
+    g("rIdea").textContent=r.idea||idea();g("rBy").textContent=String(r.by||"").replace(/（Demo[^）]*）/g,"");
     if((r.keywords||[]).length)g("rKw").innerHTML=r.keywords.map(function(k){return '<span style="padding: 6px 12px; border-radius: 999px; background: #F2EEE8">'+esc(k)+'</span>';}).join("");
     var pal=(r.palette||[]).filter(function(p){return p&&/^#[0-9a-f]{6}$/i.test(p.hex);});
     if(pal.length)g("rSw").innerHTML=pal.map(function(p){return '<div style="display:flex;flex-direction:column;gap:6px;align-items:center;font-size:12px;color:#4A4540"><div style="width:56px;height:56px;border-radius:12px;border:1px solid #E4DED4;background:'+p.hex+'"></div>'+esc(p.name)+'</div>';}).join("");
