@@ -121,6 +121,11 @@ button:hover{filter:brightness(0.96)}
 .rsq div{display:flex;gap:8px}.rsq button{min-height:34px;padding:0 12px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;border:1px solid #CFC7BA;background:#fff;color:#1F1D1A}.rsq .y{border:none;background:#C4521F;color:#fff;font-weight:700}
 .rimgw{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#ECE6DC}
 .rimgw img{width:100%;height:100%;object-fit:cover;display:block}
+.rimgw.lock{background:#fff}.rimgw.lock img{opacity:.9}
+.rlk{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #CFC7BA;color:#4A4540;font-size:12px;font-weight:700}
+.rcta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#C4521F;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 20px rgba(31,29,26,.25);white-space:nowrap;transition:transform .15s}
+.rcta:hover{transform:translate(-50%,-50%) scale(1.04)}.rcta:focus-visible{outline:3px solid #1F1D1A;outline-offset:3px}
+.rup{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:14px;background:#FBF1EA;border:1px solid #EBC9B5;font-size:15px;line-height:1.6}.rup[hidden]{display:none}.rup a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:8px;background:#C4521F;color:#fff;font-weight:700;text-decoration:none}
 .rchip{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(31,29,26,.72);color:#fff;font-size:12px}
 .rgen{position:absolute;inset:0;display:none;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#ECE6DC 0 14px,#E4DDD1 14px 28px);color:#4A4540;font-size:14px}
 .rgen i{width:60%;height:6px;border-radius:999px;background:#E4DED4;overflow:hidden;position:relative}
@@ -372,6 +377,8 @@ button:hover{filter:brightness(0.96)}
     <section id="rS2" style="display: none; flex-direction: column; gap: 16px"></section>
     <section style="display: flex; flex-direction: column; gap: 16px">
       <h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 26px">視覺美學渲染圖</h2>
+      <div class="rup" id="rUp"><span><b>免費方案先看線稿預覽。</b>升級進階方案，就能看到完整的彩色渲染、材質與燈光氛圍，每期可渲染 100 張。</span><a href="#member-plan">看付費方案</a></div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="jcSketch" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="-5" intercept="1"/><feFuncG type="linear" slope="-5" intercept="1"/><feFuncB type="linear" slope="-5" intercept="1"/></feComponentTransfer></filter></svg>
       <div id="rRenders" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
         <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
           <div style="aspect-ratio: 4 / 3; border-radius: 16px; background: repeating-linear-gradient(135deg,#ECE6DC 0 14px,#E4DDD1 14px 28px); display: flex; align-items: center; justify-content: center; color: #6B655C; font-size: 14px">[客廳渲染圖]</div>

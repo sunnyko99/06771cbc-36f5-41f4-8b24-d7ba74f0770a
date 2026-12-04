@@ -44,6 +44,7 @@ window.__report=function(){
     if(pal.length)g("rSw").innerHTML=pal.map(function(p){return '<div style="display:flex;flex-direction:column;gap:6px;align-items:center;font-size:12px;color:#4A4540"><div style="width:56px;height:56px;border-radius:12px;border:1px solid #E4DED4;background:'+p.hex+'"></div>'+esc(p.name)+'</div>';}).join("");
     if((r.tips||[]).length)g("rTips").innerHTML=r.tips.map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
     if((r.renders||[]).length){g("rRenders").innerHTML=r.renders.map(function(x,i){return renderFig(x,i,r.fresh);}).join("");
+      var up=g("rUp");if(up)up.hidden=isPaid();
       if(r.fresh){r.fresh=false;dbSet({report:r});}}}
   window.__clientPlans();window.__clientS2();};
 
@@ -82,8 +83,10 @@ window.__regen=function(){var r=DB.report||dbGet().report,m=(dbShared().member)|
   if(m){var Q=10;if(u+n>Q){var need=u+n-Q;if((m.points||0)<need){toast("本期免費 10 張已用完，點數也不夠了。可以到會員中心購買點數（示範）。");return;}
     m.points-=need;var d=dbShared();d.member=m;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}toast("本期免費張數已用完，這次使用 "+need+" 點。");}}
   var nr=window.__demoReport(((r&&r.round)||0)+1);nr.gen=u+n;dbSet({report:nr});window.__report();if(window.renderWho)window.renderWho();};
-function renderFig(x,i,fresh){var src=x.img||(SPACE_IMG[x.space]?SPACE_IMG[x.space]+"_3d":["living","dining","bed"][i%3]+"_3d");
-  return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw'+(fresh?' gen':'')+'" style="--d:'+(i*900+1400)+'ms"><img src="img/'+src+'.jpg" alt="'+esc(x.space)+' 示意渲染圖" style="--f:'+esc(x.fx||"none")+';filter:'+esc(x.fx||"none")+'"><span class="rchip">'+esc(x.space)+'・'+esc(x.style)+(x.tone?'・'+esc(x.tone):'')+'</span><div class="rgen"><b>AI 渲染中…</b><i></i><small>'+esc(x.space)+'・'+esc(x.style)+'</small></div></div>'
+/* 付費方案才看完整彩色渲染；免費會員看線稿預覽（SVG 濾鏡 #jcSketch 把圖轉成線條） */
+function isPaid(){var m=(window.dbShared&&dbShared().member)||null;return !!(m&&!m.out&&m.plan&&m.plan!=="free");}
+function renderFig(x,i,fresh){var lock=!isPaid(),fx=lock?"url(#jcSketch)":(x.fx||"none"),src=x.img||(SPACE_IMG[x.space]?SPACE_IMG[x.space]+"_3d":["living","dining","bed"][i%3]+"_3d");
+  return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw'+(fresh?' gen':'')+(lock?' lock':'')+'" style="--d:'+(i*900+1400)+'ms"><img src="img/'+src+'.jpg" alt="'+esc(x.space)+(lock?' 線稿預覽':' 示意渲染圖')+'" style="--f:'+esc(fx)+';filter:'+esc(fx)+'">'+(lock?'<span class="rlk">線稿預覽</span><a class="rcta" href="#member-plan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>升級看完整彩色渲染</a>':'')+'<span class="rchip">'+esc(x.space)+'・'+esc(x.style)+(x.tone?'・'+esc(x.tone):'')+'</span><div class="rgen"><b>AI 渲染中…</b><i></i><small>'+esc(x.space)+'・'+esc(x.style)+'</small></div></div>'
    +'<figcaption style="font-size:13px;line-height:1.7;color:#4A4540"><b style="color:#1F1D1A">提示詞</b>　'+esc(x.prompt)+'<br><span style="color:#6B655C">精準度 '+(Number(x.accuracy)||0.65).toFixed(2)+'・材質鎖定 '+esc(x.lock||"無")+'</span></figcaption></figure>';}
 /* ---------- 第一階段：設計師推送的平面方案與定案 ---------- */
 var H2='<h2 style="margin:0;font-family:\'Noto Serif TC\',serif;font-size:26px">';

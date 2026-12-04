@@ -124,7 +124,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-m]")
   if(k.indexOf("cyc:")===0){STATE.yearly=k==="cyc:y";window.__member();return;}
   if(k.indexOf("read:")===0){var id=k.slice(5);if(m.read.indexOf(id)<0){m.read.push(id);saveMem(m);}var go=b.getAttribute("data-go");if(go)location.hash=go;else refresh();return;}
   if(k==="readall"){m.read=notes().map(function(n){return n.id;});saveMem(m);toast("已全部標為已讀。");refresh();return;}
-  if(k.indexOf("sub:")===0){var p=k.slice(4);if(p==="vip"){$("modal").classList.add("on");return;}toast("示範版：正式版會前往付款頁訂閱「"+planName(p)+"」。");return;}
+  if(k.indexOf("sub:")===0){var p=k.slice(4);if(p==="vip"){$("modal").classList.add("on");return;}if(p==="free"){m.plan="free";saveMem(m);toast("已改回免費體驗（示範）。");refresh();return;}var pr=PLANS.filter(function(x){return x.key===p;})[0];m.plan=p;m.pays=m.pays||[];m.pays.unshift({d:ymd(Date.now()),t:planName(p)+"（"+(STATE.yearly?"年繳":"月繳")+"）",a:STATE.yearly?pr.y*12:pr.m,s:"示範・未實際扣款"});saveMem(m);toast("已切換為「"+planName(p)+"」（示範，未實際付款）。報告的渲染圖已解鎖彩色版。");refresh();return;}
   if(k==="buy"){toast("示範版：正式版會前往付款頁購買點數。");return;}
   if(k.indexOf("bind:")===0){var p=k.slice(5);m.links=m.links||{};m.links[p]={uid:p[0]+Date.now().toString(36),name:m.name,email:p==="google"?(m.email||""):"",at:Date.now()};saveMem(m);toast("已綁定 "+SSO_N[p]+"，之後也能用它登入（示範）。");refresh();return;}
   if(k.indexOf("unbind:")===0){var q=k.slice(7);if(links(m).length<2){toast("至少要保留一種登入方式。");return;}delete m.links[q];saveMem(m);toast("已解除 "+SSO_N[q]+" 綁定。");refresh();return;}
