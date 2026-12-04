@@ -111,6 +111,13 @@ button:hover{filter:brightness(0.96)}
 .empty{padding:28px;text-align:center;color:#6B655C;background:#F7F4EF;border-radius:12px}
 @media(max-width:1100px){.mgrid{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.mwrap{flex-direction:column}#mNav{width:auto;flex-direction:row;flex-wrap:wrap;padding:10px;border-right:none;border-bottom:1px solid #E4DED4}#mNav .grp{display:none}#mNav a.s{padding-left:14px}#mBody{padding:16px}.who{margin-left:0;padding-left:0;border-left:none}.two,.plans{grid-template-columns:minmax(0,1fr)}.who .mc{padding:0 10px}.who .pop{position:fixed;left:12px;right:12px;width:auto;top:70px}}
+.ctl{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid #E4DED4;border-bottom:1px solid #E4DED4}
+.ctl #later{width:100%;min-height:44px;font-size:15px}
+.note2{font-size:12px;line-height:1.6;color:#6B655C}
+.lnk{align-self:flex-start;min-height:32px;padding:0;border:none;background:none;font:inherit;font-size:13px;color:#6B655C;text-decoration:underline;cursor:pointer}
+.lnk:hover{color:#9E3F15}
+.rsq{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:10px;background:#FBEDE5;font-size:13px;line-height:1.6;color:#9E3F15}
+.rsq div{display:flex;gap:8px}.rsq button{min-height:34px;padding:0 12px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;border:1px solid #CFC7BA;background:#fff;color:#1F1D1A}.rsq .y{border:none;background:#C4521F;color:#fff;font-weight:700}
 .mask{position:fixed;inset:0;background:rgba(31,29,26,.45);display:none;align-items:center;justify-content:center;z-index:98;font-family:'Noto Sans TC',sans-serif}.mask.on{display:flex}
 @media print{header,button,#toast{display:none!important}}
 
@@ -247,8 +254,6 @@ button:hover{filter:brightness(0.96)}
     </a>
     <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #6B655C">
       <span id="saveState">對話已自動保存</span>
-      <button class="btn-ghost" id="later">稍後再聊</button>
-      <button class="btn-ghost" id="restart">重新開始</button>
       <span class="who"></span>
     </div>
   </header>
@@ -260,6 +265,11 @@ button:hover{filter:brightness(0.96)}
         <span id="barText" style="font-size: 13px; color: #4A4540"></span>
       </div>
       <ol id="stages" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 15px"></ol>
+      <div class="ctl">
+        <button class="btn-ghost" id="later">稍後再聊</button>
+        <span id="laterNote" class="note2"></span>
+        <div id="rsBox"><button class="lnk" id="restart">重新開始</button></div>
+      </div>
       <p style="margin: 0; padding: 12px; border-radius: 10px; background: #FFFFFF; border: 1px dashed #CFC7BA; font-size: 13px; line-height: 1.7; color: #4A4540">不確定的題目可以按「還沒想過」，AI 會幫你先記下來，之後再一起想。</p>
     </aside>
     <main class="cmain">
@@ -479,7 +489,11 @@ function finish(){qi=Q.length;saveAll();renderStages();renderProfile();typing(fu
 function freeText(){var v=$("msg").value.trim();if(!v)return;$("msg").value="";if(qi>=Q.length){meSay(esc(v));typing(function(){aiSay("收到，我會把這點加進報告的備註裡。");});return;}answer([v]);}
 function restart(){A={};qi=0;QA=[];DB.report=null;dbSet({report:null});$("chat").innerHTML="";ask();}
 $("send").onclick=freeText;$("msg").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing)freeText();});
-$("restart").onclick=restart;
+function rsIdle(){$("rsBox").innerHTML='<button class="lnk" id="restart">重新開始</button>';}
+$("rsBox").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.id==="restart"){$("rsBox").innerHTML='<div class="rsq" role="alert">確定要清除所有回答、從第一題重新開始嗎？<div><button class="y" data-rs="yes">確定重新開始</button><button data-rs="no">取消</button></div></div>';$("rsBox").querySelector("[data-rs=no]").focus();}
+  else if(b.getAttribute("data-rs")==="yes"){rsIdle();restart();toast("已重新開始。");}
+  else if(b.getAttribute("data-rs")==="no")rsIdle();});
 $("upBtn").onclick=function(){$("upFile").click();};
 $("upFile").onchange=function(){var fs=[].slice.call(this.files);if(!fs.length)return;shrink(fs[0]).then(function(u){if(u){PHOTO=u;saveAll();}});var d=document.createElement("div");d.className="me";d.style.background="transparent";d.style.padding="0";d.style.display="flex";d.style.gap="8px";d.style.flexWrap="wrap";d.style.justifyContent="flex-end";fs.slice(0,4).forEach(function(f){var im=document.createElement("img");im.src=URL.createObjectURL(f);im.style.cssText="width:120px;height:84px;object-fit:cover;border-radius:10px";d.appendChild(im);});$("chat").appendChild(d);scrollChat();this.value="";typing(function(){aiSay('<b>大師提醒</b><br>收到照片了。設計師接手時會一起看採光方向、格局和現況問題。',"tip");});};
 document.addEventListener("click",function(e){var b=e.target.closest("[data-toast],[data-act]");if(!b)return;var t=b.getAttribute("data-toast");if(t){toast(t);return;}var a=b.getAttribute("data-act");
@@ -494,7 +508,7 @@ $("bookForm").onsubmit=function(e){e.preventDefault();var nm=this.querySelector(
 var regNext;
 function openReg(next){regNext=next||null;$("regErr").textContent="";$("regModal").classList.add("on");setTimeout(function(){$("regName").focus();},50);}
 function closeReg(){$("regModal").classList.remove("on");regNext=null;}
-function saveState(){$("saveState").textContent=isMember()?"對話已自動保存":"註冊會員後才會保存對話";}
+function saveState(){var on=isMember();$("saveState").textContent=on?"對話已自動保存":"註冊會員後才會保存對話";$("laterNote").textContent=on?"對話會自動保存，隨時回來接著聊。":"先註冊會員，下次回來就能接著聊。";}
 $("regClose").onclick=closeReg;
 $("regModal").onclick=function(e){if(e.target===this)closeReg();};
 $("later").onclick=function(){if(isMember())toast("已保存對話，下次回來可以接著聊。");else openReg(null);};
