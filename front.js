@@ -43,9 +43,10 @@ window.__report=function(){
     var pal=(r.palette||[]).filter(function(p){return p&&/^#[0-9a-f]{6}$/i.test(p.hex);});
     if(pal.length)g("rSw").innerHTML=pal.map(function(p){return '<div style="display:flex;flex-direction:column;gap:6px;align-items:center;font-size:12px;color:#4A4540"><div style="width:56px;height:56px;border-radius:12px;border:1px solid #E4DED4;background:'+p.hex+'"></div>'+esc(p.name)+'</div>';}).join("");
     if((r.tips||[]).length)g("rTips").innerHTML=r.tips.map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
-    if((r.renders||[]).length){g("rRenders").innerHTML=r.renders.map(function(x,i){return renderFig(x,i,r.fresh);}).join("");
-      var up=g("rUp");if(up)up.hidden=isPaid();
-      if(r.fresh){r.fresh=false;dbSet({report:r});}}}
+    if((r.renders||[]).length){var paid=isPaid(),again=false;
+      g("rRenders").innerHTML=r.renders.map(function(x,i){var f=(paid||x.trial)&&(r.fresh||x.justGen);if(x.justGen){x.justGen=false;again=true;}return renderFig(x,i,f,r);}).join("");
+      var up=g("rUp");if(up){up.hidden=paid;var st=r.renders[0].style,im=up.querySelector("img");if(im)im.style.filter=STYLE_FX[st]||"none";var sn=up.querySelector("[data-sty]");if(sn)sn.textContent=st;}
+      if(r.fresh||again){r.fresh=false;dbSet({report:r});}}}
   window.__clientPlans();window.__clientS2();};
 
 
@@ -79,17 +80,37 @@ window.__demoReport=function(round){round=round||0;
       prompt:lib.n+"風格"+sp+"，"+kw.slice(0,3).join("、")+"，"+tone[0]+"自然光，"+(who||"")+"使用，攝影級室內渲染"};}),
     by:"你的風格概念・由邱大師的數位學生整理"};
   DB.report=r;dbSet({report:r});return r;};
-/* 各方案每期渲染張數：免費 3、進階 100、專業 300（與會員中心方案卡一致） */
-window.planQuota=function(m){return ({plus:100,pro:300})[m&&!m.out&&m.plan]||3;};
-window.__regen=function(){var r=DB.report||dbGet().report,m=(dbShared().member)||null,n=(r&&r.renders||[]).length||3,u=(r&&r.gen)||n;
+/* 各方案每期 AI 渲染張數：免費 0（只看預設線稿，不打 AI）、進階 100、專業 300（與會員中心方案卡一致） */
+window.planQuota=function(m){return ({plus:100,pro:300})[m&&!m.out&&m.plan]||0;};
+window.__regen=function(){if(!isPaid()){toast("免費方案看的是預設線稿。升級後，AI 才能幫你換一種氛圍重新生成。");return;}var r=DB.report||dbGet().report,m=(dbShared().member)||null,n=(r&&r.renders||[]).length||3,u=(r&&r.gen)||n;
   if(m){var Q=planQuota(m);if(u+n>Q){var need=u+n-Q;if((m.points||0)<need){toast("本期 "+Q+" 張已用完，點數也不夠了。可以到會員中心購買點數（示範）。");return;}
     m.points-=need;var d=dbShared();d.member=m;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}toast("本期 "+Q+" 張已用完，這次使用 "+need+" 點。");}}
   var nr=window.__demoReport(((r&&r.round)||0)+1);nr.gen=u+n;dbSet({report:nr});window.__report();if(window.renderWho)window.renderWho();};
-/* 付費方案才看完整彩色渲染；免費會員看線稿預覽（SVG 濾鏡 #jcSketch 把圖轉成線條） */
+/* 免費會員：依「風格 × 空間」顯示預設線稿，不打 AI、不計用量。
+   付費方案（或免費會員用 1 點試生）才由 AI 依屋主的回答生成彩色渲染圖。 */
 function isPaid(){var m=(window.dbShared&&dbShared().member)||null;return !!(m&&!m.out&&m.plan&&m.plan!=="free");}
-function renderFig(x,i,fresh){var lock=!isPaid(),fx=lock?"url(#jcSketch)":(x.fx||"none"),src=x.img||(SPACE_IMG[x.space]?SPACE_IMG[x.space]+"_3d":["living","dining","bed"][i%3]+"_3d");
-  return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw'+(fresh?' gen':'')+(lock?' lock':'')+'" style="--d:'+(i*900+1400)+'ms"><img src="img/'+src+'.jpg" alt="'+esc(x.space)+(lock?' 線稿預覽':' 示意渲染圖')+'" style="--f:'+esc(fx)+';filter:'+esc(fx)+'">'+(lock?'<span class="rlk">線稿預覽</span><a class="rcta" href="#member-plan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>升級看完整彩色渲染</a>':'')+'<span class="rchip">'+esc(x.space)+'・'+esc(x.style)+(x.tone?'・'+esc(x.tone):'')+'</span><div class="rgen"><b>AI 渲染中…</b><i></i><small>'+esc(x.space)+'・'+esc(x.style)+'</small></div></div>'
+window.__isPaid=isPaid;
+/* 預設線稿庫：正式版每種風格 × 空間各一張，例如 SKETCH["日式北歐|客廳"]="img/sketch/japandi_living.png"。
+   目前沒有線稿檔，先用作品圖加線條濾鏡（#jcSketch）當佔位。 */
+var SKETCH={};
+function sketchSrc(x){return SKETCH[x.style+"|"+x.space]||("img/"+(SPACE_IMG[x.space]||"living")+"_3d.jpg");}
+function renderFig(x,i,fresh,r){
+  if(!isPaid()&&!x.trial){var pal=((r&&r.palette)||[]).filter(function(p){return p&&/^#[0-9a-f]{6}$/i.test(p.hex);}).slice(0,5);
+    return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw lock"><img src="'+sketchSrc(x)+'" alt="'+esc(x.style)+'・'+esc(x.space)+' 預設線稿" style="filter:url(#jcSketch)"><span class="rlk">'+esc(x.style)+'預設線稿</span><span class="rchip">'+esc(x.space)+'・'+esc(x.style)+'</span></div>'
+     +'<figcaption class="rsk"><span><b>依你的回答挑選</b>　'+esc(x.style)+'・'+esc(x.space)+'</span>'
+     +(pal.length?'<span class="rsw">'+pal.map(function(p){return '<i title="'+esc(p.name)+'" style="background:'+p.hex+'"></i>';}).join("")+'<small>你的色票</small></span>':'')
+     +'<span class="rbt"><a href="#member-plan">升級看你家的彩色渲染</a><button type="button" data-trial="'+i+'">用 1 點試生這張彩色</button></span></figcaption></figure>';}
+  var fx=x.fx||"none",src=x.img||(SPACE_IMG[x.space]?SPACE_IMG[x.space]+"_3d":["living","dining","bed"][i%3]+"_3d");
+  return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw'+(fresh?' gen':'')+'" style="--d:'+(i*900+1400)+'ms"><img src="img/'+src+'.jpg" alt="'+esc(x.space)+' AI 彩色渲染圖" style="--f:'+esc(fx)+';filter:'+esc(fx)+'">'+(x.trial&&!isPaid()?'<span class="rlk">點數試生</span>':'')+'<span class="rchip">'+esc(x.space)+'・'+esc(x.style)+(x.tone?'・'+esc(x.tone):'')+'</span><div class="rgen"><b>AI 依你的回答渲染中…</b><i></i><small>'+esc(x.space)+'・'+esc(x.style)+'</small></div></div>'
    +'<figcaption style="font-size:13px;line-height:1.7;color:#4A4540"><b style="color:#1F1D1A">提示詞</b>　'+esc(x.prompt)+'<br><span style="color:#6B655C">精準度 '+(Number(x.accuracy)||0.65).toFixed(2)+'・材質鎖定 '+esc(x.lock||"無")+'</span></figcaption></figure>';}
+/* 免費會員用 1 點試生一張彩色（註冊送 3 點，簽到、推薦好友可再拿） */
+document.addEventListener("click",function(e){var b=e.target.closest("[data-trial]");if(!b)return;
+  var k=+b.getAttribute("data-trial"),r=DB.report||dbGet().report,d=dbShared(),m=d.member;if(!r||!r.renders||!r.renders[k])return;
+  if(!m||m.out){toast("請先登入。");return;}if(m.points==null)m.points=3;
+  if(m.points<1){toast("點數不夠了。可以到會員中心簽到、推薦好友拿點數，或直接升級方案。");return;}
+  m.points-=1;d.member=m;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(err){}
+  r.renders[k].trial=true;r.renders[k].justGen=true;r.gen=(r.gen||0)+1;DB.report=r;dbSet({report:r});window.__report();if(window.renderWho)window.renderWho();
+  toast("已用 1 點，AI 依你的回答生成這張彩色渲染圖（示範）。剩 "+m.points+" 點。");});
 /* ---------- 第一階段：設計師推送的平面方案與定案 ---------- */
 var H2='<h2 style="margin:0;font-family:\'Noto Serif TC\',serif;font-size:26px">';
 var btnP='min-height:48px;padding:0 22px;border-radius:10px;border:none;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer';

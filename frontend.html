@@ -122,6 +122,10 @@ button:hover{filter:brightness(0.96)}
 .rimgw{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#ECE6DC}
 .rimgw img{width:100%;height:100%;object-fit:cover;display:block}
 .rimgw.lock{background:#fff}.rimgw.lock img{opacity:.9}
+.rsk{display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.6;color:#4A4540}.rsk b{color:#1F1D1A}
+.rsw{display:flex;align-items:center;gap:6px}.rsw i{width:22px;height:22px;border-radius:6px;border:1px solid #E4DED4}.rsw small{margin-left:4px;color:#6B655C;font-size:12px}
+.rbt{display:flex;flex-wrap:wrap;gap:8px}.rbt a,.rbt button{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:8px;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}.rbt a{background:#C4521F;color:#fff;border:none}.rbt button{background:#fff;color:#1F1D1A;border:1px solid #CFC7BA}.rbt a:focus-visible,.rbt button:focus-visible{outline:3px solid #1F1D1A;outline-offset:2px}
+.rup figure{margin:0;display:flex;flex-direction:column;gap:4px;flex:none}.rup figure img{width:132px;height:88px;object-fit:cover;border-radius:10px;display:block}.rup figcaption{font-size:11px;color:#6B655C}.rup>span{flex:1 1 280px}
 .rlk{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #CFC7BA;color:#4A4540;font-size:12px;font-weight:700}
 .rcta{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#C4521F;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 6px 20px rgba(31,29,26,.25);white-space:nowrap;transition:transform .15s}
 .rcta:hover{transform:translate(-50%,-50%) scale(1.04)}.rcta:focus-visible{outline:3px solid #1F1D1A;outline-offset:3px}
@@ -378,7 +382,7 @@ button:hover{filter:brightness(0.96)}
     <section id="rS2" style="display: none; flex-direction: column; gap: 16px"></section>
     <section style="display: flex; flex-direction: column; gap: 16px">
       <h2 style="margin: 0; font-family: 'Noto Serif TC', serif; font-size: 26px">視覺美學渲染圖</h2>
-      <div class="rup" id="rUp"><span><b>免費方案先看線稿預覽。</b>升級進階方案，就能看到完整的彩色渲染、材質與燈光氛圍，每期可渲染 100 張。</span><a href="#member-plan">看付費方案</a></div>
+      <div class="rup" id="rUp"><figure><img src="img/living_real.jpg" alt="彩色渲染示意"><figcaption>付費後的彩色渲染示意</figcaption></figure><span><b>下面是依你選的「<span data-sty>風格</span>」挑出的預設線稿。</b>升級後，AI 會直接用你剛剛的回答，生成你家的彩色渲染圖，不用重答；每期 100 張起。也可以先用 1 點試生一張。</span><a href="#member-plan">看付費方案</a></div>
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="jcSketch" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="-5" intercept="1"/><feFuncG type="linear" slope="-5" intercept="1"/><feFuncB type="linear" slope="-5" intercept="1"/></feComponentTransfer></filter></svg>
       <div id="rRenders" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
         <figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
@@ -561,7 +565,7 @@ $("upFile").onchange=function(){var fs=[].slice.call(this.files);if(!fs.length)r
 document.addEventListener("click",function(e){var b=e.target.closest("[data-toast],[data-act]");if(!b)return;var t=b.getAttribute("data-toast");if(t){toast(t);return;}var a=b.getAttribute("data-act");
  if(a==="print")window.print();
  else if(a==="share"){var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast("連結已複製，可以貼給家人。");},function(){toast("示範版：正式版會產生可分享的報告連結。");});else toast("示範版：正式版會產生可分享的報告連結。");}
- else if(a==="regen"){if(window.__ai){toast("邱大師 AI 正在換一種氛圍…");window.__genReport("這次換一種不同的氛圍與配色，但保留同樣的中心思想。").then(function(){window.__report();toast("已產生新的氛圍。");},function(){toast("AI 暫時無法回應，請稍後再試。");});}else{window.__regen();toast("正在換一種氛圍重新生成（Demo）…");}}
+ else if(a==="regen"){if(window.__isPaid&&!window.__isPaid()){window.__regen();return;}if(window.__ai){toast("邱大師 AI 正在換一種氛圍…");window.__genReport("這次換一種不同的氛圍與配色，但保留同樣的中心思想。").then(function(){window.__report();toast("已產生新的氛圍。");},function(){toast("AI 暫時無法回應，請稍後再試。");});}else{window.__regen();toast("正在換一種氛圍重新生成（Demo）…");}}
  else if(a==="book")$("modal").classList.add("on");});
 $("mClose").onclick=function(){$("modal").classList.remove("on");};
 $("modal").onclick=function(e){if(e.target===this)this.classList.remove("on");};

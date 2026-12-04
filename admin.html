@@ -349,7 +349,7 @@ function CRM_save(m,note){const d=dbGet(),C=d.crm||{},k=CRM_KEY(m),o=C[k]||{};
   if(m.live&&d.case&&m.booking&&(d.case.st||'待聯絡')!==m.booking.st){const c=d.case;c.st=m.booking.st;(c.hist=c.hist||[]).push({st:c.st,t:Date.now()});patch.case=c;}
   dbSet(patch);}
 const VIS=Math.round(M.length*3.6);
-let quota=3;const off=new Set();const LOG=[{t:TODAY-2*36e5,who:'Amy 林',act:'匯出會員名單（篩選：預算 151–200 萬，18 筆）'},{t:TODAY-DAY-5*36e5,who:'Kevin 陳',act:'查看會員 '+M[3].id+' 詳細資料'}];
+let quota=3; /* 註冊贈送點數：免費會員只看預設線稿，用點數才會試生 AI 彩色圖 */const off=new Set();const LOG=[{t:TODAY-2*36e5,who:'Amy 林',act:'匯出會員名單（篩選：預算 151–200 萬，18 筆）'},{t:TODAY-DAY-5*36e5,who:'Kevin 陳',act:'查看會員 '+M[3].id+' 詳細資料'}];
 const STAFF=[['Sunny','管理員','sunny@…'],['Amy 林','業務','amy@…'],['Kevin 陳','業務','kevin@…'],['王設計師','設計師','design@…']];
 const PERM={'管理員':[1,1,1,1,1,1],'業務':[1,1,1,1,0,0],'設計師':[1,0,0,0,1,0]};
 const A={view:'dash',role:'管理員',q:'',f:{budget:'',size:'',movein:'',style:'',status:'',book:'',mkt:''},sort:['joined',-1],page:0,cur:null,bf:'待聯絡',modal:null,toast:'',contractOpen:false,ctView:'board',ctJob:null,ctTab:'now'};
@@ -664,9 +664,9 @@ function ai(){if(!can(5))return '<div class="box empty">目前身分不能查看
   const d=[];for(let i=13;i>=0;i--){const a=TODAY-(i+1)*DAY,b=TODAY-i*DAY;d.push([fmt(b),all.filter(g=>g.t>a&&g.t<=b).length]);}const mx=Math.max(1,...d.map(x=>x[1]));
   const top=M.slice().sort((a,b)=>b.gens.length-a.gens.length).slice(0,6);
   return `<div class="head"><div><h1>本月 AI 成本約 NT$ ${Math.round(cost).toLocaleString()}</h1><p>${all.length} 張風格圖、${pl} 次平面圖 · 單價為假設值，PoC 實測後更新</p></div></div>
-  <div class="kpis"><div class="kpi"><span>風格圖生成</span><b>${all.length}</b><small>假設 NT$ ${IMG} / 張</small></div><div class="kpi"><span>平面配置圖</span><b>${pl}</b><small>假設 NT$ ${PL} / 次</small></div><div class="kpi"><span>每位會員成本</span><b>NT$ ${(cost/M.length).toFixed(1)}</b><small>預約一筆約 NT$ ${Math.round(cost/Math.max(1,M.filter(m=>m.booking).length))}</small></div><div class="kpi act"><span>用滿額度的會員</span><b>${full}</b><small>每月 ${quota} 張上限</small></div></div>
+  <div class="kpis"><div class="kpi"><span>風格圖生成</span><b>${all.length}</b><small>假設 NT$ ${IMG} / 張</small></div><div class="kpi"><span>平面配置圖</span><b>${pl}</b><small>假設 NT$ ${PL} / 次</small></div><div class="kpi"><span>每位會員成本</span><b>NT$ ${(cost/M.length).toFixed(1)}</b><small>預約一筆約 NT$ ${Math.round(cost/Math.max(1,M.filter(m=>m.booking).length))}</small></div><div class="kpi act"><span>用完贈點的會員</span><b>${full}</b><small>註冊送 ${quota} 點</small></div></div>
   <div class="grid2"><div class="box"><h2>每日生成張數</h2><p class="sub">最近 14 天</p><div class="bars">${d.map(([t,v])=>`<div class="br"><span>${t}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><span class="n">${v}</span></div>`).join('')}</div></div>
-  <div class="box"><h2>免費額度設定</h2><p class="sub">每位會員每月可生成的風格圖張數</p><label class="fld">每月張數<input type="number" id="qt" min="1" max="50" value="${quota}" style="max-width:120px" ${A.role==='管理員'?'':'disabled'}></label><button class="btn sm" style="margin-top:10px" data-a="quota" ${A.role==='管理員'?'':'disabled'}>儲存</button><p class="note" style="margin-top:10px">改成 ${quota+5} 張時，依本月用量估計多 NT$ ${Math.round(full*5*IMG)}。</p>
+  <div class="box"><h2>免費會員設定</h2><p class="sub">免費會員看依風格挑選的預設線稿，不呼叫 AI；只有用點數試生彩色圖時才產生成本</p><label class="fld">註冊贈送點數<input type="number" id="qt" min="0" max="50" value="${quota}" style="max-width:120px" ${A.role==='管理員'?'':'disabled'}></label><button class="btn sm" style="margin-top:10px" data-a="quota" ${A.role==='管理員'?'':'disabled'}>儲存</button><p class="note" style="margin-top:10px">每多送 5 點，若用完贈點的會員都用完，估計多 NT$ ${Math.round(full*5*IMG)}。付費會員每期 100／300 張另計。</p>
   <h2 style="margin-top:20px">用量最多的會員</h2><table><tbody>${top.map(m=>`<tr class="rw" data-a="open:${m.id}"><td>${esc(m.name)}</td><td>${m.status}</td><td class="num">${m.gens.length} 張</td></tr>`).join('')}</tbody></table></div></div>`;}
 
 /* ---------- styles ---------- */
@@ -711,7 +711,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   if(a==='vpick'){const i=+v;if(A.vm==='cmp'){if(i!==A.va&&i!==A.vb){A.va=A.vb;A.vb=i;}}else A.vi=i;render();}
   if(a==='bf'){A.bf=v;render();}
   if(a==='note'){const x=$('nt').value.trim();if(!x)return;const m=M.find(y=>y.id===A.cur);m.notes.push({t:TODAY+Math.floor((Date.now()/1000)%3600)*1000,who:A.role==='設計師'?'王設計師':'Amy 林',txt:x});if(m.status==='新名單')m.status='已聯絡';CRM_save(m,m.notes[m.notes.length-1]);render();toast('已儲存跟進紀錄');}
-  if(a==='quota'){const q=+$('qt').value;if(q>0&&q<=50){quota=q;log(`把每月免費額度改為 ${q} 張`);render();toast(`每月額度已改為 ${q} 張`);}}
+  if(a==='quota'){const q=+$('qt').value;if(q>=0&&q<=50){quota=q;log(`把註冊贈送點數改為 ${q} 點`);render();toast(`註冊贈送點數已改為 ${q} 點`);}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-a]'))e.target.click();if(e.key==='Escape'&&A.modal){A.modal=null;render();}});
 document.addEventListener('input',e=>{if(e.target.id==='q'){A.q=e.target.value;A.page=0;const pos=e.target.selectionStart;render();const q=$('q');q.focus();q.setSelectionRange(pos,pos);}});
