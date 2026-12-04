@@ -26,15 +26,22 @@ function streak(m){var t=ymd(Date.now()),y=ymd(Date.now()-864e5);return (m.ck.la
 function signedToday(m){return m.ck.last===ymd(Date.now());}
 
 /* 會員通知：由真實進度產生，加上平台公告 */
+/* 業務後台改預約狀態時，屋主會收到的通知 */
+var BOOK_MSG={"已聯絡":"杰初專人已與你聯絡，確認深度設計諮詢的細節。","已安排丈量":"已為你安排現場丈量，專人會再跟你確認時間與地點。","成交":"感謝你的委託！案件已成立，接下來進入丈量與工程規劃。","取消":"你的深度設計諮詢預約已取消。需要的話，可以在報告頁重新預約。"};
+var BOOK_STEP=["待聯絡","已聯絡","已安排丈量","成交"];
+function bookCard(d){var c=d.case;if(!c)return '<p class="mute" style="margin:0 0 12px">還沒有預約深度設計諮詢。<a href="#result">去預約 ›</a></p>';var st=c.st||"待聯絡";
+  if(st==="取消")return '<p style="margin:0 0 12px"><b>預約諮詢：</b>已取消　<a href="#result">重新預約 ›</a></p>';var i=BOOK_STEP.indexOf(st);
+  return '<p style="margin:0 0 6px"><b>預約諮詢</b>（'+esc(c.slot||"")+'）</p><ol class="prog" style="margin-bottom:14px">'+BOOK_STEP.map(function(s,j){return '<li class="'+(j<=i?"ok":"")+'"><i>'+(j<=i?"✓":"")+'</i>'+(s==="成交"?"確認委託":s)+'</li>';}).join("")+'</ol>';}
 function notes(){var d=dbGet(),m=mem(),L=[];if(!m)return L;
-  L.push({id:"join",d:ymd(m.joinedAt||Date.now()),t:"歡迎加入杰初！已送你 3 點，第一階段完全免費。",go:"#consult"});
+  L.push({id:"join",ts:m.joinedAt||0,d:ymd(m.joinedAt||Date.now()),t:"歡迎加入杰初！已送你 3 點，第一階段完全免費。",go:"#consult"});
   if(d.report)L.push({id:"report",d:ymd((d.front&&d.front.at)||Date.now()),t:"你的風格概念報告已完成，可以分享給家人。",go:"#result"});
   var pl=(d.studio&&d.studio.plans)||[];pl.forEach(function(p,i){if(p.sent)L.push({id:"plan"+i,d:ymd(Date.now()),t:"設計師送來第 "+(i+1)+" 輪平面方案，請選一個最喜歡的。",go:"#result"});});
   if(d.final&&d.final.plan)L.push({id:"final",d:ymd(Date.now()),t:"平面定案已準備好，等你確認。",go:"#result"});
   if(d.s2&&d.s2.soft&&d.s2.soft.sent)L.push({id:"soft",d:ymd(Date.now()),t:"軟裝方案已啟動：藝術品、傢俱與飾品方向。",go:"#result"});
-  if(d.case)L.push({id:"book",d:ymd(d.case.at||Date.now()),t:"已收到你的深度設計諮詢預約，專人會盡快聯絡。",go:""});
+  if(d.case)L.push({id:"book",ts:d.case.at||0,d:ymd(d.case.at||Date.now()),t:"已收到你的深度設計諮詢預約，專人會盡快聯絡。",go:""});
+  if(d.case)(d.case.hist||[]).forEach(function(h){var t=BOOK_MSG[h.st];if(t)L.push({id:"bk"+h.t,ts:h.t,d:ymd(h.t),t:t,go:"#member"});});
   NEWS.forEach(function(n,i){L.push({id:"news"+i,d:n.d,t:n.t,go:"",sys:true});});
-  return L.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0;});}
+  return L.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:(b.ts||0)-(a.ts||0);});}
 function unread(){var m=mem();if(!m)return 0;return notes().filter(function(n){return m.read.indexOf(n.id)<0;}).length;}
 
 /* ---------- 右上角：頭像＋會員中心 ---------- */
@@ -100,7 +107,7 @@ function pHome(m){var u=used(),L=notes().slice(0,5);
    +card('<div class="ch"><h2>每月使用量</h2><span class="lgd"><i class="c1"></i>渲染張數<i class="c2"></i>點數</span></div><div class="chart">'+months.map(function(x){return '<div class="cc"><div class="bars"><i class="c1" style="height:'+(x.v/mx*100)+'%" title="渲染 '+x.v+' 張"></i><i class="c2" style="height:'+(x.p/mx*100)+'%" title="點數 '+x.p+'"></i></div><span>'+x.l+'</span></div>';}).join("")+'</div>')
    +'</div><div class="mcol side">'
    +card('<div class="ch"><h2>🔔 通知</h2><a href="#member-notice">前往通知中心 ›</a></div><ul class="nl">'+L.map(nItem).join("")+'</ul>')
-   +card('<div class="ch"><h2>我的設計進度</h2><a href="#result">看報告 ›</a></div>'+progress())
+   +card('<div class="ch"><h2>我的設計進度</h2><a href="#result">看報告 ›</a></div>'+bookCard(dbGet())+progress())
    +card('<div class="ch"><h2>案例欣賞</h2><a href="#home-about">更多作品 ›</a></div><div class="cases">'+CASES.slice(0,2).map(function(c){return '<figure><img src="img/'+c[0]+'_real.jpg" alt="'+c[1]+' 完工實景"><figcaption>邱大師作品｜'+c[1]+'</figcaption></figure>';}).join("")+'</div>')
    +'</div></div>';}
 function progress(){var d=dbGet(),f=d.front||{},steps=[["需求訪談",f.done],["風格概念報告",!!d.report],["設計師平面方案",!!((d.studio&&d.studio.plans)||[]).some(function(p){return p.sent;})],["平面定案",!!(d.final&&d.final.confirmed)],["軟裝方向",!!(d.s2&&d.s2.soft&&d.s2.soft.confirmed)]];
@@ -135,4 +142,6 @@ document.addEventListener("submit",function(e){var m=mem();if(!m)return;
 addEventListener("storage",function(e){if(e.key===STORE)refresh();});
 window.renderWho();
 if(location.hash.indexOf("#member")===0)window.__member();
+/* 業務後台在另一個分頁更新預約時，會員中心與右上角通知數即時更新 */
+addEventListener("storage",function(e){if(e.key===window.STORE&&isMember())refresh();});
 })();

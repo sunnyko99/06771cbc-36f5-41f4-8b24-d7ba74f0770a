@@ -339,6 +339,15 @@ M.sort((a,b)=>b.joined-a.joined);
     house:p.house||'—',size:p.size||'—',budget:p.budget||'還不確定',movein:p.movein||'—',city:(c&&c.city)||'—',styles:(f.styles&&f.styles.length?f.styles:['modern']),tone:f.tone||'明亮',
     answers:f.answers||[],gens,planFlip:false,hasPlan:gens.some(g=>g.plan),vev:[],notes:[],booking:c?{slot:c.slot||'平日晚上',note:c.note||'',t:TODAY-36e5,st:'待聯絡'}:null,owner:'未指派'};
   m.status=c?'已預約諮詢':'新名單';m.last=TODAY;M.unshift(m);}}
+/* ---------- 業務跟進存進共用資料庫：重新整理不會消失；前台會員的預約進度會同步到會員中心 ---------- */
+const CRM_KEY=m=>m.live?'LIVE-'+((dbGet().case||{}).at||''):m.id;
+{const C=dbGet().crm||{};M.forEach(m=>{const o=C[CRM_KEY(m)];if(!o)return;
+  if(o.status)m.status=o.status;if(o.owner)m.owner=o.owner;if(o.bst&&m.booking)m.booking.st=o.bst;
+  if(o.add&&o.add.length){m.notes=m.notes.concat(o.add);m.last=Math.max(m.last,...o.add.map(n=>n.t));}});}
+function CRM_save(m,note){const d=dbGet(),C=d.crm||{},k=CRM_KEY(m),o=C[k]||{};
+  o.status=m.status;o.owner=m.owner;if(m.booking)o.bst=m.booking.st;if(note)(o.add=o.add||[]).push(note);C[k]=o;const patch={crm:C};
+  if(m.live&&d.case&&m.booking&&(d.case.st||'待聯絡')!==m.booking.st){const c=d.case;c.st=m.booking.st;(c.hist=c.hist||[]).push({st:c.st,t:Date.now()});patch.case=c;}
+  dbSet(patch);}
 const VIS=Math.round(M.length*3.6);
 let quota=10;const off=new Set();const LOG=[{t:TODAY-2*36e5,who:'Amy 林',act:'匯出會員名單（篩選：預算 151–200 萬，18 筆）'},{t:TODAY-DAY-5*36e5,who:'Kevin 陳',act:'查看會員 '+M[3].id+' 詳細資料'}];
 const STAFF=[['Sunny','管理員','sunny@…'],['Amy 林','業務','amy@…'],['Kevin 陳','業務','kevin@…'],['王設計師','設計師','design@…']];
@@ -701,7 +710,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   if(a==='vm'){const m=M.find(y=>y.id===A.cur),G=m.gens;A.vm=v;if(v==='cmp'){const sv=G.map((g,i)=>g.saved?i:-1).filter(i=>i>=0);A.vb=A.vi;A.va=sv.find(i=>i!==A.vi)??(A.vi>0?A.vi-1:1);}render();}
   if(a==='vpick'){const i=+v;if(A.vm==='cmp'){if(i!==A.va&&i!==A.vb){A.va=A.vb;A.vb=i;}}else A.vi=i;render();}
   if(a==='bf'){A.bf=v;render();}
-  if(a==='note'){const x=$('nt').value.trim();if(!x)return;const m=M.find(y=>y.id===A.cur);m.notes.push({t:TODAY+Math.floor((Date.now()/1000)%3600)*1000,who:A.role==='設計師'?'王設計師':'Amy 林',txt:x});if(m.status==='新名單')m.status='已聯絡';render();toast('已儲存跟進紀錄');}
+  if(a==='note'){const x=$('nt').value.trim();if(!x)return;const m=M.find(y=>y.id===A.cur);m.notes.push({t:TODAY+Math.floor((Date.now()/1000)%3600)*1000,who:A.role==='設計師'?'王設計師':'Amy 林',txt:x});if(m.status==='新名單')m.status='已聯絡';CRM_save(m,m.notes[m.notes.length-1]);render();toast('已儲存跟進紀錄');}
   if(a==='quota'){const q=+$('qt').value;if(q>0&&q<=50){quota=q;log(`把每月免費額度改為 ${q} 張`);render();toast(`每月額度已改為 ${q} 張`);}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-a]'))e.target.click();if(e.key==='Escape'&&A.modal){A.modal=null;render();}});
@@ -711,8 +720,8 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='va'||t.id==='vb'){A[t.id]=+t.value;render();return;}
   if(t.id==='role'){A.role=t.value;if(A.view==='ai'&&!can(5))A.view='dash';render();toast(`已切換為「${t.value}」身分`);}
   if(t.dataset.f!==undefined){A.f[t.dataset.f]=t.value;A.page=0;render();}
-  if(t.dataset.m){const m=M.find(y=>y.id===A.cur),field=t.dataset.m;m[field]=t.value;if(field==='status'&&t.value==='已成交'){ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);A.contractOpen=true;}render();toast(field==='status'&&t.value==='已成交'?'已標記為已成交，並帶入工程承包案件':'已更新');}
-  if(t.dataset.b){const m=M.find(y=>y.id===t.dataset.b);m.booking.st=t.value;if(t.value==='成交'){m.status='已成交';ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);}render();toast(`${m.name} 的預約改為「${t.value}」`);}
+  if(t.dataset.m){const m=M.find(y=>y.id===A.cur),field=t.dataset.m;m[field]=t.value;CRM_save(m);if(field==='status'&&t.value==='已成交'){ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);A.contractOpen=true;}render();toast(field==='status'&&t.value==='已成交'?'已標記為已成交，並帶入工程承包案件':'已更新');}
+  if(t.dataset.b){const m=M.find(y=>y.id===t.dataset.b);m.booking.st=t.value;if(t.value==='成交'){m.status='已成交';ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);}CRM_save(m);render();toast(`${m.name} 的預約改為「${t.value}」`);}
   if(t.dataset.s){t.checked?off.delete(t.dataset.s):off.add(t.dataset.s);render();}
 });
 function fromHash(){const h=location.hash.slice(1);if(['dash','members','book','ai','styles','acct'].includes(h)){A.view=h;return true;}if(h==='contracting'){A.view='contracting';A.contractOpen=true;A.ctView='board';return true;}return false;}

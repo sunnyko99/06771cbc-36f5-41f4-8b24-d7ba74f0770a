@@ -565,7 +565,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-toas
  else if(a==="book")$("modal").classList.add("on");});
 $("mClose").onclick=function(){$("modal").classList.remove("on");};
 $("modal").onclick=function(e){if(e.target===this)this.classList.remove("on");};
-$("bookForm").onsubmit=function(e){e.preventDefault();var nm=this.querySelector("input").value.trim();var ff=this.querySelectorAll("input,select");DB.case={name:nm,phone:ff[1].value.trim(),slot:ff[2].value,at:Date.now()};dbSet({case:DB.case});$("modal").classList.remove("on");toast("已收到預約，案件已送進設計師工作台。（示範）");};
+$("bookForm").onsubmit=function(e){e.preventDefault();var nm=this.querySelector("input").value.trim();var ff=this.querySelectorAll("input,select");DB.case={name:nm,phone:ff[1].value.trim(),slot:ff[2].value,at:Date.now()};dbSet({case:DB.case});$("modal").classList.remove("on");toast("已收到預約，杰初專人會盡快與你聯絡。進度可以在會員中心查看。");};
 /* ---------- 會員登入／註冊：LINE 或 Google（註冊後才開始收集資料） ----------
    示範版在這台瀏覽器模擬 LINE Login／Google 登入的授權畫面。
    正式版：startSSO() 改為跳轉官方授權頁（LINE Login v2.1／Google Identity Services），
@@ -631,6 +631,6 @@ renderStages();renderProfile();maybeStart();
 
 </script>
 <script src="front.js?v=20261204f"></script>
-<script src="member.js?v=20261204e"></script>
+<script src="member.js?v=20261204g"></script>
 </body>
 </html>
