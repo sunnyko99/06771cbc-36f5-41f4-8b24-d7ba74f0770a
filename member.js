@@ -2,7 +2,7 @@
    依賴 frontend.html 內的全域：DB, esc, toast, $, openLogin, openReg, saveState, dbShared, dbGet, isMember, dbLogout；以及 kb.js */
 (function(){
 "use strict";
-var QUOTA=10;                       /* 免費方案每期渲染張數（與後台 quota 一致） */
+function QQ(){return window.planQuota?planQuota(mem()):10;}   /* 目前方案每期渲染張數：免費 10、進階 100、專業 300 */
 var CHECKIN=[5,5,5,5,5,5,20];       /* 連續簽到第 1～7 天可得點數（示範） */
 var NEWS=[                           /* 平台公告（示範內容，正式版由後台發布） */
   {d:"2026-12-01",t:"【上線通知】杰初 AI 大師設計師第一階段開放免費體驗"},
@@ -21,7 +21,7 @@ function maskPhone(p){p=String(p||"");return p.length===10?p.slice(0,4)+"-***-"+
 function mem(){var m=dbShared().member;if(!m)return null;
   if(m.points==null)m.points=3;if(!m.plan)m.plan="free";if(!m.ck)m.ck={streak:0,last:""};if(!m.read)m.read=[];if(!m.pays)m.pays=[];return m;}
 function saveMem(m){var d=dbShared();d.member=m;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}}
-function used(){var r=dbGet().report;return Math.min(QUOTA,(r&&(r.gen||(r.renders&&r.renders.length)))||0);}
+function used(){var r=dbGet().report;return Math.min(QQ(),(r&&(r.gen||(r.renders&&r.renders.length)))||0);}
 function streak(m){var t=ymd(Date.now()),y=ymd(Date.now()-864e5);return (m.ck.last===t||m.ck.last===y)?m.ck.streak:0;}
 function signedToday(m){return m.ck.last===ymd(Date.now());}
 
@@ -53,7 +53,7 @@ window.renderWho=function(){var m=mem(),on=isMember();
      +'<a class="mc" href="#member"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5a6.5 6.5 0 0 1 11 0"/></svg>會員中心</a>'
      +'<div class="pop" role="dialog" aria-label="會員選單">'
      +'<div class="ph"><span class="avb lg">'+esc(short(m.name))+'</span><div class="pn"><b>'+esc(m.name)+'</b><span>'+planName(m.plan)+' <em>'+(m.plan==="free"?"FREE":"PRO")+'</em></span></div><a class="ob" href="#member-plan">訂閱方案</a></div>'
-     +'<div class="use"><span>當期渲染用量</span><span><b>'+u+'</b> / '+QUOTA+' 張</span></div><div class="bar"><i style="width:'+(u/QUOTA*100)+'%"></i></div>'
+     +'<div class="use"><span>當期渲染用量</span><span><b>'+u+'</b> / '+QQ()+' 張</span></div><div class="bar"><i style="width:'+(u/QQ()*100)+'%"></i></div>'
      +'<div class="pts"><span>Ⓟ 剩餘點數：<b>'+m.points+'</b> 點</span><a class="ob sm" href="#member-plan">購買</a></div>'
      +'<div class="ckb"><div class="ckh"><span>連續簽到 <b>'+k+'</b> 天</span><button class="ob" data-who="checkin"'+(today?' disabled':'')+'>'+(today?'今天已簽到':'簽到領取點數')+'</button></div>'
      +'<div class="ckd">'+CHECKIN.map(function(p,i){var done=i<k,cls=done?"on":(i===6?"gold":"");return '<div><span>'+(done?"已簽":(i+1)+"天")+'</span><i class="'+cls+'">'+(done?"✓":"+"+p)+'</i></div>';}).join("")+'</div></div>'
@@ -98,10 +98,10 @@ function planCards(m){return '<div class="cyc"><button data-m="cyc:m" class="'+(
 
 function pHome(m){var u=used(),L=notes().slice(0,5);
   var months=[],now=new Date();for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({l:(d.getMonth()+1)+"月",v:i===0?u:0,p:i===0?(m.points-3>0?m.points-3:0):0});}
-  var mx=Math.max(10,QUOTA);
+  var mx=Math.max(10,QQ());
   return '<p class="hi"><b>'+esc(m.name)+'</b>，歡迎回來。選擇適合你的方案，享受更多專屬服務！</p>'
    +'<div class="mgrid"><div class="mcol">'
-   +'<div class="two">'+card('<h2>'+planName(m.plan)+'</h2><span class="nm">◎ '+esc(m.name)+'</span><span class="lb">當期渲染用量</span><div class="bar"><i style="width:'+(u/QUOTA*100)+'%"></i></div><span class="ct">'+u+' / '+QUOTA+' 張</span>',"pcard")
+   +'<div class="two">'+card('<h2>'+planName(m.plan)+'</h2><span class="nm">◎ '+esc(m.name)+'</span><span class="lb">當期渲染用量</span><div class="bar"><i style="width:'+(u/QQ()*100)+'%"></i></div><span class="ct">'+u+' / '+QQ()+' 張</span>',"pcard")
    +card('<h2>點數 <small>（1 點＝1 張渲染圖）</small></h2><p class="mute">當期張數用完後，可以用點數繼續生成。點數無期限，靈感不中斷！</p><div class="pt"><span>Ⓟ <b>'+m.points+'</b> 點</span><button class="ob" data-m="buy">購買點數</button></div>')+'</div>'
    +planCards(m)
    +card('<div class="ch"><h2>每月使用量</h2><span class="lgd"><i class="c1"></i>渲染張數<i class="c2"></i>點數</span></div><div class="chart">'+months.map(function(x){return '<div class="cc"><div class="bars"><i class="c1" style="height:'+(x.v/mx*100)+'%" title="渲染 '+x.v+' 張"></i><i class="c2" style="height:'+(x.p/mx*100)+'%" title="點數 '+x.p+'"></i></div><span>'+x.l+'</span></div>';}).join("")+'</div>')
@@ -122,7 +122,7 @@ function pLogin(m){var L=m.links||{},on=links(m);
    +Object.keys(SSO_N).map(function(k){var x=L[k];return '<li style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0"><span><b>'+SSO_N[k]+'</b><br><span class="mute">'+(x?'已綁定：'+esc(x.name||m.name)+(x.email?'（'+esc(x.email)+'）':''):'尚未綁定')+'</span></span>'
      +(x?(on.length>1?'<button class="ob ghost" data-m="unbind:'+k+'">解除綁定</button>':'<span class="mute">目前的登入方式</span>'):'<button class="ob" data-m="bind:'+k+'">綁定 '+SSO_N[k]+'</button>')+'</li>';}).join("")
    +'</ul><p class="mute">至少要保留一種登入方式。示範版的綁定只在這台瀏覽器模擬；正式版會跳轉到 LINE／Google 授權。</p>');}
-function pPlan(m){return card('<h2>我的方案</h2><p>目前方案：<b>'+planName(m.plan)+'</b>　當期渲染用量 '+used()+' / '+QUOTA+' 張　剩餘點數 '+m.points+' 點</p>')+planCards(m);}
+function pPlan(m){return card('<h2>我的方案</h2><p>目前方案：<b>'+planName(m.plan)+'</b>　當期渲染用量 '+used()+' / '+QQ()+' 張　剩餘點數 '+m.points+' 點</p>')+planCards(m);}
 function pPay(m){return card('<h2>付款紀錄</h2>'+(m.pays.length?'<table class="tb"><thead><tr><th>日期</th><th>項目</th><th>金額</th><th>狀態</th></tr></thead><tbody>'+m.pays.map(function(p){return '<tr><td>'+p.d+'</td><td>'+esc(p.t)+'</td><td>NT$'+p.a.toLocaleString()+'</td><td>'+p.s+'</td></tr>';}).join("")+'</tbody></table>':'<div class="empty">目前沒有付款紀錄。第一階段完全免費。</div>'));}
 function pInvoice(m){var v=m.inv||{type:"手機條碼",code:""};return card('<h2>發票／載具設定</h2><form id="mInv" class="fm"><label>發票類型<select id="mInvT">'+["手機條碼","自然人憑證","公司統編","捐贈發票"].map(function(t){return '<option'+(v.type===t?" selected":"")+'>'+t+'</option>';}).join("")+'</select></label><label>載具號碼／統編／捐贈碼<input id="mInvC" value="'+esc(v.code||"")+'" placeholder="例如 /ABC1234"></label><div><button class="ob">儲存</button></div></form><p class="mute">付費方案開通後，電子發票會依這裡的設定開立。</p>');}
 function pNotice(m){var L=notes();return card('<div class="ch"><h2>通知中心</h2><button class="ob ghost" data-m="readall">全部標為已讀</button></div><ul class="nl big">'+L.map(nItem).join("")+'</ul>');}
