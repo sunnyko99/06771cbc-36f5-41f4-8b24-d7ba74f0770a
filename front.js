@@ -90,13 +90,14 @@ window.__regen=function(){if(!isPaid()){toast("免費方案看的是預設線稿
    付費方案（或免費會員用 1 點試生）才由 AI 依屋主的回答生成彩色渲染圖。 */
 function isPaid(){var m=(window.dbShared&&dbShared().member)||null;return !!(m&&!m.out&&m.plan&&m.plan!=="free");}
 window.__isPaid=isPaid;
-/* 預設線稿庫：正式版每種風格 × 空間各一張，例如 SKETCH["日式北歐|客廳"]="img/sketch/japandi_living.png"。
-   目前沒有線稿檔，先用作品圖加線條濾鏡（#jcSketch）當佔位。 */
-var SKETCH={};
-function sketchSrc(x){return SKETCH[x.style+"|"+x.space]||("img/"+(SPACE_IMG[x.space]||"living")+"_3d.jpg");}
+/* 預設線稿庫：由業務後台「風格圖庫 › 預設線稿」管理，存在共用資料 sketch["風格|空間"]，只用已上架（live）的圖。
+   上傳的是真正的線稿，直接顯示；AI 草稿（示範）與缺圖的佔位，都是作品圖加線條濾鏡（#jcSketch）。 */
+function sketchOf(x){var o=((window.dbGet&&dbGet().sketch)||{})[x.style+"|"+x.space];
+  if(o&&o.st==="live")return {src:o.src,fx:o.by==="upload"?"none":"url(#jcSketch)"};
+  return {src:"img/"+(SPACE_IMG[x.space]||"living")+"_3d.jpg",fx:"url(#jcSketch)"};}
 function renderFig(x,i,fresh,r){
-  if(!isPaid()&&!x.trial){var pal=((r&&r.palette)||[]).filter(function(p){return p&&/^#[0-9a-f]{6}$/i.test(p.hex);}).slice(0,5);
-    return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw lock"><img src="'+sketchSrc(x)+'" alt="'+esc(x.style)+'・'+esc(x.space)+' 預設線稿" style="filter:url(#jcSketch)"><span class="rlk">'+esc(x.style)+'預設線稿</span><span class="rchip">'+esc(x.space)+'・'+esc(x.style)+'</span></div>'
+  if(!isPaid()&&!x.trial){var sk=sketchOf(x),pal=((r&&r.palette)||[]).filter(function(p){return p&&/^#[0-9a-f]{6}$/i.test(p.hex);}).slice(0,5);
+    return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw lock"><img src="'+esc(sk.src)+'" alt="'+esc(x.style)+'・'+esc(x.space)+' 預設線稿" style="filter:'+sk.fx+'"><span class="rlk">'+esc(x.style)+'預設線稿</span><span class="rchip">'+esc(x.space)+'・'+esc(x.style)+'</span></div>'
      +'<figcaption class="rsk"><span><b>依你的回答挑選</b>　'+esc(x.style)+'・'+esc(x.space)+'</span>'
      +(pal.length?'<span class="rsw">'+pal.map(function(p){return '<i title="'+esc(p.name)+'" style="background:'+p.hex+'"></i>';}).join("")+'<small>你的色票</small></span>':'')
      +'<span class="rbt"><a href="#member-plan">升級看你家的彩色渲染</a><button type="button" data-trial="'+i+'">用 1 點試生這張彩色</button></span></figcaption></figure>';}

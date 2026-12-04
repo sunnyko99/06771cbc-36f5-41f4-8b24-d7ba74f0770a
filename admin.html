@@ -110,6 +110,12 @@ dt{color:var(--mute)}dd{margin:0}
 .styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .sc{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;background:var(--card)}
 .sc.off{opacity:.55}
+.skk{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}.skk span{padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px}.skk b{margin-left:4px}
+.skt{width:100%;border-collapse:collapse;min-width:820px}.skt th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:8px;border-bottom:2px solid var(--line)}.skt td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.skt td.sn{white-space:nowrap;font-weight:600}
+.skc{display:grid;gap:6px;width:180px}.skc .im{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff}.skc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.skc .im.miss{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,var(--tint) 0 10px,transparent 10px 20px);color:var(--mute);font-size:13px;text-align:center;padding:6px}
+.skst{justify-self:start;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}.skst.live{background:color-mix(in srgb,#3f6b4f 14%,transparent);color:light-dark(#3f6b4f,#9fc2b0)}.skst.review{background:color-mix(in srgb,#9a7535 16%,transparent);color:var(--brass)}.skst.miss{background:color-mix(in srgb,#8a4b3c 14%,transparent);color:light-dark(#8a4b3c,#e0a090)}
+.skc .tools{display:flex;flex-wrap:wrap;gap:6px}.skc .btn.sm{min-height:34px;padding:4px 10px;font-size:13px}
 .board{position:relative;aspect-ratio:3/2;border-radius:12px;padding:12px;display:grid;grid-template-columns:24% minmax(0,1fr);gap:12px;align-items:center}
 .pill{position:absolute;top:8px;left:10px;background:#fff;color:#333;font-size:11px;padding:1px 8px;border-radius:999px}
 .sw{display:grid;gap:6px;padding-top:16px}.sw i{display:block;height:20px;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
@@ -669,11 +675,36 @@ function ai(){if(!can(5))return '<div class="box empty">目前身分不能查看
   <div class="box"><h2>免費會員設定</h2><p class="sub">免費會員看依風格挑選的預設線稿，不呼叫 AI；只有用點數試生彩色圖時才產生成本</p><label class="fld">註冊贈送點數<input type="number" id="qt" min="0" max="50" value="${quota}" style="max-width:120px" ${A.role==='管理員'?'':'disabled'}></label><button class="btn sm" style="margin-top:10px" data-a="quota" ${A.role==='管理員'?'':'disabled'}>儲存</button><p class="note" style="margin-top:10px">每多送 5 點，若用完贈點的會員都用完，估計多 NT$ ${Math.round(full*5*IMG)}。付費會員每期 100／300 張另計。</p>
   <h2 style="margin-top:20px">用量最多的會員</h2><table><tbody>${top.map(m=>`<tr class="rw" data-a="open:${m.id}"><td>${esc(m.name)}</td><td>${m.status}</td><td class="num">${m.gens.length} 張</td></tr>`).join('')}</tbody></table></div></div>`;}
 
+/* ---------- 預設線稿：免費會員看的「風格 × 空間」黑白線稿 ----------
+   存在共用資料 sketch["風格|空間"]＝{st:'review'|'live', src, by:'upload'|'ai', t, who}；上架（live）後前台報告頁就會用這張。
+   示範版：「用 AI 生成」是把作品圖加線條濾鏡當草稿；正式版改接生圖服務，每張只生成一次、所有免費會員共用。 */
+const SK_SP=[['客廳','living'],['電視主牆','green'],['餐廚','dining'],['主臥','bed']];
+const SK_ST=()=>(window.STYLE_LIB||[]).map(x=>x.n);
+const SK=()=>dbGet().sketch||{};
+function SK_save(k,o){const d=SK();if(o)d[k]=o;else delete d[k];dbSet({sketch:d});}
+const SK_who=()=>A.role==='管理員'?'Sunny':A.role==='業務'?'Amy 林':'王設計師';
+function sketchBox(){const D=SK(),all=SK_ST().flatMap(st=>SK_SP.map(([sp])=>D[st+'|'+sp])),live=all.filter(o=>o&&o.st==='live').length,rev=all.filter(o=>o&&o.st==='review').length,miss=all.length-live-rev,ed=can(4);
+  const cell=(st,sp,img)=>{const k=st+'|'+sp,o=D[k],ka=encodeURIComponent(k);
+    const pic=o?`<div class="im"><img src="${esc(o.src)}" alt="${esc(st)}・${esc(sp)} 預設線稿" ${o.by==='ai'?'style="filter:url(#skLine)"':''}></div>`:`<div class="im miss">缺圖<br>前台先用佔位圖</div>`;
+    const stc=o?(o.st==='live'?'<span class="skst live">已上架</span>':'<span class="skst review">待審</span>'):'<span class="skst miss">缺圖</span>';
+    const meta=o?`<span class="note">${o.by==='ai'?'AI 草稿':'上傳'} · ${esc(o.who||'')}</span>`:'';
+    const tl=ed?(o&&o.st==='review'?`<button class="btn sm" data-a="skOk:${ka}">審核上架</button><button class="btn ghost sm" data-a="skNo:${ka}">退回</button>`:`<button class="btn ghost sm" data-a="skUp:${ka}">${o?'換圖':'上傳'}</button><button class="btn ghost sm" data-a="skAi:${ka}|${img}">${o?'重新生成':'用 AI 生成'}</button>`+(o?`<button class="btn ghost sm" data-a="skOff:${ka}">下架</button>`:'')):'';
+    return `<td><div class="skc">${pic}${stc}${meta}<div class="tools">${tl}</div></div></td>`;};
+  return `<div class="box"><div class="vh"><div><h2 style="margin:0">預設線稿（免費會員看的圖）</h2><p class="sub">每種風格 × 空間一張黑白線稿。免費會員在報告頁看到的就是這裡「已上架」的圖，不會呼叫 AI；AI 生成的草稿要審核後才上架。</p></div></div>
+  <div class="skk"><span>已上架<b>${live}</b></span><span>待審<b>${rev}</b></span><span>缺圖<b>${miss}</b></span><span>共 ${all.length} 格</span></div>
+  ${ed?'':'<p class="note">目前身分只能查看；管理員與設計師可以上傳、生成與審核。</p>'}
+  <div class="scroll"><table class="skt"><thead><tr><th>風格</th>${SK_SP.map(([sp])=>`<th>${sp}</th>`).join('')}</tr></thead><tbody>${SK_ST().map(st=>`<tr><td class="sn">${esc(st)}</td>${SK_SP.map(([sp,img])=>cell(st,sp,img)).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="note" style="margin-top:8px">示範版：「用 AI 生成」先用作品圖轉線條當草稿；正式版接生圖服務，每張只生成一次，所有免費會員共用，成本不隨人數增加。上傳的圖存在這台瀏覽器。</p>
+  <input type="file" id="skFile" accept="image/*" hidden>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="skLine" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="-5" intercept="1"/><feFuncG type="linear" slope="-5" intercept="1"/><feFuncB type="linear" slope="-5" intercept="1"/></feComponentTransfer></filter></svg></div>`;}
+function SK_shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const w=Math.min(640,im.width),h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);res(c.toDataURL('image/jpeg',.72));};im.onerror=()=>res(null);im.src=r.result;};r.onerror=()=>res(null);r.readAsDataURL(file);});}
+
 /* ---------- styles ---------- */
 function styles(){const c={};M.forEach(m=>m.styles.forEach(k=>c[k]=(c[k]||0)+1));
   return `<div class="head"><div><h1>風格圖庫</h1><p>前台「從一個風格開始」與 AI 引導題使用的風格；下架後前台不再顯示</p></div></div>
   <div class="styles">${Object.keys(STY).map(k=>`<div class="sc ${off.has(k)?'off':''}">${board(k)}<b>${STY[k].n} <span class="note">${META[k].en}</span></b><p class="note">${META[k].t}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="note">${c[k]||0} 位會員選過 · ${Math.round((c[k]||0)/M.length*100)}%</span><label class="sw2"><input type="checkbox" data-s="${k}" ${off.has(k)?'':'checked'} ${can(4)?'':'disabled'}>${off.has(k)?'已下架':'上架中'}</label></div></div>`).join('')}</div>
   <p class="note">上方風格圖為程式繪製的示意；正式版每個風格改用邱德光監修的實景照片與色票。</p>
+  ${sketchBox()}
   <div class="box"><h2>邱德光設計・實際案例</h2><p class="sub">3D 效果圖與完工實景對照，前台首頁與預約頁會用來說明第二階段。拖曳把手比較。</p><div class="cases">${[['living','客廳'],['green','電視主牆'],['dining','餐廚'],['bed','主臥']].map(([k,t])=>`<figure>${cmp(`<img src="img/${k}_3d.jpg" alt="${t} 3D 效果圖">`,`<img src="img/${k}_real.jpg" alt="${t} 完工實景">`,'3D 效果圖','完工實景')}<figcaption class="note">${t}</figcaption></figure>`).join('')}</div><p class="note" style="margin-top:8px">照片取自 TK 設計流程簡報（邱德光設計）。</p></div>`;}
 
 /* ---------- accounts ---------- */
@@ -711,6 +742,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   if(a==='vpick'){const i=+v;if(A.vm==='cmp'){if(i!==A.va&&i!==A.vb){A.va=A.vb;A.vb=i;}}else A.vi=i;render();}
   if(a==='bf'){A.bf=v;render();}
   if(a==='note'){const x=$('nt').value.trim();if(!x)return;const m=M.find(y=>y.id===A.cur);m.notes.push({t:TODAY+Math.floor((Date.now()/1000)%3600)*1000,who:A.role==='設計師'?'王設計師':'Amy 林',txt:x});if(m.status==='新名單')m.status='已聯絡';CRM_save(m,m.notes[m.notes.length-1]);render();toast('已儲存跟進紀錄');}
+  if(a&&a.indexOf('sk')===0&&can(4)){const [k0,img]=v.split('|'),k=decodeURIComponent(k0),[st,sp]=k.split('|'),o=SK()[k];
+    if(a==='skUp'){A.skKey=k;$('skFile').click();return;}
+    if(a==='skAi'){SK_save(k,{st:'review',src:'img/'+img+'_3d.jpg',by:'ai',t:Date.now(),who:SK_who()});log(`用 AI 生成「${st}・${sp}」預設線稿（待審）`);render();toast(`已生成「${st}・${sp}」線稿草稿，審核後才會上架`);return;}
+    if(a==='skOk'&&o){o.st='live';o.who=SK_who();SK_save(k,o);log(`審核上架「${st}・${sp}」預設線稿`);render();toast(`「${st}・${sp}」已上架，免費會員的報告頁會用這張`);return;}
+    if(a==='skNo'||a==='skOff'){SK_save(k,null);log(`${a==='skNo'?'退回':'下架'}「${st}・${sp}」預設線稿`);render();toast(`「${st}・${sp}」已${a==='skNo'?'退回':'下架'}，前台改回佔位圖`);return;}}
   if(a==='quota'){const q=+$('qt').value;if(q>=0&&q<=50){quota=q;log(`把註冊贈送點數改為 ${q} 點`);render();toast(`註冊贈送點數已改為 ${q} 點`);}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('tr[data-a]'))e.target.click();if(e.key==='Escape'&&A.modal){A.modal=null;render();}});
@@ -723,6 +759,8 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.m){const m=M.find(y=>y.id===A.cur),field=t.dataset.m;m[field]=t.value;CRM_save(m);if(field==='status'&&t.value==='已成交'){ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);A.contractOpen=true;}render();toast(field==='status'&&t.value==='已成交'?'已標記為已成交，並帶入工程承包案件':'已更新');}
   if(t.dataset.b){const m=M.find(y=>y.id===t.dataset.b);m.booking.st=t.value;if(t.value==='成交'){m.status='已成交';ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);}CRM_save(m);render();toast(`${m.name} 的預約改為「${t.value}」`);}
   if(t.dataset.s){t.checked?off.delete(t.dataset.s):off.add(t.dataset.s);render();}
+  if(t.id==='skFile'&&t.files&&t.files[0]&&A.skKey){const k=A.skKey,[st,sp]=k.split('|');SK_shrink(t.files[0]).then(u=>{if(!u){toast('這個檔案讀不出來，請換一張圖片');return;}
+    try{SK_save(k,{st:'review',src:u,by:'upload',t:Date.now(),who:SK_who()});}catch(err){toast('瀏覽器空間不夠，請換小一點的圖');return;}log(`上傳「${st}・${sp}」預設線稿（待審）`);render();toast(`已上傳「${st}・${sp}」線稿，審核後才會上架`);});t.value='';}
 });
 function fromHash(){const h=location.hash.slice(1);if(['dash','members','book','ai','styles','acct'].includes(h)){A.view=h;return true;}if(h==='contracting'){A.view='contracting';A.contractOpen=true;A.ctView='board';return true;}return false;}
 fromHash();addEventListener('hashchange',()=>{if(fromHash()){render();scrollTo(0,0);}});
