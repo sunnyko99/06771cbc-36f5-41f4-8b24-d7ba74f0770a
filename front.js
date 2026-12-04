@@ -32,7 +32,7 @@ window.__genReport=async function(extra){
   r.renders=(r.renders||[]).filter(function(x){return x&&x.space;}).slice(0,3);
   r.by="你的風格概念・由邱大師的數位學生整理";DB.report=r;dbSet({report:r});return r;};
 window.__askJSON=async function(prompt,shape){
-  var r=await window.__ai(KB.persona+"\n\n"+prompt+"\n\n只輸出一個 JSON 物件，不要其他文字，格式："+shape,{modelTier:"default"});
+  var r=await window.__ai(KB.persona+"\n\n"+window.twinAugment(prompt,JSON.stringify(A))+"\n\n只輸出一個 JSON 物件，不要其他文字，格式："+shape,{modelTier:"default"});
   return parseJSON(r.text);};
 window.__report=function(){
   fresh();var r=DB.report,g=function(id){return document.getElementById(id);};
@@ -132,16 +132,17 @@ function renderAsk(){var box=document.getElementById("askBox");if(!box)return;
   box.innerHTML='<div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:\'Noto Serif TC\',serif;font-size:18px;font-weight:700">有問題，隨時問邱大師</span><span style="font-size:13px;color:#6B655C">回答會出現在左邊的對話裡</span></div>'
    +'<div style="display:flex;flex-wrap:wrap;gap:6px">'+KB.faq.map(function(f,i){return '<button class="chip" style="min-height:36px;font-size:13px" data-faq="'+i+'">'+esc(f.q)+'</button>';}).join("")+'</div>'
    +'<form id="askF" style="display:flex;gap:8px"><input id="askQ" aria-label="輸入你的問題" placeholder="例如：牆面要選什麼顏色？" style="flex:1;min-width:0;height:44px;padding:0 12px;border-radius:10px;border:1px solid #CFC7BA;font:inherit;font-size:16px"><button style="flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:none;background:#1F1D1A;color:#F7F4EF;font:inherit;font-weight:700;cursor:pointer">問</button></form>'
-   +(window.__ai?'':'<span style="font-size:12px;color:#6B655C">這個檢視無法連線 AI，自由提問暫時不能用，可以先點常見問題。</span>');
+   +(window.__ai?'':'<span style="font-size:12px;color:#6B655C">目前未連線 AI，提問會直接從邱大師的筆記找最相關的內容回答。</span>');
   document.getElementById("askF").addEventListener("submit",function(e){e.preventDefault();var q=document.getElementById("askQ").value.trim();if(q){document.getElementById("askQ").value="";ask(q);}});}
 function logAsk(q,a){QA.push({r:"me",t:q},{r:"ai",t:a});var d=dbGet();d.asked=(d.asked||[]).concat([{q:q,t:Date.now()}]).slice(-50);dbPut(d);saveAll();}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-faq]");if(!b)return;var f=KB.faq[+b.dataset.faq];meSay(esc(f.q));aiSay(esc(f.a)+'<br><span style="font-size:12px;color:#6B655C">邱大師團隊整理的常見問題</span>');logAsk(f.q,f.a);});
 async function ask(q){meSay(esc(q));
-  if(!window.__ai){var a0="目前無法連線 AI。可以先點常見問題，或預約設計師在電話中幫你解答。";aiSay(a0);logAsk(q,a0);return;}
-  var c=document.getElementById("chat"),r0=document.createElement("div");r0.className="row";r0.innerHTML='<div class="ava">邱</div><div class="typing">邱大師的數位學生正在想…</div>';c.appendChild(r0);c.scrollTop=c.scrollHeight;
-  var a;try{var r=await window.__ai(KB.persona+"\n邱大師的核心理念："+KB.philosophy+"\n邱大師團隊整理的常見問題："+JSON.stringify(KB.faq)+"\n這位屋主目前的回答："+JSON.stringify(A)+"\n\n屋主問："+q+"\n\n用繁體中文、像資深設計師一樣親切地回答，150 字以內，不要用 Markdown。先回答問題，再給一個具體提醒。需要看現場、涉及結構安全或法規時，建議預約真人設計師。不要編造價格或數字。",{modelTier:"default"});a=String(r.text||"").trim();}
+  var c=document.getElementById("chat"),r0=document.createElement("div");r0.className="row";r0.innerHTML='<div class="ava">邱</div><div class="typing">邱大師的數位學生正在翻筆記…</div>';c.appendChild(r0);c.scrollTop=c.scrollHeight;
+  var a,src="";try{var r=await window.twinAsk(q,{ai:window.__ai,context:JSON.stringify(A),len:150});a=r.text;
+    if(r.used.length)src='<br><span style="font-size:12px;color:#6B655C">'+(r.offline?'摘自':'參考')+'邱大師筆記：'+r.used.map(function(h){return "《"+esc(h.title)+"》";}).join("、")+'</span>';
+    if(r.offline&&r.used.length)a+="\n（目前未連線 AI，先分享邱大師筆記裡最相關的一段；細節可以預約設計師聊。）";}
   catch(e){a=e&&e.code==="rate_limited"?"現在問的人比較多，請稍後再試。":"這題我暫時答不出來，建議預約設計師直接聊。";}
-  r0.remove();aiSay(esc(a));logAsk(q,a);}
+  r0.remove();aiSay(esc(a).replace(/\n/g,"<br>")+src);logAsk(q,a);}
 renderAsk();
 
 window.aiReady.then(function(s){window.__ai=s;renderAsk();});
