@@ -79,14 +79,14 @@ window.__clientS2=function(){
      :'<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button data-s2ok="1" style="'+btnP+'">喜歡這個方向</button><span class="note">想調整的地方，可以直接和設計師討論。</span></div>');
   box.innerHTML=h;box.style.display="flex";};
 
-document.addEventListener("input",function(e){if(e.target.id!=="rFb")return;var d=dbGet();var p=d.studio&&d.studio.plans[+e.target.dataset.i];if(p){p.clientFeedback=e.target.value;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(x){}}});
+document.addEventListener("input",function(e){if(e.target.id!=="rFb")return;var d=dbGet();var p=d.studio&&d.studio.plans[+e.target.dataset.i];if(p){p.clientFeedback=e.target.value;dbPut(d);}});
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-cp],[data-cfb],[data-cfin],[data-s2ok]");if(!t)return;var d=dbGet();
   if(t.hasAttribute("data-cp")){var p=t.getAttribute("data-cp").split(",");if(!d.studio)return;d.studio.plans[+p[0]].clientPick=+p[1];}
   else if(t.hasAttribute("data-cfb")){if(!d.studio)return;var r=d.studio.plans[+t.getAttribute("data-cfb")];if(r.clientPick==null&&!(r.clientFeedback||"").trim()){toast("先選一個方案，或寫下想調整的地方。");return;}r.clientSent=now();toast("已送出給設計師。");}
   else if(t.hasAttribute("data-cfin")){if(!d.final)return;d.final.confirmed=true;d.final.confirmedAt=now();toast("已確認定案，邱大師團隊會開始第二階段。");}
   else{if(!(d.s2&&d.s2.soft))return;d.s2.soft.confirmed=true;d.s2.soft.confirmedAt=now();toast("已確認軟裝方向。");}
-  try{localStorage.setItem(STORE,JSON.stringify(d));}catch(x){}window.__clientPlans();window.__clientS2();});
+  dbPut(d);window.__clientPlans();window.__clientS2();});
 addEventListener("storage",function(e){if(e.key===STORE&&location.hash.indexOf("#result")===0)window.__report();});
 
 /* ---------- 問邱大師：併在對話裡 ---------- */
@@ -96,7 +96,7 @@ function renderAsk(){var box=document.getElementById("askBox");if(!box)return;
    +'<form id="askF" style="display:flex;gap:8px"><input id="askQ" aria-label="輸入你的問題" placeholder="例如：牆面要選什麼顏色？" style="flex:1;min-width:0;height:44px;padding:0 12px;border-radius:10px;border:1px solid #CFC7BA;font:inherit;font-size:16px"><button style="flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:none;background:#1F1D1A;color:#F7F4EF;font:inherit;font-weight:700;cursor:pointer">問</button></form>'
    +(window.__ai?'':'<span style="font-size:12px;color:#6B655C">這個檢視無法連線 AI，自由提問暫時不能用，可以先點常見問題。</span>');
   document.getElementById("askF").addEventListener("submit",function(e){e.preventDefault();var q=document.getElementById("askQ").value.trim();if(q){document.getElementById("askQ").value="";ask(q);}});}
-function logAsk(q,a){QA.push({r:"me",t:q},{r:"ai",t:a});var d=dbGet();d.asked=(d.asked||[]).concat([{q:q,t:Date.now()}]).slice(-50);try{localStorage.setItem(STORE,JSON.stringify(d));}catch(x){}saveAll();}
+function logAsk(q,a){QA.push({r:"me",t:q},{r:"ai",t:a});var d=dbGet();d.asked=(d.asked||[]).concat([{q:q,t:Date.now()}]).slice(-50);dbPut(d);saveAll();}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-faq]");if(!b)return;var f=KB.faq[+b.dataset.faq];meSay(esc(f.q));aiSay(esc(f.a)+'<br><span style="font-size:12px;color:#6B655C">邱大師團隊整理的常見問題</span>');logAsk(f.q,f.a);});
 async function ask(q){meSay(esc(q));
   if(!window.__ai){var a0="目前無法連線 AI。可以先點常見問題，或預約設計師在電話中幫你解答。";aiSay(a0);logAsk(q,a0);return;}

@@ -34,6 +34,84 @@ button:hover{filter:brightness(0.96)}
 #toast.on{opacity:1}
 #modal{position:fixed;inset:0;background:rgba(31,29,26,.45);display:none;align-items:center;justify-content:center;z-index:98;font-family:'Noto Sans TC',sans-serif}
 #modal.on{display:flex}
+.who{position:relative;display:inline-flex;align-items:center;gap:10px}
+.who .in{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #C4521F;background:#fff;color:#C4521F;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.avb{position:relative;width:40px;height:40px;border-radius:50%;border:none;background:#C4521F;color:#fff;font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.avb.lg{width:52px;height:52px;font-size:17px;cursor:default}
+.avb .dot{position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:#E5484D;border:2px solid #fff}
+.who .mc{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;background:#1F1D1A;color:#F7F4EF;font-size:14px;font-weight:500;text-decoration:none}
+.who .mc:hover{color:#fff;background:#3A3631}
+.who .pop{position:absolute;right:0;top:calc(100% + 10px);width:320px;padding:18px;border-radius:18px;background:#fff;border:1px solid #E4DED4;box-shadow:0 16px 40px rgba(31,29,26,.16);display:none;flex-direction:column;gap:12px;z-index:60;text-align:left;color:#1F1D1A;font-family:'Noto Sans TC',sans-serif;font-size:14px}
+.who.open .pop{display:flex}
+.ob{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;border:none;background:#E8743F;color:#fff;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.ob:hover{color:#fff;background:#C4521F}.ob.sm{min-height:30px;padding:0 12px;font-size:13px}.ob[disabled]{background:#E4DED4;color:#6B655C;cursor:default}
+.ob.ghost{background:#fff;color:#C4521F;border:1px solid #C4521F}
+.pop .ph{display:flex;align-items:center;gap:10px}.pop .pn{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.pop .pn b{font-size:16px}
+.pop .pn em,.ph em{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:#1F1D1A;color:#fff;margin-left:4px}
+.pop .use,.pop .pts{display:flex;justify-content:space-between;align-items:center;gap:8px}.pop .use b{color:#C4521F}
+.bar{height:6px;border-radius:999px;background:#E4DED4;overflow:hidden}.bar i{display:block;height:100%;background:#C4521F;border-radius:999px}
+.pop .pts b{color:#C4521F;font-size:16px}
+.ckb{padding:12px;border-radius:12px;background:#F7F4EF;border:1px solid #E4DED4;display:flex;flex-direction:column;gap:10px}
+.ckh{display:flex;justify-content:space-between;align-items:center;gap:8px}.ckh b{color:#C4521F;font-size:18px}
+.ckd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:12px;color:#6B655C}
+.ckd div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ckd i{width:28px;height:28px;border-radius:50%;background:#CFC7BA;color:#fff;font-style:normal;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ckd i.on{background:#E8743F}.ckd i.gold{background:#E5B53A}
+.pop .row1{min-height:40px;border-radius:10px;border:1px solid #E4DED4;background:#fff;font:inherit;font-weight:700;color:#1F1D1A;cursor:pointer}
+.promo{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:12px;background:linear-gradient(120deg,#1F1D1A,#4A3A2E);color:#F7F4EF;text-decoration:none}
+.promo:hover{color:#fff}.promo b{font-size:15px}.promo span{font-size:13px;color:#CFC7BA}.promo .pc{display:flex;gap:10px;margin-top:4px}.promo s{opacity:.7}.promo em{font-style:normal;color:#F4B48F;font-weight:700}
+.pop .pl{display:flex;gap:6px;flex-wrap:wrap}.pop .pl a{flex:1;text-align:center;padding:8px 0;border-radius:8px;background:#F7F4EF;color:#1F1D1A;text-decoration:none;font-size:13px}
+.pop .pl em,#mNav em{font-style:normal;font-size:11px;padding:0 6px;border-radius:999px;background:#E5484D;color:#fff;margin-left:4px}
+.pop .out{display:flex;align-items:center;gap:8px;min-height:40px;border:none;background:none;font:inherit;color:#4A4540;cursor:pointer;padding:0 4px}
+/* 會員中心 */
+.mwrap{display:flex;min-height:calc(100vh - 77px)}
+#mNav{flex:none;width:220px;padding:24px 12px;background:#fff;border-right:1px solid #E4DED4;display:flex;flex-direction:column;gap:2px;font-size:15px}
+#mNav a,#mNav .grp{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:10px;color:#1F1D1A;text-decoration:none}
+#mNav a.s{padding-left:44px;font-size:14px;color:#4A4540}
+#mNav a.on{background:#F4E3D9;color:#9E3F15;font-weight:700}#mNav a:hover{background:#F7F4EF}
+#mBody{flex:1;min-width:0;padding:24px 32px 56px;display:flex;flex-direction:column;gap:20px}
+.hi{margin:0;font-size:16px;color:#4A4540}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}.mcol{display:flex;flex-direction:column;gap:20px;min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mcard{padding:22px;border-radius:16px;background:#fff;border:1px solid #E4DED4;display:flex;flex-direction:column;gap:10px}
+.mcard h2{margin:0;font-family:'Noto Serif TC',serif;font-size:20px}.mcard h2 small{font-family:'Noto Sans TC',sans-serif;font-size:13px;font-weight:400;color:#6B655C}
+.mute{margin:0;font-size:13px;line-height:1.7;color:#6B655C}
+.pcard{background:linear-gradient(135deg,#E9B78F,#D98E5F);border:none;color:#fff}.pcard .nm,.pcard .lb{font-size:14px}.pcard .bar{background:rgba(255,255,255,.5)}.pcard .bar i{background:#fff}.pcard .ct{align-self:flex-end;font-size:14px}
+.pt{display:flex;justify-content:space-between;align-items:center}.pt span{font-size:18px;color:#C4521F}.pt b{font-size:32px}
+.cyc{align-self:center;display:inline-flex;padding:4px;border-radius:999px;background:#EDE8E0}.cyc button{min-height:36px;padding:0 20px;border:none;border-radius:999px;background:none;font:inherit;font-size:14px;cursor:pointer;color:#4A4540}
+.cyc button.on{background:#1F1D1A;color:#fff}.cyc em{font-style:normal;font-size:11px;padding:1px 6px;border-radius:4px;background:#C4521F;color:#fff}
+.demo{margin:-8px 0 0;text-align:center;font-size:12px;color:#6B655C}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.plan{position:relative;padding:20px 16px;border-radius:16px;background:#fff;border:1px solid #E4DED4;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.plan.hot{border:2px solid #E8743F;background:#FFF6F0}.plan.vip{border:2px solid #E5B53A}
+.plan h3{margin:0;font-size:17px}.plan .rib{position:absolute;top:0;right:0;padding:4px 12px;border-radius:0 14px 0 10px;background:#E8743F;color:#fff;font-size:12px}
+.plan .save{font-size:12px;padding:1px 8px;border:1px solid #E8743F;border-radius:4px;color:#C4521F}.plan .save.ghost{visibility:hidden}
+.plan .pr{font-size:14px;color:#4A4540}.plan .pr b{font-size:28px;color:#1F1D1A;margin:0 2px}.plan .cp{font-size:24px}
+.plan ul{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.9;color:#4A4540;flex:1}.plan li::before{content:"✓ ";color:#5E6B5A}
+.plan .ob,.plan .curp{align-self:center}.plan .curp{font-size:14px;color:#5E6B5A;font-weight:700;min-height:36px;display:flex;align-items:center}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px}.ch a{font-size:14px;color:#4A4540;text-decoration:none}
+.lgd{display:flex;gap:6px;align-items:center;font-size:12px;color:#6B655C}.lgd i{width:20px;height:8px;border-radius:2px;margin-left:8px}
+.c1{background:#F4B48F}.c2{background:#B9D3E0}
+.chart{display:flex;align-items:flex-end;gap:12px;height:180px;padding-top:10px;border-bottom:1px solid #E4DED4}
+.cc{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;gap:6px}.cc .bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.cc .bars i{width:14px;border-radius:3px 3px 0 0;min-height:2px}.cc span{font-size:12px;color:#6B655C}
+.nl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.nl button{width:100%;display:flex;gap:10px;align-items:center;padding:8px 0;border:none;background:none;font:inherit;font-size:14px;text-align:left;cursor:pointer;color:#1F1D1A}
+.nl em{flex:none;font-style:normal;font-size:12px;padding:2px 8px;border-radius:4px;background:#E8743F;color:#fff}.nl em.old{background:#EDE8E0;color:#6B655C}
+.nl .d{flex:none;font-size:13px;color:#6B655C}.nl .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nl.big .t{white-space:normal}
+.prog{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.prog li{display:flex;align-items:center;gap:10px;color:#6B655C}.prog i{width:22px;height:22px;border-radius:50%;border:2px solid #CFC7BA;box-sizing:border-box;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}
+.prog li.ok{color:#1F1D1A}.prog li.ok i{border:none;background:#5E6B5A;color:#fff}
+.cases{display:flex;flex-direction:column;gap:12px}.cases figure{margin:0}.cases img{width:100%;border-radius:12px;display:block;aspect-ratio:16/9;object-fit:cover}.cases figcaption{font-size:14px;margin-top:6px}
+.fm{display:flex;flex-direction:column;gap:14px;max-width:420px}.fm label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.fm input:not([type=checkbox]),.fm select{height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit;font-size:16px;background:#fff}.fm input:disabled{background:#F2EEE8;color:#6B655C}
+.fm label.ck{flex-direction:row;align-items:center;gap:10px}.fm label.ck input{width:18px;height:18px}
+.row2{display:flex;gap:10px;flex-wrap:wrap}
+.tb{width:100%;border-collapse:collapse;font-size:14px}.tb th,.tb td{text-align:left;padding:10px;border-bottom:1px solid #E4DED4}
+.empty{padding:28px;text-align:center;color:#6B655C;background:#F7F4EF;border-radius:12px}
+@media(max-width:1100px){.mgrid{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.mwrap{flex-direction:column}#mNav{width:auto;flex-direction:row;flex-wrap:wrap;padding:10px;border-right:none;border-bottom:1px solid #E4DED4}#mNav .grp{display:none}#mNav a.s{padding-left:14px}#mBody{padding:16px}.two,.plans{grid-template-columns:minmax(0,1fr)}.who .mc{padding:0 10px}.who .pop{position:fixed;left:12px;right:12px;width:auto;top:70px}}
+.mask{position:fixed;inset:0;background:rgba(31,29,26,.45);display:none;align-items:center;justify-content:center;z-index:98;font-family:'Noto Sans TC',sans-serif}.mask.on{display:flex}
 @media print{header,button,#toast{display:none!important}}
 
 
@@ -76,7 +154,7 @@ button:hover{filter:brightness(0.96)}
       <a href="#home-how" style="color: #1F1D1A; text-decoration: none">如何運作</a>
       <a href="#home-styles" style="color: #1F1D1A; text-decoration: none">風格圖庫</a>
       <a href="#home-about" style="color: #1F1D1A; text-decoration: none">關於邱大師</a>
-            <a href="#" style="color: #1F1D1A; text-decoration: none">登入</a>
+            <span class="who"></span>
     </nav>
   </header>
 
@@ -153,7 +231,7 @@ button:hover{filter:brightness(0.96)}
     <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 36px 40px; border-radius: 20px; background: #1F1D1A; color: #F7F4EF">
       <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px">
         <span style="font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 700">先把方向想清楚，再開始花錢。</span>
-        <span style="font-size: 15px; color: #CFC7BA">第一階段完全免費，對話紀錄會自動保存，隨時回來接著聊。</span>
+        <span style="font-size: 15px; color: #CFC7BA">第一階段完全免費。註冊會員後，對話紀錄會自動保存，隨時回來接著聊。</span>
       </div>
       <a href="#consult" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 10px; background: #E8743F; color: #1F1D1A; font-size: 17px; font-weight: 700; text-decoration: none">免費開始</a>
     </div>
@@ -168,10 +246,10 @@ button:hover{filter:brightness(0.96)}
       <span style="font-weight: 700">AI 大師設計師</span>
     </a>
     <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #6B655C">
-      <span>對話已自動保存</span>
-      <button class="btn-ghost" data-toast="已保存對話，下次回來可以接著聊。">稍後再聊</button>
+      <span id="saveState">對話已自動保存</span>
+      <button class="btn-ghost" id="later">稍後再聊</button>
       <button class="btn-ghost" id="restart">重新開始</button>
-      
+      <span class="who"></span>
     </div>
   </header>
   <div class="cwrap">
@@ -208,6 +286,21 @@ button:hover{filter:brightness(0.96)}
   </div>
 </div>
 </div>
+<div class="view" id="v-member">
+<div style="font-family: 'Noto Sans TC', sans-serif; color: #1F1D1A; background: #F7F4EF; min-height: 100vh">
+  <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 32px; border-bottom: 1px solid #E4DED4; background: #FFFFFF">
+    <a href="#home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1F1D1A">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: #1F1D1A; color: #F7F4EF; display: flex; align-items: center; justify-content: center; font-family: 'Noto Serif TC', serif; font-weight: 700">杰</div>
+      <span style="font-weight: 700">AI 大師設計師・會員中心</span>
+    </a>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <a href="#consult" class="ob">繼續與 AI 大師對話</a>
+      <span class="who"></span>
+    </div>
+  </header>
+  <div class="mwrap"><nav id="mNav" aria-label="會員中心"></nav><main id="mBody"></main></div>
+</div>
+</div>
 <div class="view" id="v-result">
 <div style="font-family: 'Noto Sans TC', sans-serif; color: #1F1D1A; background: #F7F4EF; min-height: 100vh">
   <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 16px 32px; border-bottom: 1px solid #E4DED4; background: #FFFFFF">
@@ -220,6 +313,7 @@ button:hover{filter:brightness(0.96)}
       <button style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #CFC7BA; background: #FFFFFF; font: inherit; font-size: 14px; color: #1F1D1A; cursor: pointer" data-act="share">分享給家人</button>
       
       <button style="min-height: 44px; padding: 0 16px; border-radius: 8px; border: none; background: #1F1D1A; font: inherit; font-size: 14px; color: #F7F4EF; cursor: pointer" data-act="print">下載 PDF</button>
+      <span class="who"></span>
     </div>
   </header>
 
@@ -316,13 +410,34 @@ button:hover{filter:brightness(0.96)}
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">方便聯絡時段<select style="height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit"><option>平日白天</option><option>平日晚上</option><option>週末</option></select></label>
 <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn-ghost" id="mClose">取消</button><button type="submit" style="min-height:44px;padding:0 20px;border:none;border-radius:8px;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer">送出預約</button></div>
 </form></div>
+<div id="regModal" class="mask"><form id="regForm" novalidate style="background:#fff;border-radius:16px;padding:28px;width:min(440px,88vw);display:flex;flex-direction:column;gap:14px;color:#1F1D1A">
+<h3 style="margin:0;font-family:'Noto Serif TC',serif;font-size:22px">註冊會員，查看你的風格概念報告</h3>
+<p style="margin:0;font-size:14px;line-height:1.7;color:#4A4540">註冊後，我們才會開始保存你的對話與需求，報告也會留著，隨時回來看。註冊前的對話只暫存在這個分頁。</p>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">姓名<input id="regName" autocomplete="name" style="height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit;font-size:16px"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">手機<input id="regPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxx" style="height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit;font-size:16px"></label>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6"><input id="regAgree" type="checkbox" style="margin-top:4px;width:18px;height:18px;flex:none">我同意杰初美學科技保存我的對話內容與需求資料，用於產出報告與後續設計服務。</label>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;color:#4A4540"><input id="regMkt" type="checkbox" style="margin-top:4px;width:18px;height:18px;flex:none">願意收到設計案例與活動消息（可不勾）</label>
+<span id="regErr" role="alert" style="font-size:14px;color:#9E3F15;min-height:1em"></span>
+<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;align-items:center"><button type="button" class="btn-ghost" id="toLogin" style="border:none;padding:0;color:#C4521F;font-weight:700;margin-right:auto">已經是會員？登入</button><button type="button" class="btn-ghost" id="regClose">先不要</button><button type="submit" style="min-height:44px;padding:0 20px;border:none;border-radius:8px;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer">註冊並查看報告</button></div>
+</form></div>
+<div id="loginModal" class="mask"><form id="loginForm" novalidate style="background:#fff;border-radius:16px;padding:28px;width:min(400px,88vw);display:flex;flex-direction:column;gap:14px;color:#1F1D1A">
+<h3 style="margin:0;font-family:'Noto Serif TC',serif;font-size:22px">會員登入</h3>
+<p style="margin:0;font-size:14px;line-height:1.7;color:#4A4540">輸入註冊時的手機號碼，就能接著上次的對話與報告。（示範版：正式版會傳簡訊驗證碼）</p>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">手機<input id="loginPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxx" style="height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit;font-size:16px"></label>
+<span id="loginErr" role="alert" style="font-size:14px;color:#9E3F15;min-height:1em"></span>
+<div style="display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap"><button type="button" class="btn-ghost" id="toReg" style="border:none;padding:0;color:#C4521F;font-weight:700">還沒有帳號？註冊</button><span style="display:flex;gap:10px"><button type="button" class="btn-ghost" id="loginClose">取消</button><button type="submit" style="min-height:44px;padding:0 20px;border:none;border-radius:8px;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer">登入</button></span></div>
+</form></div>
+<script>window.FRONT_DRAFT=true;</script>
 <script src="kb.js"></script>
 <script>
 function route(){
   var h=(location.hash||"#home").slice(1);
   var base=h.split("-")[0];
   if(base==="studio"){location.href="studio.html";return;}
-  if(["home","consult","result"].indexOf(base)<0) base="home";
+  if(["home","consult","result","member"].indexOf(base)<0) base="home";
+  if(base==="result"&&!isMember()){history.replaceState(null,"","#consult");base=h="consult";openReg("#result");}
+  if(base==="member"&&!isMember()){history.replaceState(null,"","#home");base=h="home";openLogin("#member");}
+  if(base==="member"&&window.__member)window.__member();
   if(base==="result"&&window.__report)window.__report();
   document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+base);});
   var t=document.getElementById(h);
@@ -335,7 +450,7 @@ var Q=getKB().questions.map(function(q,i,arr){return {st:Math.min(3,Math.floor(i
   tip:function(a){var T=getKB().tips||{},t=a.map(function(x){return T[x];}).filter(Boolean);return t.length?t.slice(0,2).join(" "):null;}};});
 var DB=dbGet(),F0=(DB.front&&DB.front.kind==="qiu")?DB.front:{};
 var A=F0.A||{},qi=F0.qi||0,picked=[],QA=F0.qa||[],PHOTO=F0.photo||null;
-function saveAll(){var d=dbGet();d.front={kind:"qiu",A:A,qi:qi,qa:QA,photo:PHOTO,done:qi>=Q.length,at:Date.now()};try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}DB.studio=d.studio;DB.final=d.final;DB.report=d.report;DB.case=d.case;DB.s2=d.s2;}
+function saveAll(){var d=dbGet();d.front={kind:"qiu",A:A,qi:qi,qa:QA,photo:PHOTO,done:qi>=Q.length,at:Date.now()};dbPut(d);DB.studio=d.studio;DB.final=d.final;DB.report=d.report;DB.case=d.case;DB.s2=d.s2;}
 function shrink(f){return new Promise(function(res){var u0=URL.createObjectURL(f),img=new Image();img.onload=function(){var k=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);var u=null;try{c.getContext("2d").drawImage(img,0,0,c.width,c.height);u=c.toDataURL("image/jpeg",.8);}catch(e){}res(u);};img.onerror=function(){res(null);};img.src=u0;});}
 function $(id){return document.getElementById(id);}
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML;}
@@ -375,6 +490,37 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-toas
 $("mClose").onclick=function(){$("modal").classList.remove("on");};
 $("modal").onclick=function(e){if(e.target===this)this.classList.remove("on");};
 $("bookForm").onsubmit=function(e){e.preventDefault();var nm=this.querySelector("input").value.trim();var ff=this.querySelectorAll("input,select");DB.case={name:nm,phone:ff[1].value.trim(),slot:ff[2].value,at:Date.now()};dbSet({case:DB.case});$("modal").classList.remove("on");toast("已收到預約，案件已送進設計師工作台。（示範）");};
+/* ---------- 會員註冊：註冊後才開始收集資料 ---------- */
+var regNext;
+function openReg(next){regNext=next||null;$("regErr").textContent="";$("regModal").classList.add("on");setTimeout(function(){$("regName").focus();},50);}
+function closeReg(){$("regModal").classList.remove("on");regNext=null;}
+function saveState(){$("saveState").textContent=isMember()?"對話已自動保存":"註冊會員後才會保存對話";}
+$("regClose").onclick=closeReg;
+$("regModal").onclick=function(e){if(e.target===this)closeReg();};
+$("later").onclick=function(){if(isMember())toast("已保存對話，下次回來可以接著聊。");else openReg(null);};
+$("regForm").onsubmit=function(e){e.preventDefault();var nm=$("regName").value.trim(),ph=$("regPhone").value.replace(/[\s-]/g,"");
+  if(!nm){$("regErr").textContent="請填寫姓名。";$("regName").focus();return;}
+  if(!/^09\d{8}$/.test(ph)){$("regErr").textContent="請填寫 09 開頭的 10 碼手機號碼。";$("regPhone").focus();return;}
+  if(!$("regAgree").checked){$("regErr").textContent="需要同意保存資料，才能為你產出並保留報告。";return;}
+  dbJoin({name:nm,phone:ph,mkt:$("regMkt").checked,via:"手機",joinedAt:Date.now()});saveAll();saveState();renderWho();
+  var bf=$("bookForm").querySelectorAll("input");bf[0].value=nm;bf[1].value=ph;
+  var go=regNext;closeReg();toast("註冊完成，已開始保存你的對話與需求。");if(go)location.hash=go;};
+function openLogin(next){regNext=next||regNext||null;$("regModal").classList.remove("on");$("loginErr").textContent="";$("loginModal").classList.add("on");setTimeout(function(){$("loginPhone").focus();},50);}
+function closeLogin(){$("loginModal").classList.remove("on");regNext=null;}
+$("loginClose").onclick=closeLogin;
+$("loginModal").onclick=function(e){if(e.target===this)closeLogin();};
+$("toLogin").onclick=function(){openLogin(regNext);};
+$("toReg").onclick=function(){var n=regNext;$("loginModal").classList.remove("on");openReg(n);};
+$("loginForm").onsubmit=function(e){e.preventDefault();var ph=$("loginPhone").value.replace(/[\s-]/g,"");
+  if(!/^09\d{8}$/.test(ph)){$("loginErr").textContent="請填寫 09 開頭的 10 碼手機號碼。";return;}
+  if(!dbLogin(ph)){$("loginErr").textContent="找不到這個手機號碼，請先註冊。";return;}
+  var d=dbGet(),F=(d.front&&d.front.kind==="qiu")?d.front:{};A=F.A||{};qi=F.qi||0;QA=F.qa||[];PHOTO=F.photo||null;DB=d;
+  var mb=d.member,bf=$("bookForm").querySelectorAll("input");bf[0].value=mb.name;bf[1].value=mb.phone;
+  var go=regNext;$("loginModal").classList.remove("on");regNext=null;saveState();renderWho();renderStages();renderProfile();
+  if(started){$("chat").innerHTML="";replay();ask();}
+  toast("歡迎回來，"+mb.name+"。");if(go)location.hash=go;};
+(function(){var m=dbShared().member;if(m&&!m.out){var bf=$("bookForm").querySelectorAll("input");bf[0].value=m.name;bf[1].value=m.phone;}})();
+saveState();
 var started=false;
 function replay(){for(var i=0;i<Math.min(qi,Q.length);i++){var v=A[Q[i].key];if(!v)continue;aiSay(esc(Q[i].ask));meSay(esc(v.join("、")));}}
 function maybeStart(){if(location.hash==="#consult"&&!started){started=true;replay();ask();}}
@@ -383,5 +529,6 @@ renderStages();renderProfile();maybeStart();
 
 </script>
 <script src="front.js"></script>
+<script src="member.js"></script>
 </body>
 </html>

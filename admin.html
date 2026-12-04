@@ -325,8 +325,8 @@ for(let i=0;i<64;i++){
 M.sort((a,b)=>b.joined-a.joined);
 /* 屋主前台的真實資料（這台瀏覽器）排在最前面 */
 {const d=dbGet(),f=d.front;
-  if(f&&f.kind==='qiu'&&(f.qi>0||d.case)){const c=d.case,Q=f.A||{},one=k=>(Q[k]||[])[0]||'';const ph=String((c&&c.phone)||'');
-    const m={id:'M-LIVE',live:true,name:((c&&c.name)||'前台訪客')+'（前台真實資料）',phone:/^09\d{8}$/.test(ph)?ph:'0900000000',via:'邱大師對話',mkt:false,joined:TODAY-3*36e5,
+  if(d.member&&f&&f.kind==='qiu'){const c=d.case,mb=d.member,Q=f.A||{},one=k=>(Q[k]||[])[0]||'';const ph=String(mb.phone||(c&&c.phone)||'');
+    const m={id:'M-LIVE',live:true,name:(mb.name||(c&&c.name)||'前台會員')+'（前台真實資料）',phone:/^09\d{8}$/.test(ph)?ph:'0900000000',via:'邱大師對話',mkt:!!mb.mkt,joined:TODAY-3*36e5,
       house:one('房屋').includes('新成屋')?'新成屋':one('房屋').includes('30 年以上')?'老屋':one('房屋')?'中古屋':'—',size:'—',budget:one('預算')||'還不確定',movein:one('時程')||'—',city:'—',
       styles:(Q['風格偏好']||[]).map(n=>STYLE_KEY[n]).filter(Boolean),tone:'溫暖',answers:[].concat(...Object.entries(Q).filter(([k])=>!['房屋','預算','時程','風格偏好'].includes(k)).map(([,v])=>v)).filter(x=>x!=='還沒想過'),
       gens:[],planFlip:false,hasPlan:false,vev:[],notes:(f.qa||[]).filter(x=>x.r==='me').map(x=>({t:TODAY-2*36e5,who:'屋主提問',txt:x.t})),

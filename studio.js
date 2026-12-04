@@ -11,7 +11,7 @@ function idea(){if(DB.report&&DB.report.idea)return DB.report.idea;var f=DB.fron
   if(/收納|很多/.test(an))t.push("好收");if(/小孩|寵物|都有/.test(an))t.push("安心");if(/招待/.test(an))t.push("容得下朋友");if(/在家工作/.test(an))t.push("能專心");
   if(f.tone)t.push(f.tone);return t.length?"「"+t.slice(0,3).join("、")+"」":"（屋主尚未完成對話）";}
 function b64Blob(u){var p=u.split(","),m=p[0].match(/:(.*?);/)[1],b=atob(p[1]),n=b.length,a=new Uint8Array(n);while(n--)a[n]=b.charCodeAt(n);return new Blob([a],{type:m});}
-function load(){var d=dbGet();DB.front=d.front||null;DB.case=d.case||null;DB.studio=d.studio||DB.studio;DB.final=d.final||null;DB.report=d.report||null;DB.s2=d.s2||null;
+function load(){var d=dbGet();DB.front=d.member?(d.front||null):null;DB.case=d.case||null;DB.studio=d.studio||DB.studio;DB.final=d.final||null;DB.report=d.report||null;DB.s2=d.s2||null;
   var f=DB.front||{},p=f.profile||{},an=f.answers||[];A={};
   if(f.kind==="qiu"){Object.keys(f.A||{}).forEach(function(k){A[k]=f.A[k].slice();});
     var asked=(f.qa||[]).filter(function(m){return m.r==="me";}).map(function(m){return m.t;});if(asked.length)A["屋主提問"]=asked;

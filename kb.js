@@ -4,8 +4,21 @@
 "use strict";
 var STORE="jc-ai-v2";
 window.STORE=STORE;
-window.dbGet=function(){try{return JSON.parse(localStorage.getItem(STORE))||{};}catch(e){return {};}};
-window.dbSet=function(patch){var d=window.dbGet();Object.keys(patch).forEach(function(k){d[k]=patch[k];});try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}return d;};
+/* 會員註冊後才開始收集：屋主前台（FRONT_DRAFT）在註冊前只把對話暫存在這個分頁（sessionStorage），
+   後台與設計師工作台看不到；註冊時才把暫存資料併入共用資料庫。 */
+var DRAFT=STORE+"-draft";
+var shared=function(){try{return JSON.parse(localStorage.getItem(STORE))||{};}catch(e){return {};}};
+window.dbShared=shared;
+window.isMember=function(){var m=shared().member;return !!(m&&!m.out);};
+window.dbLogout=function(){var d=shared();if(d.member){d.member.out=true;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}}};
+window.dbLogin=function(phone){var d=shared();if(!d.member||d.member.phone!==phone)return false;delete d.member.out;d.member.lastLogin=Date.now();try{localStorage.setItem(STORE,JSON.stringify(d));sessionStorage.removeItem(DRAFT);}catch(e){}return true;};
+var draftMode=function(){return !!window.FRONT_DRAFT&&!window.isMember();};
+window.dbGet=function(){if(draftMode()){try{return JSON.parse(sessionStorage.getItem(DRAFT))||{};}catch(e){return {};}}return shared();};
+window.dbPut=function(d){try{if(draftMode())sessionStorage.setItem(DRAFT,JSON.stringify(d));else localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}};
+window.dbSet=function(patch){var d=window.dbGet();Object.keys(patch).forEach(function(k){d[k]=patch[k];});window.dbPut(d);return d;};
+window.dbJoin=function(member){var dr={};try{dr=JSON.parse(sessionStorage.getItem(DRAFT))||{};}catch(e){}
+  var d=shared();Object.keys(dr).forEach(function(k){d[k]=dr[k];});d.member=member;delete d.member.out;
+  try{localStorage.setItem(STORE,JSON.stringify(d));sessionStorage.removeItem(DRAFT);}catch(e){}return d;};
 
 /* 預設題庫：範例內容，請由邱大師團隊在後台「大師題庫」替換成真正的提問、提醒與常見問題 */
 window.KB0={
@@ -54,7 +67,7 @@ window.KB0={
     {q:"裝修大概要多久？",a:"（範例）要看工程範圍和屋況，差異很大。預約設計諮詢時，設計師會依你的實際屋況估算。"}
   ]
 };
-window.getKB=function(){var k=window.dbGet().kb;return k&&k.questions&&k.questions.length&&k.questions[0].key?k:window.KB0;};
+window.getKB=function(){var k=shared().kb;return k&&k.questions&&k.questions.length&&k.questions[0].key?k:window.KB0;};
 
 
 /* 風格圖庫：依 2026 台灣住宅風格趨勢與邱德光的新裝飾主義整理 */
