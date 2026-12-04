@@ -77,7 +77,7 @@ window.__demoReport=function(round){round=round||0;
     palette:lib.sw.map(function(h,i){return {name:SW_NAME[i]||"色",hex:h};}),tips:tips,fresh:true,
     renders:spaces.map(function(sp){return {space:sp,style:lib.n,accuracy:0.65,lock:"無",count:1,tone:tone[0],img:SPACE_IMG[sp]+"_3d",fx:(STYLE_FX[sty]||"")+" "+tone[1],
       prompt:lib.n+"風格"+sp+"，"+kw.slice(0,3).join("、")+"，"+tone[0]+"自然光，"+(who||"")+"使用，攝影級室內渲染"};}),
-    by:"你的風格概念・由邱大師的數位學生整理（Demo 示意渲染）"};
+    by:"你的風格概念・由邱大師的數位學生整理"};
   DB.report=r;dbSet({report:r});return r;};
 window.__regen=function(){var r=DB.report||dbGet().report,m=(dbShared().member)||null,n=(r&&r.renders||[]).length||3,u=(r&&r.gen)||n;
   if(m){var Q=10;if(u+n>Q){var need=u+n-Q;if((m.points||0)<need){toast("本期免費 10 張已用完，點數也不夠了。可以到會員中心購買點數（示範）。");return;}
