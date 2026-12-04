@@ -10,7 +10,7 @@
 <style>
 /* VOICE  calm studio brief for the client and the team
    IDEA   one sheet that shows the three ends and how a case travels between them
-   PICTURE the loop: 屋主前台 → 業務後台 → 設計師工作台 → back to 屋主
+   PICTURE the loop: 屋主前台 → 業務後台 → back to 屋主（會員中心）
    COLOUR white, deep studio green #2f3d37, brass #a8823f
    TYPE   Noto Serif TC titles, Noto Sans TC text */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121614);--ink:light-dark(#1c2420,#e9ece9);--mute:light-dark(#5d6762,#a3ada8);--line:light-dark(#dde3de,#2e3833);--tint:light-dark(#eef2ee,#1a221e);--deep:#2f3d37;--brass:light-dark(#a8823f,#d0ab66)}
@@ -46,15 +46,15 @@ a.card em{font-style:normal;color:var(--brass);font-weight:500;margin-top:4px}
   <div class="loop">
     <a class="card" href="frontend.html"><span class="n">01 屋主</span><b>屋主前台</b><span>風格圖庫與實際作品、跟邱大師的數位學生一題一題聊（隨時可以發問）、拿到風格概念與中心思想、預約諮詢，再確認設計師的平面方案與軟裝方向。</span><em>開啟屋主前台 →</em></a>
     <a class="card" href="admin.html"><span class="n">02 杰初業務</span><b>業務後台</b><span>數據總覽、會員名單、預約跟進、AI 用量</span><em>開啟業務後台 →</em></a>
-    <a class="card" href="features.html"><span class="n">03 清單</span><b>前後台功能清單</b><span>屋主前台、業務後台、設計師工作台的所有功能與完成狀態（已完成／示範／待開發），可篩選、搜尋，點功能直接開啟該頁面。</span><em>開啟功能清單 →</em></a>
+    <a class="card" href="features.html"><span class="n">03 清單</span><b>前後台功能清單</b><span>屋主前台與業務後台的所有功能與完成狀態（已完成／示範／待開發），可篩選、搜尋，點功能直接開啟該頁面。</span><em>開啟功能清單 →</em></a>
   </div>
   <div>
     <h2 style="font-size:24px;margin-bottom:12px">一個案件怎麼走</h2>
     <div class="flow">
       <div><b>屋主前台</b>聊完拿到風格概念，送出預約</div>
-      <div><b>業務後台</b>出現在會員名單與預約，指派後交給設計師</div>
-      <div><b>設計師工作台</b>帶入屋主資料，AI 協助需求書、平面、概念</div>
-      <div><b>屋主前台</b>屋主選平面方案、寫回饋，確認定案與軟裝方向</div>
+      <div><b>業務後台</b>出現在會員名單與預約管理，業務聯絡、安排丈量</div>
+      <div><b>會員中心</b>業務每次更新狀態，屋主都會收到通知、看到進度</div>
+      <div><b>業務後台</b>標記成交，自動轉入工程承包</div>
       <div><b>第二階段</b>3D 示意圖、深度設計與施工</div>
     </div>
   </div>
@@ -62,7 +62,7 @@ a.card em{font-style:normal;color:var(--brass);font-weight:500;margin-top:4px}
     <section><h3>第一階段・免費</h3><ul><li>模擬邱大師提問，捕捉核心需求</li><li>依回答即時給專業提醒，建立中心思想</li><li>回答屋主疑問與常見問題</li><li>交付：風格概念與視覺美學渲染圖</li></ul></section>
     <section><h3>第二階段・付費</h3><ul><li>真人設計團隊深度溝通</li><li>3D 示意圖與完工成果高度一致</li><li>以示意圖對比實景照片證明能力</li><li>細部設計與施工</li></ul></section>
   </div>
-  <p class="note">原型說明：三端的資料存在同一台瀏覽器，可以一個人切換三端走完整流程；正式版需要共用資料庫。風格圖為程式繪製的示意；AI 回答、風格概念、平面方案在 claude.ai 開啟時由 AI 產生。題庫內容為範例，請由邱大師團隊替換。</p>
+  <p class="note">原型說明：前後台的資料存在同一台瀏覽器，可以一個人切換前後台走完整流程；正式版需要共用資料庫。風格圖為程式繪製的示意；AI 回答、風格概念、平面方案在 claude.ai 開啟時由 AI 產生。題庫內容為範例，請由邱大師團隊替換。</p>
 </main>
 </body>
 </html>
