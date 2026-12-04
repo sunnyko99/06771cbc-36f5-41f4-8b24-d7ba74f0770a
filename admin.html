@@ -732,6 +732,8 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.b){const m=M.find(y=>y.id===t.dataset.b);m.booking.st=t.value;if(t.value==='成交'){m.status='已成交';ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);}render();toast(`${m.name} 的預約改為「${t.value}」`);}
   if(t.dataset.s){t.checked?off.delete(t.dataset.s):off.add(t.dataset.s);render();}
 });
+function fromHash(){const h=location.hash.slice(1);if(['dash','members','book','ai','styles','kb','acct'].includes(h)){A.view=h;return true;}if(h==='contracting'){A.view='contracting';A.contractOpen=true;A.ctView='board';return true;}return false;}
+fromHash();addEventListener('hashchange',()=>{if(fromHash()){render();scrollTo(0,0);}});
 render();
 }
 </script>

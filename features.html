@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>杰初 AI 設計師｜前後台功能清單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1c2420;--mute:#5d6762;--line:#dde3de;--tint:#eef2ee;--deep:#2f3d37;--brass:#a8823f;--ok:#3f6b4f;--okb:#e3efe6;--demo:#8a6a30;--demob:#f5ecd9;--todo:#8a4b3c;--todob:#f6e4df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0}
+header{background:var(--deep);color:#f2f4f1;padding:clamp(28px,4vw,48px) max(5vw,16px)}
+header .w,main{max-width:1100px;margin:0 auto}
+header a{color:#d0ab66;text-decoration:none;font-size:14px}header a:hover{text-decoration:underline}
+h1{font-size:clamp(28px,4vw,40px);margin-top:10px}header p{margin:10px 0 0;opacity:.85;max-width:66ch}
+main{padding:28px max(5vw,16px) 64px;display:grid;gap:22px}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sum div{padding:16px;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.sum b{font:700 30px "Noto Serif TC",serif}.sum span{font-size:14px;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--tint)}
+.seg button{min-height:38px;padding:0 16px;border:none;border-radius:999px;background:none;font:inherit;font-size:14px;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--deep);color:#fff}
+.bar input{flex:1 1 200px;height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px}
+section h2{font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+section h2 small{font:400 14px "Noto Sans TC";color:var(--mute)}
+section h2 a{font:500 14px "Noto Sans TC";color:var(--brass);text-decoration:none;margin-left:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:500;color:var(--mute);padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.go{cursor:pointer}tr.go:hover td{background:var(--tint)}
+td.area{color:var(--mute);font-size:14px;white-space:nowrap}
+td.name a{color:var(--ink);font-weight:700;text-decoration:none}td.name a:hover{color:var(--brass);text-decoration:underline}
+td.name a::after{content:" ↗";color:var(--brass);font-weight:400}
+td.desc{color:var(--mute);font-size:14px}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:500;white-space:nowrap}
+.st.ok{background:var(--okb);color:var(--ok)}.st.demo{background:var(--demob);color:var(--demo)}.st.todo{background:var(--todob);color:var(--todo)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute)}
+.todo-list{margin:0;padding-left:20px;color:var(--mute)}
+.empty{padding:20px;text-align:center;color:var(--mute)}
+@media(max-width:760px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}thead{display:none}tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}td{border:none;padding:0}td.area{grid-column:1/-1}td.desc{grid-column:1/-1}td.st-c{grid-row:2;grid-column:2}}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="index.html">← 回到入口</a><h1>前後台功能清單</h1><p>屋主前台、業務後台、設計師工作台的所有功能與完成狀態。點功能名稱會開啟該頁面（新分頁），需要登入的頁面會先跳出登入視窗。更新日期 2026-12-04。</p></div></header>
+<main>
+  <div class="sum" id="sum"></div>
+  <div class="legend"><span><span class="st ok">已完成</span> 原型裡可實際操作，資料是真的</span><span><span class="st demo">示範</span> 畫面做好，內容是假資料或模擬</span><span><span class="st todo">待開發</span> 只有按鈕或說明，還不能用</span></div>
+  <div class="bar">
+    <div class="seg" id="segEnd"><button data-end="" class="on">全部</button><button data-end="front">屋主前台</button><button data-end="admin">業務後台</button><button data-end="studio">設計師工作台</button></div>
+    <div class="seg" id="segSt"><button data-st="" class="on">全部狀態</button><button data-st="ok">已完成</button><button data-st="demo">示範</button><button data-st="todo">待開發</button></div>
+    <input id="q" type="search" placeholder="搜尋功能，例如：註冊、渲染、匯出" aria-label="搜尋功能">
+  </div>
+  <div id="list"></div>
+  <section><h2>待確認事項</h2><ul class="todo-list">
+    <li>方案價格與點數規則（目前為示範值）</li>
+    <li>生圖服務選哪一家，以及 API 金鑰與 Cloudflare 帳號</li>
+    <li>簡訊驗證碼服務與金流服務</li>
+    <li>每種風格的實景照片，與玄關、書房、廚房等空間作品圖</li>
+    <li>第二階段工程承包的流程（待後續訪談）</li>
+  </ul></section>
+  <p class="legend">AI 回答、AI 報告與設計師端的 AI 功能，只有在 claude.ai 裡開啟時才會運作；在 GitHub Pages 上會改用範例內容。三端目前把資料存在同一台瀏覽器，正式上線需要共用資料庫與會員帳號系統。</p>
+</main>
+<script>
+var ENDS={front:["屋主前台","frontend.html"],admin:["業務後台","admin.html"],studio:["設計師工作台","studio.html"]};
+var ST={ok:"已完成",demo:"示範",todo:"待開發"};
+var F="frontend.html",AD="admin.html",SD="studio.html";
+var L=[
+["front","首頁","品牌主視覺與如何運作","介紹 AI 大師設計師、開始對話按鈕","ok",F+"#home-how"],
+["front","首頁","風格圖庫（6 種）","新裝飾主義、現代奢華為實景；其餘 4 種為作品照依風格調色","demo",F+"#home-styles"],
+["front","首頁","實際作品比較","3D 效果圖與完工實景拖曳對照（4 組）","ok",F+"#home-about"],
+["front","AI 對話","引導問答 9 題","單選／複選、「還沒想過」可跳過；題目可由後台題庫改","ok",F+"#consult"],
+["front","AI 對話","自由輸入回答","用自己的話回答，會記入需求","ok",F+"#consult"],
+["front","AI 對話","大師提醒","依回答即時給專業提醒","ok",F+"#consult"],
+["front","AI 對話","上傳屋況照片","可上傳並壓縮保存；AI 尚未真的分析照片","demo",F+"#consult"],
+["front","AI 對話","引導進度與需求輪廓","左側 5 階段進度、右側即時整理需求","ok",F+"#consult"],
+["front","AI 對話","中心思想","答完後整理成一句裝修中心思想","ok",F+"#consult"],
+["front","AI 對話","問邱大師","常見問題可點；自由提問只在 claude.ai 有 AI 回答","ok",F+"#consult"],
+["front","AI 對話","稍後再聊／重新開始","未註冊點「稍後再聊」會跳註冊；重新開始有二次確認","ok",F+"#consult"],
+["front","會員","註冊","姓名、手機、同意保存資料（必勾）、行銷消息（選勾）","ok",F+"#member"],
+["front","會員","註冊後才收集資料","註冊前只暫存在分頁，後台與工作台看不到","ok",F+"#consult"],
+["front","會員","登入","以手機號碼比對；正式版需簡訊驗證碼","demo",F+"#member"],
+["front","會員","登出","登出後回到未註冊狀態，資料保留在資料庫","ok",F+"#member"],
+["front","會員","右上角會員區","未登入為人頭圖示；登入後為名字頭像＋會員中心","ok",F+"#consult"],
+["front","會員","會員選單","方案、渲染用量、點數、簽到、推薦好友、升級、登出","demo",F+"#member"],
+["front","報告","查看報告需註冊","按「查看我的風格概念報告」先註冊或登入","ok",F+"#result"],
+["front","報告","風格概念報告","標題、說明、中心思想、關鍵字、色票、大師提醒；claude.ai 由 AI 生成，其他依回答組出","ok",F+"#result"],
+["front","報告","視覺美學渲染圖","依回答挑空間與風格，用作品圖調色並模擬生成動畫；未接生圖服務","demo",F+"#result"],
+["front","報告","換一種氛圍再生成","明亮／溫暖／沉穩輪換，計入用量，超過 10 張扣點數","demo",F+"#result"],
+["front","報告","用我的屋況照片生成","目前只顯示提示訊息","todo",F+"#result"],
+["front","報告","分享給家人","複製目前網址；正式版需獨立分享連結","demo",F+"#result"],
+["front","報告","下載 PDF","以瀏覽器列印存成 PDF","ok",F+"#result"],
+["front","報告","預約深度設計諮詢","姓名、手機、時段，送進後台與工作台；自動帶入會員資料","ok",F+"#result"],
+["front","設計回饋","平面方案選擇與回饋","每輪選一個方案、寫調整意見送給設計師","ok",F+"#result"],
+["front","設計回饋","平面定案確認","確認後進入深化設計","ok",F+"#result"],
+["front","設計回饋","軟裝方向確認","藝術品、傢俱、飾品方向","ok",F+"#result"],
+["front","會員中心","首頁總覽","方案卡、點數、方案價格、每月使用量、通知、設計進度、案例","ok",F+"#member"],
+["front","會員中心","個人帳號設置","姓名、Email、縣市、行銷消息","ok",F+"#member-account"],
+["front","會員中心","登入方式","顯示手機；綁定 LINE／Google","todo",F+"#member-login"],
+["front","會員中心","我的方案與價格","月繳／年繳切換；價格為示範值","demo",F+"#member-plan"],
+["front","會員中心","訂閱與購買點數","需接金流","todo",F+"#member-plan"],
+["front","會員中心","付款紀錄","目前為空白，待金流","todo",F+"#member-pay"],
+["front","會員中心","發票／載具設定","設定可儲存；實際開立待金流","demo",F+"#member-invoice"],
+["front","會員中心","通知中心","依實際進度產生（報告完成、設計師提案等），可標已讀；平台公告為示範","ok",F+"#member-notice"],
+["front","會員中心","每日簽到與點數","連續簽到加點；規則為示範值","demo",F+"#member"],
+["front","會員中心","推薦好友","複製推薦連結；未實際記錄推薦","demo",F+"#member"],
+["admin","數據總覽","會員經營 KPI","會員總數、新名單待聯絡、資料待補齊、已同意行銷","ok",AD+"#dash"],
+["admin","數據總覽","待聯絡會員","新加入且未聯絡的名單，點選查看與跟進","ok",AD+"#dash"],
+["admin","數據總覽","進階分析","轉換漏斗、每日新註冊、風格偏好、預算分布；訪客數為示意","demo",AD+"#dash"],
+["admin","會員名單","搜尋、篩選、排序、分頁","依預算、風格、狀態、負責人等條件","ok",AD+"#members"],
+["admin","會員名單","匯出名單","依篩選結果匯出，並留下匯出紀錄","ok",AD+"#members"],
+["admin","會員名單","會員詳情","AI 了解到的需求、版本紀錄、屋主最近問的問題","ok",AD+"#members"],
+["admin","會員名單","跟進紀錄與狀態","新增跟進、改狀態、指派負責人","ok",AD+"#members"],
+["admin","會員名單","前台會員帶入","註冊後的前台會員自動出現在名單最前面","ok",AD+"#members"],
+["admin","預約管理","預約列表與狀態","待聯絡、已聯絡、已安排丈量、成交、取消","ok",AD+"#book"],
+["admin","AI 用量","用量與成本","本月 AI 成本、每日生成張數、用量最多的會員；金額為估算","demo",AD+"#ai"],
+["admin","AI 用量","免費額度設定","每位會員每期可生成張數","ok",AD+"#ai"],
+["admin","風格圖庫","上架與下架","下架後前台不顯示；附各風格選擇人數","ok",AD+"#styles"],
+["admin","風格圖庫","風格圖","目前為程式繪製示意，待換實景照片","demo",AD+"#styles"],
+["admin","大師題庫","提問、提醒、常見問題","編輯提問順序與選項、大師提醒、常見問題、角色設定；可還原範例","ok",AD+"#kb"],
+["admin","大師題庫","真人改動率","設計師修改 AI 產出的比例","demo",AD+"#kb"],
+["admin","帳號與權限","人員、角色、操作紀錄","後台人員、角色權限、查看與匯出紀錄","ok",AD+"#acct"],
+["admin","工程承包","案件看板（第二階段）","已成交會員自動建案，02 丈量到 07 保固","demo",AD+"#contracting"],
+["admin","工程承包","承包商、合約、施工回報（第二階段）","統包或分工種、付款節點、追加減、驗收缺失","demo",AD+"#contracting"],
+["studio","流程","前 50 天交付清單","屋主諮詢、委託、概念文件、平面三輪、風格匯報、定案、軟裝的進度節點","ok",SD+"#studio-client"],
+["studio","案件","帶入屋主資料","帶入已註冊屋主的前台回答、照片與預約","ok",SD+"#studio-client"],
+["studio","案件","AI 帶入屋況欄位","從物件網址帶入屋況","demo",SD+"#studio-site"],
+["studio","需求","AI 整理成需求書","把屋主回答整理成設計需求書","ok",SD+"#studio-needs"],
+["studio","平面","AI 解讀平面格局","判讀屋主上傳的平面圖","ok",SD+"#studio-site"],
+["studio","概念","AI 產出概念風格提案","概念與風格意象，可回寫到屋主報告","ok",SD+"#studio-concept"],
+["studio","平面","平面方案三輪","AI 產生配置方案、推送給屋主、看屋主回饋","ok",SD+"#studio-plans"],
+["studio","平面","平面定案","選定方案送屋主確認","ok",SD+"#studio-handoff"],
+["studio","軟裝","AI 產出軟裝方向","藝術品、傢俱、飾品，推送給屋主","ok",SD+"#studio-soft"],
+["studio","渲染","AI 渲染設定","產生生圖提示詞，可複製","demo",SD+"#studio-concept"],
+["studio","工具","載入示範資料／清空／複製 JSON","測試用","ok",SD+"#studio-client"]
+];
+var S={end:"",st:"",q:""};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function cnt(a){var c={ok:0,demo:0,todo:0};a.forEach(function(x){c[x[4]]++;});return c;}
+function render(){
+  var all=L.filter(function(x){return !S.end||x[0]===S.end;}),c=cnt(all);
+  document.getElementById("sum").innerHTML='<div><b>'+all.length+'</b><span>項功能</span></div><div><b style="color:var(--ok)">'+c.ok+'</b><span>已完成</span></div><div><b style="color:var(--demo)">'+c.demo+'</b><span>示範</span></div><div><b style="color:var(--todo)">'+c.todo+'</b><span>待開發</span></div>';
+  var q=S.q.trim().toLowerCase(),h="";
+  Object.keys(ENDS).forEach(function(e){if(S.end&&S.end!==e)return;
+    var rows=L.filter(function(x){return x[0]===e&&(!S.st||x[4]===S.st)&&(!q||(x[1]+x[2]+x[3]).toLowerCase().indexOf(q)>=0);});
+    var t=cnt(L.filter(function(x){return x[0]===e;}));
+    h+='<section><h2>'+ENDS[e][0]+'<small>'+L.filter(function(x){return x[0]===e;}).length+' 項・已完成 '+t.ok+'・示範 '+t.demo+'・待開發 '+t.todo+'</small><a href="'+ENDS[e][1]+'" target="_blank" rel="noopener">開啟'+ENDS[e][0]+' ↗</a></h2>'
+     +(rows.length?'<table><thead><tr><th style="width:110px">區塊</th><th style="width:230px">功能</th><th>說明</th><th style="width:90px">狀態</th></tr></thead><tbody>'
+     +rows.map(function(x){return '<tr class="go" data-href="'+x[5]+'"><td class="area">'+esc(x[1])+'</td><td class="name"><a href="'+x[5]+'" target="_blank" rel="noopener">'+esc(x[2])+'</a></td><td class="desc">'+esc(x[3])+'</td><td class="st-c"><span class="st '+x[4]+'">'+ST[x[4]]+'</span></td></tr>';}).join("")+'</tbody></table>':'<div class="empty">沒有符合條件的功能</div>')+'</section>';});
+  document.getElementById("list").innerHTML=h;}
+document.getElementById("segEnd").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.end=b.dataset.end;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});render();});
+document.getElementById("segSt").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.st=b.dataset.st;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});render();});
+document.getElementById("q").addEventListener("input",function(){S.q=this.value;render();});
+document.getElementById("list").addEventListener("click",function(e){if(e.target.closest("a"))return;var r=e.target.closest("tr.go");if(r)window.open(r.dataset.href,"_blank","noopener");});
+render();
+</script>
+</body>
+</html>
