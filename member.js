@@ -40,7 +40,7 @@ function unread(){var m=mem();if(!m)return 0;return notes().filter(function(n){r
 /* ---------- 右上角：頭像＋會員中心 ---------- */
 window.renderWho=function(){var m=mem(),on=isMember();
   document.querySelectorAll(".who").forEach(function(w){w.classList.remove("open");
-    if(!on||!m){w.innerHTML='<button class="in" data-who="login">登入／註冊</button>';return;}
+    if(!on||!m){w.innerHTML='<button class="avb guest" data-who="login" aria-label="登入或註冊" title="登入／註冊"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>';return;}
     var u=used(),k=streak(m),today=signedToday(m),n=unread();
     w.innerHTML='<button class="avb" data-who="toggle" aria-haspopup="true" aria-label="'+esc(m.name)+' 的會員選單">'+esc(short(m.name))+(n?'<i class="dot"></i>':'')+'</button>'
      +'<a class="mc" href="#member"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5a6.5 6.5 0 0 1 11 0"/></svg>會員中心</a>'
