@@ -263,7 +263,6 @@ button:hover{filter:brightness(0.96)}
       <span style="font-weight: 700">AI 大師設計師</span>
     </a>
     <div style="display: flex; align-items: center; gap: 12px; font-size: 14px; color: #6B655C">
-      <span id="saveState">對話已自動保存</span>
       <span class="who"></span>
     </div>
   </header>
@@ -448,7 +447,7 @@ button:hover{filter:brightness(0.96)}
 <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap"><button type="button" class="btn-ghost" id="toReg" style="border:none;padding:0;color:#C4521F;font-weight:700">還沒有帳號？註冊</button><span style="display:flex;gap:10px"><button type="button" class="btn-ghost" id="loginClose">取消</button><button type="submit" style="min-height:44px;padding:0 20px;border:none;border-radius:8px;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer">登入</button></span></div>
 </form></div>
 <script>window.FRONT_DRAFT=true;</script>
-<script src="kb.js?v=20261204b"></script>
+<script src="kb.js?v=20261204c"></script>
 <script>
 function route(){
   var h=(location.hash||"#home").slice(1);
@@ -518,7 +517,7 @@ $("bookForm").onsubmit=function(e){e.preventDefault();var nm=this.querySelector(
 var regNext;
 function openReg(next){regNext=next||null;$("regErr").textContent="";$("regModal").classList.add("on");setTimeout(function(){$("regName").focus();},50);}
 function closeReg(){$("regModal").classList.remove("on");regNext=null;}
-function saveState(){var on=isMember();$("saveState").textContent=on?"對話已自動保存":"註冊會員後才會保存對話";$("laterNote").textContent=on?"對話會自動保存，隨時回來接著聊。":"先註冊會員，下次回來就能接著聊。";}
+function saveState(){var on=isMember();$("laterNote").textContent=on?"對話會自動保存，隨時回來接著聊。":"先註冊會員，下次回來就能接著聊。";}
 $("regClose").onclick=closeReg;
 $("regModal").onclick=function(e){if(e.target===this)closeReg();};
 $("later").onclick=function(){if(isMember())toast("已保存對話，下次回來可以接著聊。");else openReg(null);};
@@ -552,7 +551,7 @@ window.addEventListener("hashchange",maybeStart);
 renderStages();renderProfile();maybeStart();
 
 </script>
-<script src="front.js?v=20261204b"></script>
-<script src="member.js?v=20261204b"></script>
+<script src="front.js?v=20261204c"></script>
+<script src="member.js?v=20261204c"></script>
 </body>
 </html>
