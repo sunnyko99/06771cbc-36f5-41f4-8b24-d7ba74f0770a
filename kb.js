@@ -1,4 +1,4 @@
-/* 杰初 AI 設計師：三端共用的資料存取與「邱大師題庫」預設值。
+/* 杰初 AI 設計師：三端共用的資料存取與邱大師內建題目。
    屋主前台、業務後台、設計師工作台都讀寫同一份資料（目前存在這台瀏覽器）。 */
 (function(){
 "use strict";
@@ -11,7 +11,13 @@ var shared=function(){try{return JSON.parse(localStorage.getItem(STORE))||{};}ca
 window.dbShared=shared;
 window.isMember=function(){var m=shared().member;return !!(m&&!m.out);};
 window.dbLogout=function(){var d=shared();if(d.member){d.member.out=true;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}}};
-window.dbLogin=function(phone){var d=shared();if(!d.member||d.member.phone!==phone)return false;delete d.member.out;d.member.lastLogin=Date.now();try{localStorage.setItem(STORE,JSON.stringify(d));sessionStorage.removeItem(DRAFT);}catch(e){}return true;};
+/* 以 LINE／Google 登入：provider 為 "line" 或 "google"，prof.uid 為該服務的使用者 ID。
+   尚未綁定任何服務的舊會員（手機註冊）第一次登入時自動綁定。 */
+window.dbLogin=function(provider,prof){var d=shared(),m=d.member;if(!m||!prof||!prof.uid)return false;var L=m.links||{};
+  if(L[provider]){if(L[provider].uid!==prof.uid)return false;}
+  else if(!L.line&&!L.google){L[provider]={uid:prof.uid,name:prof.name||m.name,email:prof.email||"",at:Date.now()};m.links=L;if(!m.email&&prof.email)m.email=prof.email;}
+  else return false;
+  delete m.out;m.lastLogin=Date.now();m.lastVia=provider;try{localStorage.setItem(STORE,JSON.stringify(d));sessionStorage.removeItem(DRAFT);}catch(e){}return true;};
 var draftMode=function(){return !!window.FRONT_DRAFT&&!window.isMember();};
 window.dbGet=function(){if(draftMode()){try{return JSON.parse(sessionStorage.getItem(DRAFT))||{};}catch(e){return {};}}return shared();};
 window.dbPut=function(d){try{if(draftMode())sessionStorage.setItem(DRAFT,JSON.stringify(d));else localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}};
@@ -20,7 +26,7 @@ window.dbJoin=function(member){var dr={};try{dr=JSON.parse(sessionStorage.getIte
   var d=shared();Object.keys(dr).forEach(function(k){d[k]=dr[k];});d.member=member;delete d.member.out;
   try{localStorage.setItem(STORE,JSON.stringify(d));sessionStorage.removeItem(DRAFT);}catch(e){}return d;};
 
-/* 預設題庫：範例內容，請由邱大師團隊在後台「大師題庫」替換成真正的提問、提醒與常見問題 */
+/* 內建題目：前台需求訪談的提問、大師提醒與常見問題（後台已不提供編輯，需修改請直接改這裡） */
 window.KB0={
   persona:"你是杰初美學科技「邱大師」的數位學生，熟悉台灣住宅室內設計，說話親切、具體、不浮誇。",
   philosophy:"（範例，請由邱大師團隊替換）先問生活，再談風格；先定中心思想，再花錢。收納量看物品清單，不看感覺。看不到的水電與防水最不能省。",

@@ -37,7 +37,7 @@ var now=function(){return new Date().toLocaleString("zh-TW");};
 var parseJSON=function(t){var a=t.indexOf("{"),b=t.lastIndexOf("}");return JSON.parse(t.slice(a,b+1));};
 
 window.__askJSON=async function(prompt,shape){
-  var r=await window.__ai(SYS+"\n\n"+window.twinAugment(prompt,JSON.stringify(A))+"\n\n只輸出一個 JSON 物件，不要其他文字，格式："+shape,{modelTier:"default"});
+  var r=await window.__ai(SYS+"\n\n"+prompt+"\n\n只輸出一個 JSON 物件，不要其他文字，格式："+shape,{modelTier:"default"});
   return parseJSON(r.text);};
 
 var planSVG=window.zoneSVG;

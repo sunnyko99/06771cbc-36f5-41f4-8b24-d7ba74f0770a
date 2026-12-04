@@ -129,6 +129,23 @@ button:hover{filter:brightness(0.96)}
 .rimgw.gen img{animation:rshow .6s ease var(--d) both}
 @keyframes rbar{to{width:100%}}@keyframes rhide{to{opacity:0;visibility:hidden}}@keyframes rshow{from{filter:blur(14px)}to{filter:var(--f,none)}}
 @media (prefers-reduced-motion:reduce){.rimgw.gen .rgen{display:none}.rimgw.gen img{animation:none}}
+.auth{background:#fff;border-radius:16px;padding:28px;width:min(420px,88vw);max-height:90vh;overflow:auto;color:#1F1D1A}
+.auth section{display:flex;flex-direction:column;gap:14px}.auth section[hidden]{display:none}
+.auth h3{margin:0;font-family:'Noto Serif TC',serif;font-size:22px}.auth p{margin:0;font-size:14px;line-height:1.7;color:#4A4540}
+.auth .fine{font-size:13px;color:#6B655C}.auth .err{font-size:14px;color:#9E3F15;min-height:1em}
+.auth label{display:flex;flex-direction:column;gap:6px;font-size:14px}.auth label input:not([type=checkbox]){height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit;font-size:16px}
+.auth label.ck{flex-direction:row;gap:10px;align-items:flex-start;line-height:1.6}.auth label.ck input{margin-top:4px;width:18px;height:18px;flex:none}.auth label.mute{color:#4A4540}
+.auth .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.auth .pri{min-height:44px;padding:0 20px;border:none;border-radius:8px;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.sso{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:8px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.sso.line{background:#06C755;color:#fff;border:none}.sso.line:hover{background:#05B34C}
+.sso.google{background:#fff;color:#1F1D1A;border:1px solid #CFC7BA}.sso.google:hover{background:#F7F4EF}
+.sso:focus-visible,.auth .pri:focus-visible{outline:3px solid #1F1D1A;outline-offset:2px}
+.op-h{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #E4DED4;font-weight:700}
+.op-h i{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-style:normal;color:#fff;font-size:12px}
+.op-acct{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid #CFC7BA;border-radius:10px;background:#fff;font:inherit;text-align:left;cursor:pointer}.op-acct:hover{background:#F7F4EF}
+.op-acct b{display:block}.op-acct span{font-size:13px;color:#6B655C}.op-av{width:36px;height:36px;border-radius:50%;background:#C4521F;color:#fff;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.op-other{border:none;background:none;padding:0;color:#C4521F;font:inherit;font-weight:700;cursor:pointer;align-self:flex-start}
 .mask{position:fixed;inset:0;background:rgba(31,29,26,.45);display:none;align-items:center;justify-content:center;z-index:98;font-family:'Noto Sans TC',sans-serif}.mask.on{display:flex}
 @media print{header,button,#toast{display:none!important}}
 
@@ -430,26 +447,41 @@ button:hover{filter:brightness(0.96)}
 <label style="display:flex;flex-direction:column;gap:6px;font-size:14px">方便聯絡時段<select style="height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit"><option>平日白天</option><option>平日晚上</option><option>週末</option></select></label>
 <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn-ghost" id="mClose">取消</button><button type="submit" style="min-height:44px;padding:0 20px;border:none;border-radius:8px;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer">送出預約</button></div>
 </form></div>
-<div id="regModal" class="mask"><form id="regForm" novalidate style="background:#fff;border-radius:16px;padding:28px;width:min(440px,88vw);display:flex;flex-direction:column;gap:14px;color:#1F1D1A">
-<h3 style="margin:0;font-family:'Noto Serif TC',serif;font-size:22px">註冊會員，查看你的風格概念報告</h3>
-<p style="margin:0;font-size:14px;line-height:1.7;color:#4A4540">註冊後，我們才會開始保存你的對話與需求，報告也會留著，隨時回來看。註冊前的對話只暫存在這個分頁。</p>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">姓名<input id="regName" autocomplete="name" style="height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit;font-size:16px"></label>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">手機<input id="regPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxx" style="height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit;font-size:16px"></label>
-<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6"><input id="regAgree" type="checkbox" style="margin-top:4px;width:18px;height:18px;flex:none">我同意杰初美學科技保存我的對話內容與需求資料，用於產出報告與後續設計服務。</label>
-<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;color:#4A4540"><input id="regMkt" type="checkbox" style="margin-top:4px;width:18px;height:18px;flex:none">願意收到設計案例與活動消息（可不勾）</label>
-<span id="regErr" role="alert" style="font-size:14px;color:#9E3F15;min-height:1em"></span>
-<div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;align-items:center"><button type="button" class="btn-ghost" id="toLogin" style="border:none;padding:0;color:#C4521F;font-weight:700;margin-right:auto">已經是會員？登入</button><button type="button" class="btn-ghost" id="regClose">先不要</button><button type="submit" style="min-height:44px;padding:0 20px;border:none;border-radius:8px;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer">註冊並查看報告</button></div>
-</form></div>
-<div id="loginModal" class="mask"><form id="loginForm" novalidate style="background:#fff;border-radius:16px;padding:28px;width:min(400px,88vw);display:flex;flex-direction:column;gap:14px;color:#1F1D1A">
-<h3 style="margin:0;font-family:'Noto Serif TC',serif;font-size:22px">會員登入</h3>
-<p style="margin:0;font-size:14px;line-height:1.7;color:#4A4540">輸入註冊時的手機號碼，就能接著上次的對話與報告。（示範版：正式版會傳簡訊驗證碼）</p>
-<label style="display:flex;flex-direction:column;gap:6px;font-size:14px">手機<input id="loginPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xxxxxxxx" style="height:44px;padding:0 12px;border:1px solid #CFC7BA;border-radius:8px;font:inherit;font-size:16px"></label>
-<span id="loginErr" role="alert" style="font-size:14px;color:#9E3F15;min-height:1em"></span>
-<div style="display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap"><button type="button" class="btn-ghost" id="toReg" style="border:none;padding:0;color:#C4521F;font-weight:700">還沒有帳號？註冊</button><span style="display:flex;gap:10px"><button type="button" class="btn-ghost" id="loginClose">取消</button><button type="submit" style="min-height:44px;padding:0 20px;border:none;border-radius:8px;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer">登入</button></span></div>
-</form></div>
+<div id="authModal" class="mask"><div class="auth" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+<section data-step="pick">
+<h3 id="authTitle">登入／註冊</h3>
+<p id="authSub">用 LINE 或 Google 帳號就能登入，第一次使用會自動建立會員，不用記密碼。</p>
+<button type="button" class="sso line" data-sso="line"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/><path fill="#06C755" d="M6.6 13.4h2v-.9H7.6V9h-.9v4.4zm2.6 0h.9V9h-.9v4.4zm1.8 0h.9v-2.7l1.9 2.7h.8V9h-.9v2.7L11.8 9H11v4.4zm4.4 0h2.1v-.9h-1.2v-.9h1.2v-.9h-1.2v-.8h1.2V9h-2.1v4.4z"/></svg>使用 LINE 繼續</button>
+<button type="button" class="sso google" data-sso="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>使用 Google 繼續</button>
+<p class="fine">杰初只會取得你的名稱、大頭貼（Google 另含 Email），不會用你的帳號發文。</p>
+<div class="acts"><button type="button" class="btn-ghost" data-auth="close">先不要</button></div>
+</section>
+<section data-step="oauth" hidden>
+<div class="op-h" id="opHead"></div>
+<p class="op-ask">「杰初美學科技」想要取得你的<span id="opScope"></span>。</p>
+<div id="opPick"></div>
+<form id="opForm" novalidate>
+<label>顯示名稱<input id="opName" autocomplete="name"></label>
+<label id="opMailRow">Gmail<input id="opMail" type="email" autocomplete="email" placeholder="name@gmail.com"></label>
+<span id="opErr" class="err" role="alert"></span>
+<div class="acts"><button type="button" class="btn-ghost" data-auth="back">返回</button><button type="submit" class="pri" id="opGo">允許並繼續</button></div>
+</form>
+<p class="fine">示範版：這一步模擬 LINE／Google 的授權畫面。正式版會跳轉到官方登入頁。</p>
+</section>
+<section data-step="finish" hidden>
+<form id="finForm" novalidate>
+<h3>完成註冊</h3>
+<p id="finSub"></p>
+<label>怎麼稱呼你<input id="finName" autocomplete="name"></label>
+<label class="ck"><input id="regAgree" type="checkbox">我同意杰初美學科技保存我的對話內容與需求資料，用於產出報告與後續設計服務。</label>
+<label class="ck mute"><input id="regMkt" type="checkbox">願意收到設計案例與活動消息（可不勾）</label>
+<span id="regErr" class="err" role="alert"></span>
+<div class="acts"><button type="button" class="btn-ghost" data-auth="back">返回</button><button type="submit" class="pri">完成註冊</button></div>
+</form>
+</section>
+</div></div>
 <script>window.FRONT_DRAFT=true;</script>
 <script src="kb.js?v=20261204f"></script>
-<script src="rag.js?v=20261204f"></script>
 <script>
 function route(){
   var h=(location.hash||"#home").slice(1);
@@ -515,36 +547,62 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-toas
 $("mClose").onclick=function(){$("modal").classList.remove("on");};
 $("modal").onclick=function(e){if(e.target===this)this.classList.remove("on");};
 $("bookForm").onsubmit=function(e){e.preventDefault();var nm=this.querySelector("input").value.trim();var ff=this.querySelectorAll("input,select");DB.case={name:nm,phone:ff[1].value.trim(),slot:ff[2].value,at:Date.now()};dbSet({case:DB.case});$("modal").classList.remove("on");toast("已收到預約，案件已送進設計師工作台。（示範）");};
-/* ---------- 會員註冊：註冊後才開始收集資料 ---------- */
-var regNext;
-function openReg(next){regNext=next||null;$("regErr").textContent="";$("regModal").classList.add("on");setTimeout(function(){$("regName").focus();},50);}
-function closeReg(){$("regModal").classList.remove("on");regNext=null;}
+/* ---------- 會員登入／註冊：LINE 或 Google（註冊後才開始收集資料） ----------
+   示範版在這台瀏覽器模擬 LINE Login／Google 登入的授權畫面。
+   正式版：startSSO() 改為跳轉官方授權頁（LINE Login v2.1／Google Identity Services），
+   由後端用授權碼換取並驗證 id_token，再以回傳的使用者 ID（sub）呼叫 ssoDone()。 */
+var regNext,AUTH={mode:"login",p:null,prof:null};
+var SSO={line:{n:"LINE",c:"#06C755",scope:"名稱與大頭貼"},google:{n:"Google",c:"#4285F4",scope:"名稱、大頭貼與 Email"}};
+function authStep(s){document.querySelectorAll("#authModal [data-step]").forEach(function(x){x.hidden=x.getAttribute("data-step")!==s;});
+  var f=document.querySelector('#authModal [data-step="'+s+'"] input:not([type=checkbox]),#authModal [data-step="'+s+'"] button');setTimeout(function(){if(f&&!f.closest("[hidden]"))f.focus();},50);}
+function openAuth(mode,next){regNext=next||regNext||null;AUTH.mode=mode;
+  $("authTitle").textContent=mode==="reg"?"註冊會員，查看你的風格概念報告":"登入／註冊";
+  $("authSub").textContent=mode==="reg"?"用 LINE 或 Google 帳號一鍵註冊。註冊後，我們才會開始保存你的對話與需求，報告也會留著；註冊前的對話只暫存在這個分頁。":"用 LINE 或 Google 帳號就能登入，接著上次的對話與報告。第一次使用會自動建立會員，不用記密碼。";
+  $("authModal").classList.add("on");authStep("pick");}
+function openReg(next){openAuth("reg",next);}
+function openLogin(next){openAuth("login",next);}
+function closeAuth(){$("authModal").classList.remove("on");regNext=null;}
+function closeReg(){closeAuth();}
 function saveState(){var on=isMember();$("laterNote").textContent=on?"對話會自動保存，隨時回來接著聊。":"先註冊會員，下次回來就能接著聊。";}
-$("regClose").onclick=closeReg;
-$("regModal").onclick=function(e){if(e.target===this)closeReg();};
+$("authModal").onclick=function(e){if(e.target===this){closeAuth();return;}var b=e.target.closest("[data-auth],[data-sso],[data-acct]");if(!b)return;
+  if(b.hasAttribute("data-sso"))startSSO(b.getAttribute("data-sso"));
+  else if(b.hasAttribute("data-acct")){if(b.getAttribute("data-acct")==="other")oauthForm();else ssoDone(AUTH.p,ssoKnown(AUTH.p));}
+  else if(b.getAttribute("data-auth")==="close")closeAuth();
+  else if(b.getAttribute("data-auth")==="back")authStep("pick");};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("authModal").classList.contains("on"))closeAuth();});
 $("later").onclick=function(){if(isMember())toast("已保存對話，下次回來可以接著聊。");else openReg(null);};
-$("regForm").onsubmit=function(e){e.preventDefault();var nm=$("regName").value.trim(),ph=$("regPhone").value.replace(/[\s-]/g,"");
-  if(!nm){$("regErr").textContent="請填寫姓名。";$("regName").focus();return;}
-  if(!/^09\d{8}$/.test(ph)){$("regErr").textContent="請填寫 09 開頭的 10 碼手機號碼。";$("regPhone").focus();return;}
+/* 這台瀏覽器上已有、且可用這個服務登入的帳號（舊的手機會員第一次用 LINE／Google 登入時會自動綁定） */
+function ssoKnown(p){var m=dbShared().member;if(!m)return null;var L=m.links||{};
+  if(L[p])return {uid:L[p].uid,name:L[p].name||m.name,email:L[p].email||""};
+  if(!L.line&&!L.google)return {uid:p[0]+Date.now().toString(36),name:m.name,email:m.email||""};return null;}
+function startSSO(p){AUTH.p=p;var s=SSO[p];
+  $("opHead").innerHTML='<i style="background:'+s.c+'">'+s.n+'</i>'+s.n+' 登入（模擬）';$("opScope").textContent=s.scope;
+  var k=ssoKnown(p);if(k){$("opPick").innerHTML='<div style="display:flex;flex-direction:column;gap:10px"><button type="button" class="op-acct" data-acct="me"><span class="op-av">'+esc(k.name.slice(-2))+'</span><span><b>以「'+esc(k.name)+'」繼續</b><span>'+(k.email?esc(k.email):"這台裝置上次使用的帳號")+'</span></span></button><button type="button" class="op-other" data-acct="other">使用其他 '+s.n+' 帳號</button></div>';$("opForm").hidden=true;authStep("oauth");}
+  else oauthForm();}
+function oauthForm(){var p=AUTH.p;$("opPick").innerHTML="";$("opForm").hidden=false;$("opErr").textContent="";$("opName").value="";$("opMail").value="";$("opMailRow").hidden=p!=="google";authStep("oauth");}
+$("opForm").onsubmit=function(e){e.preventDefault();var p=AUTH.p,nm=$("opName").value.trim(),ml=$("opMail").value.trim();
+  if(!nm){$("opErr").textContent="請填寫顯示名稱。";$("opName").focus();return;}
+  if(p==="google"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ml)){$("opErr").textContent="請填寫 Email。";$("opMail").focus();return;}
+  ssoDone(p,{uid:p[0]+Date.now().toString(36),name:nm,email:ml,fresh:true});};
+/* 授權完成：已綁定的帳號直接登入，新帳號進入「完成註冊」 */
+function ssoDone(p,prof){AUTH.prof=prof;
+  if(!prof.fresh&&dbLogin(p,prof)){afterLogin();return;}
+  $("finSub").textContent="已透過 "+SSO[p].n+" 驗證「"+prof.name+"」。最後確認一下稱呼和資料保存同意，就完成了。";
+  $("finName").value=prof.name;$("regErr").textContent="";$("regAgree").checked=false;$("regMkt").checked=false;authStep("finish");}
+$("finForm").onsubmit=function(e){e.preventDefault();var p=AUTH.p,prof=AUTH.prof,nm=$("finName").value.trim();
+  if(!nm){$("regErr").textContent="請填寫稱呼。";$("finName").focus();return;}
   if(!$("regAgree").checked){$("regErr").textContent="需要同意保存資料，才能為你產出並保留報告。";return;}
-  dbJoin({name:nm,phone:ph,mkt:$("regMkt").checked,via:"手機",joinedAt:Date.now()});saveAll();saveState();renderWho();
-  var bf=$("bookForm").querySelectorAll("input");bf[0].value=nm;bf[1].value=ph;
-  var go=regNext;closeReg();toast("註冊完成，已開始保存你的對話與需求。");if(go)location.hash=go;};
-function openLogin(next){regNext=next||regNext||null;$("regModal").classList.remove("on");$("loginErr").textContent="";$("loginModal").classList.add("on");setTimeout(function(){$("loginPhone").focus();},50);}
-function closeLogin(){$("loginModal").classList.remove("on");regNext=null;}
-$("loginClose").onclick=closeLogin;
-$("loginModal").onclick=function(e){if(e.target===this)closeLogin();};
-$("toLogin").onclick=function(){openLogin(regNext);};
-$("toReg").onclick=function(){var n=regNext;$("loginModal").classList.remove("on");openReg(n);};
-$("loginForm").onsubmit=function(e){e.preventDefault();var ph=$("loginPhone").value.replace(/[\s-]/g,"");
-  if(!/^09\d{8}$/.test(ph)){$("loginErr").textContent="請填寫 09 開頭的 10 碼手機號碼。";return;}
-  if(!dbLogin(ph)){$("loginErr").textContent="找不到這個手機號碼，請先註冊。";return;}
-  var d=dbGet(),F=(d.front&&d.front.kind==="qiu")?d.front:{};A=F.A||{};qi=F.qi||0;QA=F.qa||[];PHOTO=F.photo||null;DB=d;
-  var mb=d.member,bf=$("bookForm").querySelectorAll("input");bf[0].value=mb.name;bf[1].value=mb.phone;
-  var go=regNext;$("loginModal").classList.remove("on");regNext=null;saveState();renderWho();renderStages();renderProfile();
+  var links={};links[p]={uid:prof.uid,name:prof.name,email:prof.email||"",at:Date.now()};
+  dbJoin({name:nm,email:prof.email||"",phone:"",mkt:$("regMkt").checked,via:SSO[p].n,links:links,joinedAt:Date.now()});saveAll();saveState();renderWho();
+  $("bookForm").querySelectorAll("input")[0].value=nm;
+  var go=regNext;closeAuth();toast("已用 "+SSO[p].n+" 完成註冊，開始保存你的對話與需求。");if(go)location.hash=go;};
+function afterLogin(){var d=dbGet(),F=(d.front&&d.front.kind==="qiu")?d.front:{};A=F.A||{};qi=F.qi||0;QA=F.qa||[];PHOTO=F.photo||null;DB=d;
+  var mb=d.member,bf=$("bookForm").querySelectorAll("input");bf[0].value=mb.name;if(mb.phone)bf[1].value=mb.phone;
+  var go=regNext;$("authModal").classList.remove("on");regNext=null;saveState();renderWho();renderStages();renderProfile();
   if(started){$("chat").innerHTML="";replay();ask();}
-  toast("歡迎回來，"+mb.name+"。");if(go)location.hash=go;};
-(function(){var m=dbShared().member;if(m&&!m.out){var bf=$("bookForm").querySelectorAll("input");bf[0].value=m.name;bf[1].value=m.phone;}})();
+  toast("歡迎回來，"+mb.name+"。");if(go)location.hash=go;}
+window.__sso=startSSO;
+(function(){var m=dbShared().member;if(m&&!m.out){var bf=$("bookForm").querySelectorAll("input");bf[0].value=m.name;if(m.phone)bf[1].value=m.phone;}})();
 saveState();
 var started=false;
 function replay(){for(var i=0;i<Math.min(qi,Q.length);i++){var v=A[Q[i].key];if(!v)continue;aiSay(esc(Q[i].ask));meSay(esc(v.join("、")));}}

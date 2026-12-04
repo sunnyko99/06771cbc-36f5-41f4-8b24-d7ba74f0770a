@@ -180,7 +180,6 @@ dt{color:var(--mute)}dd{margin:0}
 </div>
 <div id="modal"></div>
 <script src="kb.js?v=20261204f"></script>
-<script src="rag.js?v=20261204f"></script>
 <script>
 {
 const STY={
@@ -327,7 +326,7 @@ M.sort((a,b)=>b.joined-a.joined);
 /* 屋主前台的真實資料（這台瀏覽器）排在最前面 */
 {const d=dbGet(),f=d.front;
   if(d.member&&f&&f.kind==='qiu'){const c=d.case,mb=d.member,Q=f.A||{},one=k=>(Q[k]||[])[0]||'';const ph=String(mb.phone||(c&&c.phone)||'');
-    const m={id:'M-LIVE',live:true,name:(mb.name||(c&&c.name)||'前台會員')+'（前台真實資料）',phone:/^09\d{8}$/.test(ph)?ph:'0900000000',via:'邱大師對話',mkt:!!mb.mkt,joined:TODAY-3*36e5,
+    const m={id:'M-LIVE',live:true,name:(mb.name||(c&&c.name)||'前台會員')+'（前台真實資料）',phone:/^09\d{8}$/.test(ph)?ph:'0900000000',via:mb.via||'邱大師對話',mkt:!!mb.mkt,joined:TODAY-3*36e5,
       house:one('房屋').includes('新成屋')?'新成屋':one('房屋').includes('30 年以上')?'老屋':one('房屋')?'中古屋':'—',size:'—',budget:one('預算')||'還不確定',movein:one('時程')||'—',city:'—',
       styles:(Q['風格偏好']||[]).map(n=>STYLE_KEY[n]).filter(Boolean),tone:'溫暖',answers:[].concat(...Object.entries(Q).filter(([k])=>!['房屋','預算','時程','風格偏好'].includes(k)).map(([,v])=>v)).filter(x=>x!=='還沒想過'),
       gens:[],planFlip:false,hasPlan:false,vev:[],notes:(f.qa||[]).filter(x=>x.r==='me').map(x=>({t:TODAY-2*36e5,who:'屋主提問',txt:x.t})),
@@ -552,7 +551,7 @@ M.filter(m=>m.status==='已成交').forEach(ensureProject);
 
 /* ---------- sidebar ---------- */
 function side(){const pend=M.filter(m=>m.booking&&m.booking.st==='待聯絡').length,newc=M.filter(m=>m.status==='新名單').length;
-  const N=[['dash','數據總覽',''],['members','會員名單',newc],['book','預約管理',pend],['ai','AI 用量與成本',''],['styles','風格圖庫',''],['kb','大師題庫',''],['twin','數位孿生知識庫',''],['acct','帳號與權限','']];
+  const N=[['dash','數據總覽',''],['members','會員名單',newc],['book','預約管理',pend],['ai','AI 用量與成本',''],['styles','風格圖庫',''],['acct','帳號與權限','']];
   const inContract=A.view==='contracting';
   $('side').innerHTML=`<div class="brand">杰初 AI 設計師<small>後台 · 第一階段</small></div>${N.map(([k,t,c])=>`<button class="nv ${A.view===k||(k==='members'&&A.view==='member')?'on':''}" data-a="go:${k}"><span>${t}</span>${c?`<b>${c}</b>`:''}</button>`).join('')}
   <div class="navgroup"><button class="nv navtoggle ${inContract?'on':''}" data-a="contractToggle" aria-expanded="${A.contractOpen?'true':'false'}" aria-controls="contractSub"><span>工程承包<small style="display:block;font-size:11px;opacity:.75;font-weight:400">第二階段・待後續訪談</small></span>${CT_DB.jobs.length?`<b>${CT_DB.jobs.length}</b>`:''}<span class="chev">▶</span></button></div><div class="subnav" id="contractSub" ${A.contractOpen?'':'hidden'}>${CT_nav()}</div>
@@ -684,77 +683,7 @@ function exportCSV(){const L=filtered();const head=['會員編號','姓名','手
   A.modal=csv;render();}
 function modal(){$('modal').innerHTML=A.modal?`<div class="modal" data-a="close"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">已匯出 ${A.modal.split('\n').length-1} 筆會員</h2><p class="note">未同意行銷訊息的會員，手機欄位不匯出。若瀏覽器沒有自動下載，可複製下方內容貼到 Excel。</p><textarea readonly id="csv">${esc(A.modal)}</textarea><div class="tools"><button class="btn" data-a="copy">複製內容</button><button class="btn ghost" data-a="close">關閉</button></div></div></div>`:'';}
 
-/* ---------- 大師題庫：邱大師數位學生的知識來源 ---------- */
-function kbView(){const k=getKB(),d=dbGet(),asked=(d.asked||[]).slice().reverse(),rv=Object.values(((d.studio||{}).review)||{}).filter(Boolean);
-  const n=rv.length,ch=rv.filter(x=>x!=='直接採用').length,ov=rv.filter(x=>x==='推翻重做').length;
-  const ta=(id,v,h)=>`<textarea id="${id}" style="width:100%;min-height:${h}px;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;line-height:1.7;background:var(--card,#fff);color:inherit">${esc(v)}</textarea>`;
-  return `<div class="head"><div><h1>大師題庫</h1><p>邱大師數位學生的知識來源：核心理念、提問順序、專業提醒、常見問題。儲存後，屋主前台下次開啟就會使用。</p></div><div class="tools"><button class="btn ghost" data-a="kbreset">還原範例</button><button class="btn" data-a="kbsave">儲存題庫</button></div></div>
-  <div class="grid2"><div class="box"><h2>真人改動率</h2><p class="sub">設計師在工作台判定 AI 產出：直接採用、小幅修改或推翻重做</p>${n?`<p style="font-size:40px;font-weight:700;margin:8px 0 0">${Math.round(ch/n*100)}%</p><p class="sub">${n} 次判定中，${ch} 次修改或推翻，其中推翻重做 ${ov} 次（${Math.round(ov/n*100)}%）。比例越低，代表數位學生越接近邱大師。</p>`:'<p class="sub" style="margin-top:8px">還沒有判定紀錄。設計師在工作台的需求書、平面方案、概念風格下方選擇判定後，這裡會開始統計。</p>'}</div>
-  <div class="box"><h2>屋主最近問的問題</h2><p class="sub">屋主在前台「問邱大師」提出的問題，可以整理進常見問題</p>${asked.length?`<ul style="margin:10px 0 0;padding-left:20px;line-height:1.8">${asked.slice(0,12).map(x=>`<li>${esc(x.q)}</li>`).join('')}</ul>`:'<p class="sub" style="margin-top:8px">還沒有屋主提問。</p>'}</div></div>
-  <div class="box"><h2>角色設定與核心理念</h2><p class="sub">數位學生回答問題、整理風格概念時都會依照這段</p>${ta('kbPe',k.persona,60)}<div style="height:10px"></div>${ta('kbPh',k.philosophy,100)}</div>
-  <div class="box"><h2>提問清單（依順序）</h2><p class="sub">一行一題：代號｜問題｜選項、選項｜單選或多選。屋主在前台會照這個順序被問；代號（例如 房屋、預算、文化藝術）讓設計師工作台自動帶入，請沿用。</p>${ta('kbQ',k.questions.map(q=>(q.key||'')+'｜'+q.q+'｜'+q.opts.join('、')+'｜'+(q.multi?'多選':'單選')).join('\n'),220)}</div>
-  <div class="box"><h2>大師提醒</h2><p class="sub">一行一條：選項｜提醒。屋主選到這個選項時，會看到這條提醒。</p>${ta('kbT',Object.entries(k.tips).map(([a,b])=>a+'｜'+b).join('\n'),260)}</div>
-  <div class="box"><h2>常見問題</h2><p class="sub">一行一題：問題｜邱大師的回答。屋主可以直接點選，也會作為 AI 回答的參考。</p>${ta('kbF',k.faq.map(f=>f.q+'｜'+f.a).join('\n'),200)}</div>`;}
-
-/* ---------- 數位孿生知識庫（RAG）：邱大師的知識、案例與說話方式 ---------- */
-const TW={cat:'',q:'',edit:null,draft:null,test:'',res:null,busy:false};
-function twinView(){const t=getTwin(),st=twinStats(),d=dbGet(),asked=[...new Set((d.asked||[]).slice().reverse().map(x=>x.q))];
-  const top=q=>{const h=twinSearch(q,1);return h.length?h[0].score:0;};
-  const hit=asked.filter(q=>top(q)>=2).length,gaps=asked.filter(q=>top(q)<2).slice(0,8);
-  const cats=[...new Set([...TWIN_CATS,...t.docs.map(x=>x.cat).filter(Boolean)])];
-  const docs=t.docs.filter(x=>(!TW.cat||x.cat===TW.cat)&&(!TW.q||(x.title+x.text+(x.src||'')).toLowerCase().includes(TW.q.toLowerCase())));
-  const ed=TW.edit?(TW.edit==='new'?(TW.draft||{id:'',cat:TW.cat||cats[0],title:'',text:'',src:'',on:true}):t.docs.find(x=>x.id===TW.edit)):null;
-  const sample=t.docs.filter(x=>/範例/.test(x.src||'')).length;
-  const R=TW.res;
-  return `<div class="head"><div><h1>數位孿生知識庫</h1><p>邱大師的設計理念、案例、工法與說話方式。屋主在前台「問邱大師」、設計師工作台的 AI 功能，都會先從這裡找出最相關的段落，再用邱大師的口吻回答（RAG 檢索增強生成）。大師題庫的核心理念與常見問題也會一起被檢索。</p></div>
-  <div class="tools"><label class="btn ghost" style="cursor:pointer">匯入檔案<input type="file" id="twFile" accept=".txt,.md,.json,text/plain,application/json" multiple hidden></label><button class="btn ghost" data-a="twexport">匯出 JSON</button><button class="btn ghost" data-a="twreset">還原範例</button><button class="btn" data-a="twnew">新增知識</button></div></div>
-  ${sample?`<div class="box" style="border-color:var(--brass)"><b>目前有 ${sample} 則是範例內容</b><p class="note" style="margin:4px 0 0">來源標為「範例內容」的知識是系統示範撰寫，請邱大師團隊用訪談逐字稿、設計筆記、案例說明替換。可以一次匯入多個 .txt 或 .md 檔，每個檔案會成為一則知識，檔名就是標題。</p></div>`:''}
-  <div class="kpis"><div class="kpi"><span>知識文件</span><b>${st.docs}</b><small>啟用 ${st.active} 則</small></div><div class="kpi"><span>可檢索段落</span><b>${st.chunks}</b><small>含大師題庫 ${st.sources-st.active} 則</small></div><div class="kpi"><span>總字數</span><b>${st.chars.toLocaleString()}</b><small>文件內容</small></div><div class="kpi ${gaps.length?'act':''}"><span>屋主提問命中率</span><b>${asked.length?Math.round(hit/asked.length*100)+'%':'—'}</b><small>${asked.length?`${asked.length} 個問題，${gaps.length} 個找不到依據`:'還沒有屋主提問'}</small></div></div>
-  <div class="grid2"><div class="box"><h2>檢索測試</h2><p class="sub">輸入屋主可能會問的問題，看數位孿生會找到哪些段落${window.__ai?'，以及會怎麼回答':'（在 claude.ai 開啟時會另外顯示 AI 回答）'}</p>
-    <form id="twTest" class="tools"><input type="search" id="twQ" value="${esc(TW.test)}" placeholder="例如：家裡有長輩要注意什麼？" aria-label="測試問題"><button class="btn" ${TW.busy?'disabled':''}>${TW.busy?'回答中…':'測試'}</button></form>
-    ${R?`${R.text?`<div style="margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--tint);font-size:14.5px;line-height:1.8"><b style="display:block;font-size:12.5px;color:var(--mute);font-weight:500">${R.offline?'未連線 AI：直接回覆最相關的段落':'數位孿生的回答'}</b>${esc(R.text)}${R.used&&R.used.length?`<span class="note" style="display:block;margin-top:6px">依據：${R.used.map(h=>'《'+esc(h.title)+'》').join('、')}</span>`:''}</div>`:''}
-      <ol style="margin:14px 0 0;padding-left:20px;display:grid;gap:10px;font-size:14px">${R.hits.length?R.hits.map(h=>`<li><b>${esc(h.title)}</b> <span class="tg">${esc(h.cat)}</span><span class="note">相關度 ${h.score}</span><div class="note" style="font-size:13px;margin-top:2px;line-height:1.7">${esc(h.text.slice(0,140))}${h.text.length>140?'…':''}</div></li>`).join(''):'<li class="note">沒有找到相關段落，這題可以補進知識庫。</li>'}</ol>`:''}</div>
-  <div class="box"><h2>知識缺口</h2><p class="sub">屋主問過、但知識庫找不到依據的問題。補上一則知識，數位孿生下次就答得出來</p>${gaps.length?`<ul style="margin:0;padding-left:0;list-style:none;display:grid;gap:8px">${gaps.map(q=>`<li style="display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:14px"><span>${esc(q)}</span><button class="btn ghost sm" data-a="twgap:${esc(q)}">補一則</button></li>`).join('')}</ul>`:`<p class="note">${asked.length?'目前屋主的問題都找得到依據。':'還沒有屋主提問。屋主在前台問邱大師後，這裡會列出找不到依據的問題。'}</p>`}</div></div>
-  ${ed?`<div class="box" id="twEd" style="border-color:var(--green)"><h2>${TW.edit==='new'?'新增知識':'編輯知識'}</h2><p class="sub">一則知識講一件事最好找。內容可以是訪談逐字稿、設計筆記、案例說明；段落之間空一行，系統會自動切成小段來檢索</p>
-    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px"><label class="fld">標題<input id="twT" value="${esc(ed.title)}" placeholder="例如：浴室防水要做到哪裡"></label><label class="fld">分類<input id="twC" list="twCats" value="${esc(ed.cat)}"><datalist id="twCats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label><label class="fld">來源<input id="twS" value="${esc(ed.src||'')}" placeholder="例如：2026/11 邱大師訪談"></label></div>
-    <label class="fld" style="margin-top:12px">內容<textarea id="twX" style="min-height:220px;line-height:1.8">${esc(ed.text)}</textarea></label>
-    <div class="tools" style="margin-top:12px"><button class="btn" data-a="twsave">儲存</button><button class="btn ghost" data-a="twcancel">取消</button><span class="note">儲存後，前台與工作台下次提問就會用到</span></div></div>`:''}
-  <div class="box"><h2>說話方式</h2><p class="sub">數位孿生回答時會模仿的語氣，以及絕對不做的事</p><div class="grid2" style="grid-template-columns:1fr 1fr"><label class="fld">語氣與習慣<textarea id="twV" style="min-height:96px;line-height:1.7">${esc(t.voice||'')}</textarea></label><label class="fld">不會做的事<textarea id="twN" style="min-height:96px;line-height:1.7">${esc(t.never||'')}</textarea></label></div><div class="tools" style="margin-top:10px"><button class="btn ghost" data-a="twvoice">儲存說話方式</button></div></div>
-  <div class="box"><h2>知識文件 <span class="note">${docs.length} / ${t.docs.length} 則</span></h2>
-    <div class="tools" style="margin:8px 0 12px"><select id="twCat" aria-label="分類"><option value="">全部分類</option>${cats.map(c=>`<option ${TW.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select><input type="search" id="twFind" value="${esc(TW.q)}" placeholder="搜尋標題或內容" aria-label="搜尋知識"></div>
-    <div class="scroll"><table><thead><tr><th>分類</th><th>標題</th><th>來源</th><th class="num">字數</th><th>啟用</th><th></th></tr></thead><tbody>${docs.map(x=>`<tr><td><span class="tg">${esc(x.cat||'未分類')}</span></td><td><b>${esc(x.title)}</b><div class="note">${esc((x.text||'').replace(/^（範例）/,'').slice(0,60))}…</div></td><td class="note">${esc(x.src||'')}</td><td class="num">${(x.text||'').length}</td><td><input type="checkbox" data-twon="${esc(x.id)}" ${x.on!==false?'checked':''} aria-label="啟用 ${esc(x.title)}"></td><td style="white-space:nowrap"><button class="btn ghost sm" data-a="twedit:${esc(x.id)}">編輯</button> <button class="btn ghost sm" data-a="twdel:${esc(x.id)}">刪除</button></td></tr>`).join('')||'<tr><td colspan="6" class="note">沒有符合的知識</td></tr>'}</tbody></table></div></div>`;}
-function twinPut(t,msg){if(saveTwin(t)){if(msg)toast(msg);}else toast('儲存失敗：瀏覽器空間不足，請刪掉一些較長的內容');}
-async function twinTest(q){TW.test=q;TW.busy=true;TW.res={hits:twinSearch(q,4),text:'',used:[]};render();
-  try{const s=window.__ai||await window.aiReady;window.__ai=s;const r=await twinAsk(q,{ai:s});TW.res=r;}catch(e){TW.res.text='AI 暫時無法回答，下方是檢索到的段落。';}
-  TW.busy=false;if(A.view==='twin')render();}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a^="tw"]');if(!b)return;const [a,v]=b.dataset.a.split(/:(.*)/s),t=getTwin();
-  if(a==='twnew'){TW.edit='new';TW.draft=null;render();$('twEd')?.scrollIntoView({behavior:'smooth'});}
-  if(a==='twgap'){TW.edit='new';TW.draft={id:'',cat:TW.cat||TWIN_CATS[0],title:v,text:'',src:'屋主提問補充',on:true};render();$('twEd')?.scrollIntoView({behavior:'smooth'});$('twX')?.focus();}
-  if(a==='twedit'){TW.edit=v;render();$('twEd')?.scrollIntoView({behavior:'smooth'});}
-  if(a==='twcancel'){TW.edit=null;render();}
-  if(a==='twsave'){const doc={title:$('twT').value.trim(),cat:$('twC').value.trim()||'未分類',src:$('twS').value.trim(),text:$('twX').value.trim()};
-    if(!doc.title||!doc.text){toast('標題和內容都要填');return;}
-    if(TW.edit==='new')t.docs.unshift({id:'d'+Date.now().toString(36),on:true,at:Date.now(),...doc});else Object.assign(t.docs.find(x=>x.id===TW.edit)||{},doc,{at:Date.now()});
-    twinPut(t,'已儲存知識');log(`${TW.edit==='new'?'新增':'編輯'}數位孿生知識「${doc.title}」`);TW.edit=null;TW.draft=null;render();}
-  if(a==='twdel'){const x=t.docs.find(y=>y.id===v);if(!x||!confirm(`刪除「${x.title}」？`))return;t.docs=t.docs.filter(y=>y.id!==v);twinPut(t,'已刪除');log(`刪除數位孿生知識「${x.title}」`);if(TW.edit===v)TW.edit=null;render();}
-  if(a==='twvoice'){t.voice=$('twV').value.trim();t.never=$('twN').value.trim();twinPut(t,'已儲存說話方式');log('更新數位孿生說話方式');render();}
-  if(a==='twreset'){if(!confirm('還原成範例知識？目前的知識文件會被取代。'))return;resetTwin();TW.edit=null;TW.res=null;toast('已還原範例知識');log('還原數位孿生範例知識');render();}
-  if(a==='twexport'){const s=JSON.stringify(t,null,2);try{const bl=new Blob([s],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='杰初數位孿生知識庫.json';document.body.appendChild(l);l.click();l.remove();toast('已匯出');}catch(err){A.modal=s;render();}log('匯出數位孿生知識庫');}
-});
-document.addEventListener('submit',e=>{if(e.target.id!=='twTest')return;e.preventDefault();const q=$('twQ').value.trim();if(q&&!TW.busy)twinTest(q);});
-document.addEventListener('change',async e=>{const el=e.target;
-  if(el.dataset.twon){const t=getTwin(),x=t.docs.find(y=>y.id===el.dataset.twon);if(x){x.on=el.checked;twinPut(t,el.checked?'已啟用':'已停用，檢索時不會用到');render();}}
-  if(el.id==='twCat'){TW.cat=el.value;render();}
-  if(el.id==='twFile'){const t=getTwin();let n=0;for(const f of el.files){const txt=await f.text();
-      if(/\.json$/i.test(f.name)){try{const j=JSON.parse(txt),L=Array.isArray(j)?j:j.docs;if(!Array.isArray(L))throw 0;
-          L.filter(x=>x&&x.text).forEach(x=>{t.docs=t.docs.filter(y=>y.id!==x.id);t.docs.push({id:x.id||'d'+Math.random().toString(36).slice(2,9),cat:x.cat||'未分類',title:x.title||'未命名',src:x.src||f.name,text:String(x.text),on:x.on!==false,at:Date.now()});n++;});
-          if(!Array.isArray(j)){if(j.voice)t.voice=j.voice;if(j.never)t.never=j.never;}}catch(err){toast(`${f.name} 不是知識庫 JSON 格式`);}}
-      else if(txt.trim()){t.docs.unshift({id:'d'+Date.now().toString(36)+n,cat:TW.cat||'未分類',title:f.name.replace(/\.(txt|md)$/i,''),src:'匯入檔案：'+f.name,text:txt.trim(),on:true,at:Date.now()});n++;}}
-    el.value='';if(n){twinPut(t,`已匯入 ${n} 則知識`);log(`匯入數位孿生知識 ${n} 則`);}render();}
-});
-document.addEventListener('input',e=>{if(e.target.id!=='twFind')return;TW.q=e.target.value;const p=e.target.selectionStart;render();const q=$('twFind');q.focus();q.setSelectionRange(p,p);});
-
-function render(){side();const v=A.view;$('main').innerHTML=v==='dash'?dash():v==='members'?members():v==='member'?member():v==='book'?book():v==='contracting'?contracting():v==='ai'?ai():v==='styles'?styles():v==='kb'?kbView():v==='twin'?twinView():acct();modal();if(v==='dash')drawTrend();}
+function render(){side();const v=A.view;$('main').innerHTML=v==='dash'?dash():v==='members'?members():v==='member'?member():v==='book'?book():v==='contracting'?contracting():v==='ai'?ai():v==='styles'?styles():acct();modal();if(v==='dash')drawTrend();}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const [a,v]=t.dataset.a.split(/:(.*)/s);
   if(a==='close'&&e.target!==t)return;
   if(a==='go'){A.view=v;render();scrollTo(0,0);}
@@ -767,11 +696,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   if(a==='pg'){A.page+=+v;render();}
   if(a==='clear'){A.q='';Object.keys(A.f).forEach(k=>A.f[k]='');A.page=0;render();}
   if(a==='export'&&can(2))exportCSV();
-  if(a==='kbsave'){const L=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean),sp=x=>{const i=x.search(/[｜|]/);return i<0?[x,'']:[x.slice(0,i).trim(),x.slice(i+1).trim()];};
-    const kb={persona:$('kbPe').value.trim()||KB0.persona,philosophy:$('kbPh').value.trim(),questions:L('kbQ').map(x=>x.split(/[｜|]/).map(y=>y.trim())).filter(x=>x.length>=3&&x[2]).map(x=>({key:x[0]||x[1].slice(0,6),q:x[1],opts:x[2].split(/[、,，]/).map(y=>y.trim()).filter(Boolean),multi:/多/.test(x[3]||'')})),
-      tips:Object.fromEntries(L('kbT').map(sp).filter(x=>x[1])),faq:L('kbF').map(sp).filter(x=>x[1]).map(([q,ans])=>({q,a:ans}))};
-    if(!kb.questions.length)toast('提問清單至少要有一題');else{dbSet({kb});log('更新大師題庫');toast('已儲存，屋主前台下次開啟就會使用新題庫');render();}}
-  if(a==='kbreset'){const d=dbGet();delete d.kb;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}toast('已還原範例題庫');render();}
   if(a==='close'){A.modal=null;render();}
   if(a==='copy'){navigator.clipboard?.writeText(A.modal).then(()=>toast('已複製'),()=>{$('csv').select();toast('請按 Ctrl+C 複製');});}
   if(a==='vm'){const m=M.find(y=>y.id===A.cur),G=m.gens;A.vm=v;if(v==='cmp'){const sv=G.map((g,i)=>g.saved?i:-1).filter(i=>i>=0);A.vb=A.vi;A.va=sv.find(i=>i!==A.vi)??(A.vi>0?A.vi-1:1);}render();}
@@ -791,7 +715,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.b){const m=M.find(y=>y.id===t.dataset.b);m.booking.st=t.value;if(t.value==='成交'){m.status='已成交';ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);}render();toast(`${m.name} 的預約改為「${t.value}」`);}
   if(t.dataset.s){t.checked?off.delete(t.dataset.s):off.add(t.dataset.s);render();}
 });
-function fromHash(){const h=location.hash.slice(1);if(['dash','members','book','ai','styles','kb','twin','acct'].includes(h)){A.view=h;return true;}if(h==='contracting'){A.view='contracting';A.contractOpen=true;A.ctView='board';return true;}return false;}
+function fromHash(){const h=location.hash.slice(1);if(['dash','members','book','ai','styles','acct'].includes(h)){A.view=h;return true;}if(h==='contracting'){A.view='contracting';A.contractOpen=true;A.ctView='board';return true;}return false;}
 fromHash();addEventListener('hashchange',()=>{if(fromHash()){render();scrollTo(0,0);}});
 render();
 }
