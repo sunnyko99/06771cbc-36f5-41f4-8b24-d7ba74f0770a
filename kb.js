@@ -72,12 +72,12 @@ window.getKB=function(){var k=shared().kb;return k&&k.questions&&k.questions.len
 
 /* 風格圖庫：依 2026 台灣住宅風格趨勢與邱德光的新裝飾主義整理 */
 window.STYLE_LIB=[
-  {n:"新裝飾主義",en:"Neo Art Deco",star:true,d:"木飾面、皮革、石材、不鏽鋼、藝術塗料、藝術玻璃",t:"邱德光的招牌風格：把裝飾元素融進當代設計，華麗又帶東方韻味。適合想讓家有藝術感與故事的人。",sw:["#2f3d37","#cbb89c","#b8955a","#6d5848","#f3e6c8"],img:"green_real"},
-  {n:"現代奢華",en:"Modern Luxe",d:"灰色基調、鍍鈦金屬、大理石、原色木皮",t:"用藝術吊燈和間接光做出層次，精緻但不浮誇。適合重視質感、常招待客人的家。",sw:["#ece7e1","#8f9396","#b9b2a6","#6d5848","#3f4448"],img:"dining_real"},
-  {n:"新極簡",en:"New Minimal",d:"暖灰白、俐落線條、自然材質",t:"從冷灰的現代簡約走向更溫暖的極簡，加入木質與柔和中性色。好整理，適合不想要太多裝飾的人。",sw:["#ffffff","#e7e2da","#c9b79c","#8e8a84","#2f2e2c"]},
-  {n:"日式北歐",en:"Japandi",d:"米色大地色、淺木、大量留白",t:"北歐的簡潔實用加上日式的天然材質。特別適合小坪數和開放式格局。",sw:["#f4efe7","#e6dccb","#d2b48c","#a89a86","#6f6659"]},
-  {n:"侘寂",en:"Wabi-Sabi",d:"灰泥牆、原木、石材、手作陶",t:"低飽和的灰與泥土色，保留自然老化的痕跡。用減法少做隔間，讓空間安靜下來。",sw:["#dcd6cc","#b8895a","#a89a8a","#6b6258","#3d3a37"]},
-  {n:"自然療癒",en:"Biophilic",d:"溫潤木質、亞麻、藤編、植栽",t:"把度假感帶回家。適合喜歡在家放鬆、會養植物的人。",sw:["#e5e1d2","#b48a5e","#e6dccb","#c79a6b","#6f7f5a"]}
+  {n:"新裝飾主義",en:"Neo Art Deco",star:true,d:"木飾面、皮革、石材、不鏽鋼、藝術塗料、藝術玻璃",t:"邱德光的招牌風格：把裝飾元素融進當代設計，華麗又帶東方韻味。適合想讓家有藝術感與故事的人。",sw:["#2f3d37","#cbb89c","#b8955a","#6d5848","#f3e6c8"],img:"green_real",fx:"contrast(1.06) saturate(1.05)"},
+  {n:"現代奢華",en:"Modern Luxe",d:"灰色基調、鍍鈦金屬、大理石、原色木皮",t:"用藝術吊燈和間接光做出層次，精緻但不浮誇。適合重視質感、常招待客人的家。",sw:["#ece7e1","#8f9396","#b9b2a6","#6d5848","#3f4448"],img:"dining_real",fx:"contrast(1.05)"},
+  {n:"新極簡",en:"New Minimal",d:"暖灰白、俐落線條、自然材質",t:"從冷灰的現代簡約走向更溫暖的極簡，加入木質與柔和中性色。好整理，適合不想要太多裝飾的人。",sw:["#ffffff","#e7e2da","#c9b79c","#8e8a84","#2f2e2c"],img:"living_3d",fx:"saturate(.8) brightness(1.06)",tint:1},
+  {n:"日式北歐",en:"Japandi",d:"米色大地色、淺木、大量留白",t:"北歐的簡潔實用加上日式的天然材質。特別適合小坪數和開放式格局。",sw:["#f4efe7","#e6dccb","#d2b48c","#a89a86","#6f6659"],img:"bed_3d",fx:"brightness(1.1) saturate(.85) sepia(.18)",tint:1},
+  {n:"侘寂",en:"Wabi-Sabi",d:"灰泥牆、原木、石材、手作陶",t:"低飽和的灰與泥土色，保留自然老化的痕跡。用減法少做隔間，讓空間安靜下來。",sw:["#dcd6cc","#b8895a","#a89a8a","#6b6258","#3d3a37"],img:"bed_real",fx:"sepia(.32) saturate(.7) brightness(.97)",tint:1},
+  {n:"自然療癒",en:"Biophilic",d:"溫潤木質、亞麻、藤編、植栽",t:"把度假感帶回家。適合喜歡在家放鬆、會養植物的人。",sw:["#e5e1d2","#b48a5e","#e6dccb","#c79a6b","#6f7f5a"],img:"living_real",fx:"sepia(.22) saturate(1.08) brightness(1.04)",tint:1}
 ];
 window.CASES=[["living","客廳"],["green","電視主牆"],["dining","餐廚"],["bed","主臥"]];
 

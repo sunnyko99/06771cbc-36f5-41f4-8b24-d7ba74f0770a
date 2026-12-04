@@ -15,7 +15,7 @@ document.addEventListener("input",function(e){if(e.target.matches(".cmp input"))
 function renderHome(){
   var lib=document.getElementById("styleLib");
   if(lib)lib.innerHTML=STYLE_LIB.map(function(s){
-    return '<div class="sl">'+(s.img?'<div class="slimg"><img src="img/'+s.img+'.jpg" alt="'+s.n+' 實景"></div>':'<div class="slsw">'+s.sw.map(function(c){return '<i style="background:'+c+'"></i>';}).join("")+'</div>')
+    return '<div class="sl">'+(s.img?'<div class="slimg"><img src="img/'+s.img+'.jpg" alt="'+s.n+' 風格示意" loading="lazy" style="filter:'+(s.fx||"none")+'">'+(s.tint?'<span class="sltag">示意照片・依風格調色</span>':'<span class="sltag">邱德光設計・實景</span>')+'</div>':'<div class="slsw">'+s.sw.map(function(c){return '<i style="background:'+c+'"></i>';}).join("")+'</div>')
      +'<div class="slb"><span class="slen">'+s.en+(s.star?'　・　邱大師招牌':'')+'</span><b>'+s.n+'</b><span class="sld">'+s.d+'</span><p>'+s.t+'</p>'+(s.img?'<div class="slsw sm">'+s.sw.map(function(c){return '<i style="background:'+c+'"></i>';}).join("")+'</div>':'')+'</div></div>';}).join("");
   var cb=document.getElementById("caseBand");
   if(cb)cb.innerHTML=CASES.map(function(c){return '<figure>'+caseCmp(c[0],c[1])+'<figcaption>'+c[1]+'</figcaption></figure>';}).join("");
