@@ -43,10 +43,48 @@ window.__report=function(){
     var pal=(r.palette||[]).filter(function(p){return p&&/^#[0-9a-f]{6}$/i.test(p.hex);});
     if(pal.length)g("rSw").innerHTML=pal.map(function(p){return '<div style="display:flex;flex-direction:column;gap:6px;align-items:center;font-size:12px;color:#4A4540"><div style="width:56px;height:56px;border-radius:12px;border:1px solid #E4DED4;background:'+p.hex+'"></div>'+esc(p.name)+'</div>';}).join("");
     if((r.tips||[]).length)g("rTips").innerHTML=r.tips.map(function(t){return "<li>"+esc(t)+"</li>";}).join("");
-    if((r.renders||[]).length)g("rRenders").innerHTML=r.renders.map(function(x){
-      return '<figure style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rph">'+esc(x.space)+'渲染圖・'+esc(x.style)+'<small>精準度 '+(Number(x.accuracy)||0.65).toFixed(2)+'・材質鎖定 '+esc(x.lock||"無")+'</small></div><figcaption style="font-size:14px;color:#4A4540">'+esc(x.space)+'｜'+esc(x.prompt)+'</figcaption></figure>';}).join("");}
+    if((r.renders||[]).length){g("rRenders").innerHTML=r.renders.map(function(x,i){return renderFig(x,i,r.fresh);}).join("");
+      if(r.fresh){r.fresh=false;dbSet({report:r});}}}
   window.__clientPlans();window.__clientS2();};
 
+
+/* ---------- Demo 渲染：依回答挑選空間與風格，模擬 AI 生圖（正式版改接生圖服務） ---------- */
+var SPACE_IMG={"客廳":"living","電視主牆":"green","餐廚":"dining","主臥":"bed"};
+var STYLE_FX={"新極簡":"saturate(.78) brightness(1.06)","侘寂":"sepia(.28) saturate(.7) brightness(.98)","日式北歐":"brightness(1.08) saturate(.85) sepia(.12)",
+  "現代奢華":"contrast(1.08) saturate(.92)","新裝飾主義":"contrast(1.1) saturate(1.08) sepia(.16)","自然療癒":"sepia(.2) saturate(1.05) brightness(1.03)"};
+var TONES=[["明亮","brightness(1.1)"],["溫暖","sepia(.18) saturate(1.05)"],["沉穩","brightness(.9) contrast(1.06)"]];
+var STYLE_KW={"新極簡":["暖灰白","俐落線條","隱藏收納"],"侘寂":["灰泥牆","原木","低飽和"],"日式北歐":["淺木","米色大地色","大量留白"],
+  "現代奢華":["大理石","金屬細節","藝術吊燈"],"新裝飾主義":["木飾面","皮革與石材","藝術塗料"],"自然療癒":["溫潤木質","亞麻藤編","植栽"]};
+var SW_NAME=["主色","輔色","木質","點綴","深色"];
+function pick1(k){var v=(A[k]||[]).filter(function(x){return x!=="還沒想過";});return v;}
+function demoSpaces(){var L=[],add=function(x){if(L.indexOf(x)<0)L.push(x);};
+  var life=pick1("生活重心").join(""),art=pick1("文化藝術").join("");
+  if(life.indexOf("客廳")>=0||life.indexOf("小孩")>=0)add("客廳");
+  if(art.indexOf("畫作")>=0||art.indexOf("雕塑")>=0||life.indexOf("追劇")>=0)add("電視主牆");
+  if(life.indexOf("餐桌")>=0||life.indexOf("廚房")>=0)add("餐廚");
+  ["客廳","主臥","餐廚","電視主牆"].forEach(add);return L.slice(0,3);}
+window.__demoReport=function(round){round=round||0;
+  var sty=pick1("風格偏好")[0]||"新極簡",lib=STYLE_LIB.filter(function(x){return x.n===sty;})[0]||STYLE_LIB[2];
+  var feel=(pick1("喜歡的感覺")[0]||"溫暖放鬆").replace("有質感的",""),who=pick1("成員")[0]||"",pain=pick1("主要困擾"),tone=TONES[round%TONES.length];
+  var T=getKB().tips||{},tips=[].concat.apply([],Object.keys(A).map(function(k){return A[k];})).map(function(x){return T[x];}).filter(Boolean);
+  tips=tips.filter(function(t,i){return tips.indexOf(t)===i;}).slice(0,5);if(!tips.length)tips=[KB.philosophy];
+  var kw=(STYLE_KW[sty]||[]).concat([feel,tone[0]+"光感"]).slice(0,5);
+  var titles=[feel+"・"+(pain[0]?pain[0].replace(/不足|雜亂|偏暗|卡卡|太小/,"")+"有解":"剛剛好")+"的家",lib.n+"・"+feel+"的家",tone[0]+"光線・"+(who.indexOf("一個人")>=0?"只屬於自己":"一家人自在")+"的家"];
+  var sum="以「"+lib.n+"」為主軸，"+lib.d+"。"+(pain.length?"先處理"+pain.join("、")+"，":"")+"再用"+tone[0]+"的光線把整體收斂，讓"+(who||"住在這裡的人")+"每天回家都覺得"+feel+"。";
+  var spaces=demoSpaces();
+  var r={demo:true,round:round,title:titles[round%titles.length],summary:sum,idea:idea(),keywords:kw,
+    palette:lib.sw.map(function(h,i){return {name:SW_NAME[i]||"色",hex:h};}),tips:tips,fresh:true,
+    renders:spaces.map(function(sp){return {space:sp,style:lib.n,accuracy:0.65,lock:"無",count:1,tone:tone[0],img:SPACE_IMG[sp]+"_3d",fx:(STYLE_FX[sty]||"")+" "+tone[1],
+      prompt:lib.n+"風格"+sp+"，"+kw.slice(0,3).join("、")+"，"+tone[0]+"自然光，"+(who||"")+"使用，攝影級室內渲染"};}),
+    by:"你的風格概念・由邱大師的數位學生整理（Demo 示意渲染）"};
+  DB.report=r;dbSet({report:r});return r;};
+window.__regen=function(){var r=DB.report||dbGet().report,m=(dbShared().member)||null,n=(r&&r.renders||[]).length||3,u=(r&&r.gen)||n;
+  if(m){var Q=10;if(u+n>Q){var need=u+n-Q;if((m.points||0)<need){toast("本期免費 10 張已用完，點數也不夠了。可以到會員中心購買點數（示範）。");return;}
+    m.points-=need;var d=dbShared();d.member=m;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}toast("本期免費張數已用完，這次使用 "+need+" 點。");}}
+  var nr=window.__demoReport(((r&&r.round)||0)+1);nr.gen=u+n;dbSet({report:nr});window.__report();if(window.renderWho)window.renderWho();};
+function renderFig(x,i,fresh){var src=x.img||(SPACE_IMG[x.space]?SPACE_IMG[x.space]+"_3d":["living","dining","bed"][i%3]+"_3d");
+  return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw'+(fresh?' gen':'')+'" style="--d:'+(i*900+1400)+'ms"><img src="img/'+src+'.jpg" alt="'+esc(x.space)+' 示意渲染圖" style="--f:'+esc(x.fx||"none")+';filter:'+esc(x.fx||"none")+'"><span class="rchip">'+esc(x.space)+'・'+esc(x.style)+(x.tone?'・'+esc(x.tone):'')+'</span><div class="rgen"><b>AI 渲染中…</b><i></i><small>'+esc(x.space)+'・'+esc(x.style)+'</small></div></div>'
+   +'<figcaption style="font-size:13px;line-height:1.7;color:#4A4540"><b style="color:#1F1D1A">提示詞</b>　'+esc(x.prompt)+'<br><span style="color:#6B655C">精準度 '+(Number(x.accuracy)||0.65).toFixed(2)+'・材質鎖定 '+esc(x.lock||"無")+'</span></figcaption></figure>';}
 /* ---------- 第一階段：設計師推送的平面方案與定案 ---------- */
 var H2='<h2 style="margin:0;font-family:\'Noto Serif TC\',serif;font-size:26px">';
 var btnP='min-height:48px;padding:0 22px;border-radius:10px;border:none;background:#C4521F;color:#fff;font:inherit;font-weight:700;cursor:pointer';

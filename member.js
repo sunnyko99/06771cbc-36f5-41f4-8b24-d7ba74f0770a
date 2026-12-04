@@ -21,7 +21,7 @@ function maskPhone(p){p=String(p||"");return p.length===10?p.slice(0,4)+"-***-"+
 function mem(){var m=dbShared().member;if(!m)return null;
   if(m.points==null)m.points=3;if(!m.plan)m.plan="free";if(!m.ck)m.ck={streak:0,last:""};if(!m.read)m.read=[];if(!m.pays)m.pays=[];return m;}
 function saveMem(m){var d=dbShared();d.member=m;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}}
-function used(){var r=dbGet().report;return Math.min(QUOTA,(r&&r.renders&&r.renders.length)||0);}
+function used(){var r=dbGet().report;return Math.min(QUOTA,(r&&(r.gen||(r.renders&&r.renders.length)))||0);}
 function streak(m){var t=ymd(Date.now()),y=ymd(Date.now()-864e5);return (m.ck.last===t||m.ck.last===y)?m.ck.streak:0;}
 function signedToday(m){return m.ck.last===ymd(Date.now());}
 

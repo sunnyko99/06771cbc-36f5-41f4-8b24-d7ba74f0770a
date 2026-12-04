@@ -118,6 +118,16 @@ button:hover{filter:brightness(0.96)}
 .lnk:hover{color:#9E3F15}
 .rsq{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:10px;background:#FBEDE5;font-size:13px;line-height:1.6;color:#9E3F15}
 .rsq div{display:flex;gap:8px}.rsq button{min-height:34px;padding:0 12px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;border:1px solid #CFC7BA;background:#fff;color:#1F1D1A}.rsq .y{border:none;background:#C4521F;color:#fff;font-weight:700}
+.rimgw{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#ECE6DC}
+.rimgw img{width:100%;height:100%;object-fit:cover;display:block}
+.rchip{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(31,29,26,.72);color:#fff;font-size:12px}
+.rgen{position:absolute;inset:0;display:none;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#ECE6DC 0 14px,#E4DDD1 14px 28px);color:#4A4540;font-size:14px}
+.rgen i{width:60%;height:6px;border-radius:999px;background:#E4DED4;overflow:hidden;position:relative}
+.rgen i::after{content:"";position:absolute;inset:0;width:0;background:#C4521F;border-radius:999px;animation:rbar var(--d) ease-out forwards}
+.rimgw.gen .rgen{display:flex;animation:rhide .4s ease var(--d) forwards}
+.rimgw.gen img{animation:rshow .6s ease var(--d) both}
+@keyframes rbar{to{width:100%}}@keyframes rhide{to{opacity:0;visibility:hidden}}@keyframes rshow{from{filter:blur(14px)}to{filter:var(--f,none)}}
+@media (prefers-reduced-motion:reduce){.rimgw.gen .rgen{display:none}.rimgw.gen img{animation:none}}
 .mask{position:fixed;inset:0;background:rgba(31,29,26,.45);display:none;align-items:center;justify-content:center;z-index:98;font-family:'Noto Sans TC',sans-serif}.mask.on{display:flex}
 @media print{header,button,#toast{display:none!important}}
 
@@ -484,7 +494,7 @@ function answer(arr){var q=Q[qi];A[q.key]=arr;$("chips").innerHTML="";meSay(esc(
  if(tip){typing(function(){aiSay('<b>大師提醒</b><br>'+esc(tip),"tip");setTimeout(ask,300);});}else ask();}
 function finish(){qi=Q.length;saveAll();renderStages();renderProfile();typing(function(){aiSay("謝謝你的分享。我幫你整理成一句裝修的中心思想："+'<b>'+esc(idea())+'</b>'+"。之後每個選擇，都可以回來對照這句話。");
  if(window.__ai&&!DB.report){aiSay("我正在依你的回答整理風格概念報告，大約需要十幾秒…");window.__genReport().then(function(r){aiSay("報告整理好了，你的中心思想是 <b>"+esc(r.idea||idea())+"</b>。要看看嗎？");done();},function(){aiSay("報告整理時遇到一點問題，先給你示範版，之後可以在報告頁重新生成。");done();});}
- else{aiSay(DB.report?"你的風格概念報告已經準備好了，要看看嗎？":"我已經依你的回答整理出風格概念與美學渲染圖，要看看嗎？");done();}});
+ else{var had=!!DB.report;if(!had)window.__demoReport(0);aiSay(had?"你的風格概念報告已經準備好了，要看看嗎？":"我已經依你的回答整理出風格概念，也幫你生成了 3 張美學渲染圖，要看看嗎？");done();}});
  function done(){var c=$("chips");c.innerHTML="";var b=document.createElement("button");b.className="chip go";b.textContent="查看我的風格概念報告";b.onclick=function(){qi=Q.length+1;saveAll();renderStages();location.hash="#result";};c.appendChild(b);var e=document.createElement("button");e.className="chip";e.textContent="我想修改答案";e.onclick=restart;c.appendChild(e);}}
 function freeText(){var v=$("msg").value.trim();if(!v)return;$("msg").value="";if(qi>=Q.length){meSay(esc(v));typing(function(){aiSay("收到，我會把這點加進報告的備註裡。");});return;}answer([v]);}
 function restart(){A={};qi=0;QA=[];DB.report=null;dbSet({report:null});$("chat").innerHTML="";ask();}
@@ -499,7 +509,7 @@ $("upFile").onchange=function(){var fs=[].slice.call(this.files);if(!fs.length)r
 document.addEventListener("click",function(e){var b=e.target.closest("[data-toast],[data-act]");if(!b)return;var t=b.getAttribute("data-toast");if(t){toast(t);return;}var a=b.getAttribute("data-act");
  if(a==="print")window.print();
  else if(a==="share"){var u=location.href;if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast("連結已複製，可以貼給家人。");},function(){toast("示範版：正式版會產生可分享的報告連結。");});else toast("示範版：正式版會產生可分享的報告連結。");}
- else if(a==="regen"){if(window.__ai){toast("邱大師 AI 正在換一種氛圍…");window.__genReport("這次換一種不同的氛圍與配色，但保留同樣的中心思想。").then(function(){window.__report();toast("已產生新的氛圍。");},function(){toast("AI 暫時無法回應，請稍後再試。");});}else{var n=["溫潤日光・好收的家","木質留白・安靜的家","自然光感・好住的家"];var h=$("rTitle");var i=(n.indexOf(h.textContent)+1)%n.length;h.textContent=n[i];toast("已換一種氛圍（示範）。正式版會重新生成渲染圖。");}}
+ else if(a==="regen"){if(window.__ai){toast("邱大師 AI 正在換一種氛圍…");window.__genReport("這次換一種不同的氛圍與配色，但保留同樣的中心思想。").then(function(){window.__report();toast("已產生新的氛圍。");},function(){toast("AI 暫時無法回應，請稍後再試。");});}else{window.__regen();toast("正在換一種氛圍重新生成（Demo）…");}}
  else if(a==="book")$("modal").classList.add("on");});
 $("mClose").onclick=function(){$("modal").classList.remove("on");};
 $("modal").onclick=function(e){if(e.target===this)this.classList.remove("on");};
