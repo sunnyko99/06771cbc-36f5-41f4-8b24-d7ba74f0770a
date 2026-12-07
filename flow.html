@@ -262,10 +262,49 @@ figcaption b{color:var(--ink)}
 <figure>
   <h2>4. 金流走法：付費一次會經過哪些地方 <span class="tag t-prop">待討論</span></h2>
   <p class="sub">錢從使用者付出去，到網站開通權限，中間經過金流商與後端驗證。</p>
+  <style>
+  .opts h3{font-size:16px;margin:0 0 4px}
+  .opts>p{font-size:14px;color:var(--ink2);margin:0 0 14px}
+  .og{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:28px}
+  .oc{border:1.5px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .oc .k{font-size:12px;color:var(--ink3)}
+  .oc b{font-size:16px}
+  .oc p{margin:0;font-size:13.5px;color:var(--ink2)}
+  .oc dl{margin:0;font-size:13.5px;display:grid;gap:6px}
+  .oc dt{font-size:12px;color:var(--ink3)}
+  .oc dd{margin:0}
+  .oc .pick{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink3)}
+  </style>
+  <div class="opts">
+    <h3>方案選項：請老闆選一個</h3>
+    <p>四種收費方式都能接到下面的金流流程，差別在怎麼收錢、收入能不能對上 AI 成本。價格另外再訂。</p>
+    <div class="og">
+      <div class="oc"><span class="k">選項 A</span><b>月費</b>
+        <p>每月固定費用，期間內可看彩色渲染，每月設張數上限。</p>
+        <dl><dt>好處</dt><dd>收入穩定，屋主好懂。</dd>
+        <dt>風險</dt><dd>屋主裝修只用幾週，用完就退訂；用量大的人成本可能超過月費。</dd></dl>
+        <span class="pick">□ 選這個</span></div>
+      <div class="oc"><span class="k">選項 B</span><b>年費</b>
+        <p>一次付一年，價格比月費便宜。</p>
+        <dl><dt>好處</dt><dd>一次收到較多現金。</dd>
+        <dt>風險</dt><dd>屋主多半用不到一年，購買意願低；中途退費容易有爭議。</dd></dl>
+        <span class="pick">□ 選這個</span></div>
+      <div class="oc"><span class="k">選項 C</span><b>點數包</b>
+        <p>買一包點數，按動作扣點，例如彩色渲染一張、修改一次各扣不同點數。</p>
+        <dl><dt>好處</dt><dd>收入對得上 AI 成本，也符合裝修是一次性需求。</dd>
+        <dt>風險</dt><dd>要訂每個動作的點數；預付點數的期限與退費規定要先找會計師或法務確認。</dd></dl>
+        <span class="pick">□ 選這個</span></div>
+      <div class="oc"><span class="k">選項 D</span><b>月費＋點數包</b>
+        <p>月費含固定點數，用完可以再買點數包。</p>
+        <dl><dt>好處</dt><dd>同時有穩定收入，又能控制重度使用的成本。</dd>
+        <dt>風險</dt><dd>規則最複雜，畫面上要解釋清楚，否則屋主容易搞混。</dd></dl>
+        <span class="pick">□ 選這個</span></div>
+    </div>
+  </div>
   <div class="lane"><div>主流程</div><div>例外路線</div></div>
   <div class="flow pflow">
     <div class="row">
-      <div class="box u"><span class="tag t-prop">待討論</span><b>① 選擇方案</b><span>月費／年費／點數包</span></div>
+      <div class="box u"><span class="tag t-prop">待討論</span><b>① 選擇方案</b><span>依老闆選定的方案（見上方 A～D）</span></div>
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
