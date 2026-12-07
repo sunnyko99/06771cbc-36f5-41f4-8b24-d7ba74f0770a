@@ -109,8 +109,8 @@ figcaption b{color:var(--ink)}
 </style>
 <figure>
   <h2>1. 整體架構：誰跟誰連線</h2>
-  <p class="sub">屋主和設計師各用一個前端，都連到同一個後台；後台再串接登入、AI、金流與發票四個外部服務。</p>
-  <svg class="arch" viewBox="0 0 920 372" width="100%" role="img" aria-label="杰初系統架構：屋主透過屋主前台、設計師透過設計師工作台連到後台與資料庫；後台串接 LINE 與 Google 登入、AI 對話與渲染服務、金流商、電子發票。">
+  <p class="sub">屋主、外部設計師、杰初業務各用一個前端（屋主前台、設計師工作台、業務後台），都連到同一個後端；後端再串接登入、AI、金流與發票四個外部服務。</p>
+  <svg class="arch" viewBox="0 0 920 440" width="100%" role="img" aria-label="杰初系統架構：屋主透過屋主前台、外部設計師透過設計師工作台、杰初業務透過業務後台，都連到後端與資料庫；後端串接 LINE 與 Google 登入、AI 對話與渲染服務、金流商、電子發票。">
     <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink3)"/></marker></defs>
     <text class="gl" x="20" y="20">使用者</text>
     <text class="gl" x="210" y="20">前端</text>
@@ -134,9 +134,20 @@ figcaption b{color:var(--ink)}
     <text class="st" x="290" y="314" text-anchor="middle">接收屋主案件、依 TK 流程</text>
 
     <rect class="r-s" x="420" y="140" width="190" height="96" rx="9"/>
-    <text class="tt" x="515" y="172" text-anchor="middle">後台</text>
+    <text class="tt" x="515" y="172" text-anchor="middle">後端</text>
     <text class="st" x="515" y="194" text-anchor="middle">會員、訂單、付費權限</text>
     <text class="st" x="515" y="214" text-anchor="middle">＋ 資料庫</text>
+
+    <rect class="r-u" x="20" y="366" width="150" height="60" rx="9"/>
+    <text class="tt" x="95" y="392" text-anchor="middle">杰初業務</text>
+    <text class="st" x="95" y="412" text-anchor="middle">內部人員</text>
+
+    <rect class="r-s" x="210" y="366" width="160" height="60" rx="9"/>
+    <text class="tt" x="290" y="392" text-anchor="middle">業務後台</text>
+    <text class="st" x="290" y="412" text-anchor="middle">會員名單、預約跟進</text>
+
+    <line class="ln" x1="170" y1="396" x2="208" y2="396" marker-end="url(#ah)"/>
+    <path class="ln" d="M372,396 C405,396 405,226 418,226" marker-end="url(#ah)" marker-start="url(#ah)"/>
 
     <rect class="r-x" x="690" y="34" width="210" height="58" rx="9"/>
     <text class="tt" x="795" y="59" text-anchor="middle">LINE / Google 登入</text>
@@ -157,16 +168,16 @@ figcaption b{color:var(--ink)}
     <line class="ln" x1="170" y1="80" x2="208" y2="80" marker-end="url(#ah)"/>
     <line class="ln" x1="170" y1="298" x2="208" y2="298" marker-end="url(#ah)"/>
     <path class="ln" d="M372,80 C400,80 400,165 418,165" marker-end="url(#ah)" marker-start="url(#ah)"/>
-    <path class="ln" d="M372,298 C400,298 400,212 418,212" marker-end="url(#ah)" marker-start="url(#ah)"/>
+    <path class="ln" d="M372,298 C400,298 400,206 418,206" marker-end="url(#ah)" marker-start="url(#ah)"/>
     <path class="ln" d="M610,178 C650,178 650,63 688,63" marker-end="url(#ah)"/>
     <path class="ln" d="M610,186 C650,186 650,143 688,143" marker-end="url(#ah)"/>
     <path class="ln" d="M610,206 C650,206 650,223 688,223" marker-end="url(#ah)" marker-start="url(#ah)"/>
     <path class="ln" d="M610,214 C650,214 650,303 688,303" marker-end="url(#ah)"/>
   </svg>
   <figcaption>
-    <b>重點：</b>屋主在前台聊完、看完線稿後，案子存進後台，再出現在外部合作設計師的工作台上，所以兩個前端和後台之間都是雙向的。
-    前台只負責畫面，「誰能看彩色渲染」一律由後台的付費權限決定。
-    金流商和後台是雙向連線：後台送出訂單，金流商再用 Webhook 回報結果，這是開通權限的唯一依據（見第 4 張圖）。
+    <b>重點：</b>屋主在前台聊完、看完線稿後，案子存進後端，再出現在外部合作設計師的工作台上，所以前端和後端之間都是雙向的。業務後台是給杰初業務看會員、跟進預約的管理畫面，和後端不是同一個東西。
+    前台只負責畫面，「誰能看彩色渲染」一律由後端的付費權限決定。
+    金流商和後端是雙向連線：後端送出訂單，金流商再用 Webhook 回報結果，這是開通權限的唯一依據（見第 4 張圖）。
     工程承包屬於<span class="tag t-p2">第二階段</span>，這張圖還沒畫進去。
   </figcaption>
 </figure>
@@ -249,7 +260,7 @@ figcaption b{color:var(--ink)}
 </style>
 <figure>
   <h2>4. 金流走法：付費一次會經過哪些地方 <span class="tag t-prop">待討論</span></h2>
-  <p class="sub">錢從使用者付出去，到網站開通權限，中間經過金流商與後台驗證。</p>
+  <p class="sub">錢從使用者付出去，到網站開通權限，中間經過金流商與後端驗證。</p>
   <div class="lane"><div>主流程</div><div>例外路線</div></div>
   <div class="flow pflow">
     <div class="row">
@@ -257,7 +268,7 @@ figcaption b{color:var(--ink)}
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
-      <div class="box s"><b>② 建立訂單</b><span>後台產生訂單編號，狀態「待付款」</span></div>
+      <div class="box s"><b>② 建立訂單</b><span>後端產生訂單編號，狀態「待付款」</span></div>
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
@@ -265,7 +276,7 @@ figcaption b{color:var(--ink)}
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
-      <div class="box p"><b>④ 金流商回傳付款結果</b><span>用 Webhook 直接通知後台</span></div>
+      <div class="box p"><b>④ 金流商回傳付款結果</b><span>用 Webhook 直接通知後端</span></div>
       <div class="link"></div>
       <div class="box badb"><b>付款失敗／逾時</b><span>訂單失效，使用者留在免費版，可重新付款</span></div>
     </div>
@@ -279,7 +290,7 @@ figcaption b{color:var(--ink)}
     </div>
   </div>
   <div class="warn">
-    <b>一定要照做：</b>付費權限只能在第 ④⑤ 步，由金流商的 Webhook 通知、後台驗證過後才開通。
+    <b>一定要照做：</b>付費權限只能在第 ④⑤ 步，由金流商的 Webhook 通知、後端驗證過後才開通。
     不要用「付完款跳回網站」當成付款成功，這個跳轉可以被偽造，也可能因為斷線根本沒回來。
   </div>
   <figcaption>
