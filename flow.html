@@ -52,7 +52,7 @@ h2{font-size:20px;margin:0 0 4px;font-weight:700}
 <p class="lede">
   網站分三種身分：<b>訪客、免費會員、付費會員</b>。
   免費會員用 AI 對話和黑白線稿吸引留下，想看彩色渲染才需要付費。
-  下面先畫整體架構，再畫使用者從進站到付費的路線、三種身分各看得到什麼，最後拆開付款時金流怎麼跑。
+  下面先列三種身分各看得到什麼，再畫整體架構、使用者從進站到付費的路線，最後拆開付款時金流怎麼跑。
 </p>
 <div class="legend">
   <div class="lg"><h3>方塊顏色：誰在做這一步</h3>
@@ -96,6 +96,33 @@ figcaption b{color:var(--ink)}
 }
 </style>
 <style>
+.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
+.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{font-size:13px;color:var(--ink3);font-weight:500}
+.cmp thead th.paid{color:var(--payL)}
+.y{color:var(--okL);font-weight:600}.n{color:var(--ink3)}
+.cmp .tag{margin-left:6px}
+</style>
+<figure>
+  <h2>1. 三種身分各看得到什麼</h2>
+  <p class="sub">同樣的功能，在不同身分下開放到哪裡。</p>
+  <div class="scroll" style="overflow-x:auto">
+  <table class="cmp">
+    <thead><tr><th>功能</th><th>訪客</th><th>免費會員</th><th class="paid">付費會員</th></tr></thead>
+    <tbody>
+      <tr><td>首頁、風格介紹、案例</td><td class="y">可以</td><td class="y">可以</td><td class="y">可以</td></tr>
+      <tr><td>與 AI 大師對話</td><td class="n">要先註冊</td><td class="y">可以</td><td class="y">可以</td></tr>
+      <tr><td>依風格的黑白線稿</td><td class="n">不行</td><td class="y">可以</td><td class="y">可以</td></tr>
+      <tr><td>AI 彩色實景渲染</td><td class="n">不行</td><td class="n">要付費</td><td class="y">可以</td></tr>
+      <tr><td>修改次數、高解析下載</td><td class="n">不行</td><td class="n">不行</td><td class="y">可以</td></tr>
+      <tr><td>工程承包<span class="tag t-p2">第二階段</span></td><td class="n">—</td><td class="n">—</td><td class="n">待訪談</td></tr>
+    </tbody>
+  </table>
+  </div>
+</figure>
+
+<style>
 .arch text{font-family:"IBM Plex Sans","Noto Sans TC",sans-serif}
 .arch .tt{font-size:15px;font-weight:600;fill:var(--ink)}
 .arch .st{font-size:12.5px;fill:var(--ink2)}
@@ -108,7 +135,7 @@ figcaption b{color:var(--ink)}
 .arch .gl{font-size:12px;fill:var(--ink3)}
 </style>
 <figure>
-  <h2>1. 整體架構：誰跟誰連線</h2>
+  <h2>2. 整體架構：誰跟誰連線</h2>
   <p class="sub">屋主、外部設計師、杰初業務各用一個前端（屋主前台、設計師工作台、業務後台），都連到同一個後端；後端再串接登入、AI、金流與發票四個外部服務。</p>
   <svg class="arch" viewBox="0 0 920 440" width="100%" role="img" aria-label="杰初系統架構：屋主透過屋主前台、外部設計師透過設計師工作台、杰初業務透過業務後台，都連到後端與資料庫；後端串接 LINE 與 Google 登入、AI 對話與渲染服務、金流商、電子發票。">
     <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink3)"/></marker></defs>
@@ -183,7 +210,7 @@ figcaption b{color:var(--ink)}
 </figure>
 
 <figure>
-  <h2>2. 使用者路線：從訪客到付費會員</h2>
+  <h2>3. 使用者路線：從訪客到付費會員</h2>
   <p class="sub">左邊是使用者走到哪一步，右邊是那一步看得到的內容。兩個註冊／付費時機用粗字標出。</p>
   <div class="lane"><div>步驟</div><div>看得到什麼</div></div>
   <div class="flow">
@@ -224,32 +251,6 @@ figcaption b{color:var(--ink)}
   </figcaption>
 </figure>
 
-<style>
-.cmp{width:100%;border-collapse:collapse;font-size:14.5px}
-.cmp th,.cmp td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
-.cmp th:first-child,.cmp td:first-child{text-align:left}
-.cmp thead th{font-size:13px;color:var(--ink3);font-weight:500}
-.cmp thead th.paid{color:var(--payL)}
-.y{color:var(--okL);font-weight:600}.n{color:var(--ink3)}
-.cmp .tag{margin-left:6px}
-</style>
-<figure>
-  <h2>3. 三種身分各看得到什麼</h2>
-  <p class="sub">同樣的功能，在不同身分下開放到哪裡。</p>
-  <div class="scroll" style="overflow-x:auto">
-  <table class="cmp">
-    <thead><tr><th>功能</th><th>訪客</th><th>免費會員</th><th class="paid">付費會員</th></tr></thead>
-    <tbody>
-      <tr><td>首頁、風格介紹、案例</td><td class="y">可以</td><td class="y">可以</td><td class="y">可以</td></tr>
-      <tr><td>與 AI 大師對話</td><td class="n">要先註冊</td><td class="y">可以</td><td class="y">可以</td></tr>
-      <tr><td>依風格的黑白線稿</td><td class="n">不行</td><td class="y">可以</td><td class="y">可以</td></tr>
-      <tr><td>AI 彩色實景渲染</td><td class="n">不行</td><td class="n">要付費</td><td class="y">可以</td></tr>
-      <tr><td>修改次數、高解析下載</td><td class="n">不行</td><td class="n">不行</td><td class="y">可以</td></tr>
-      <tr><td>工程承包<span class="tag t-p2">第二階段</span></td><td class="n">—</td><td class="n">—</td><td class="n">待訪談</td></tr>
-    </tbody>
-  </table>
-  </div>
-</figure>
 
 <style>
 .pflow .row{grid-template-columns:minmax(0,1fr) 28px minmax(0,.8fr)}
