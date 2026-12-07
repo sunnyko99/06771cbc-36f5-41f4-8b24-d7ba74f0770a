@@ -61,12 +61,6 @@ h2{font-size:20px;margin:0 0 4px;font-weight:700}
       <li><span class="sw" style="background:var(--site);border-color:var(--siteL)"></span>杰初網站</li>
       <li><span class="sw" style="background:var(--pay);border-color:var(--payL)"></span>金流商</li>
     </ul></div>
-  <div class="lg"><h3>標籤：目前的決定狀態</h3>
-    <ul>
-      <li><span class="tag t-done">已定案</span></li>
-      <li><span class="tag t-prop">提案待確認</span></li>
-      <li><span class="tag t-p2">第二階段</span></li>
-    </ul></div>
 </div>
 
 <style>
@@ -188,24 +182,24 @@ figcaption b{color:var(--ink)}
       <div class="box see"><small>看得到</small>首頁、風格介紹、案例作品</div>
     </div>
     <div class="row">
-      <div class="box s"><span class="tag t-done">已定案</span><b>時機一：註冊</b><span>按「開始與 AI 大師對話」→ LINE / Google 登入</span></div>
+      <div class="box s"><b>時機一：註冊</b><span>按「開始與 AI 大師對話」→ LINE / Google 登入</span></div>
       <div class="link"></div>
       <div class="box see"><small>規則</small>先註冊才能開始對話，按鈕文字維持「開始」</div>
     </div>
     <div class="row">
-      <div class="box okb"><span class="tag t-done">已定案</span><b>免費會員</b><span>用來吸引用戶留下</span></div>
+      <div class="box okb"><b>免費會員</b><span>用來吸引用戶留下</span></div>
       <div class="link"></div>
       <div class="box see"><small>看得到</small>AI 對話、依風格預設的黑白線稿（例如選日式就看日式線稿）</div>
     </div>
     <div class="row">
-      <div class="box s"><span class="tag t-prop">提案待確認</span><b>時機二：付費牆</b><span>點線稿上的「看彩色版」時跳出方案</span></div>
+      <div class="box s"><b>時機二：付費牆</b><span>點線稿上的「看彩色版」時跳出方案</span></div>
       <div class="link"></div>
       <div class="box see"><small>規則</small>彩色 AI 渲染只開放付費會員</div>
     </div>
     <div class="row">
-      <div class="box p"><span class="tag t-done">已定案</span><b>付費會員</b><span>付款成功後自動開通</span></div>
+      <div class="box p"><b>付費會員</b><span>付款成功後自動開通</span></div>
       <div class="link"></div>
-      <div class="box see"><small>看得到</small>AI 彩色實景渲染；修改次數、高解析下載 <span class="tag t-prop">提案待確認</span></div>
+      <div class="box see"><small>看得到</small>AI 彩色實景渲染；修改次數、高解析下載</div>
     </div>
     <div class="row">
       <div class="box u" style="border-style:dashed"><span class="tag t-p2">第二階段</span><b>成交後：工程承包</b><span>統包或分工種派工，待再訪談</span></div>
@@ -239,7 +233,7 @@ figcaption b{color:var(--ink)}
       <tr><td>與 AI 大師對話</td><td class="n">要先註冊</td><td class="y">可以</td><td class="y">可以</td></tr>
       <tr><td>依風格的黑白線稿</td><td class="n">不行</td><td class="y">可以</td><td class="y">可以</td></tr>
       <tr><td>AI 彩色實景渲染</td><td class="n">不行</td><td class="n">要付費</td><td class="y">可以</td></tr>
-      <tr><td>修改次數、高解析下載<span class="tag t-prop">提案</span></td><td class="n">不行</td><td class="n">不行</td><td class="y">可以</td></tr>
+      <tr><td>修改次數、高解析下載</td><td class="n">不行</td><td class="n">不行</td><td class="y">可以</td></tr>
       <tr><td>工程承包<span class="tag t-p2">第二階段</span></td><td class="n">—</td><td class="n">—</td><td class="n">待訪談</td></tr>
     </tbody>
   </table>
@@ -259,7 +253,7 @@ figcaption b{color:var(--ink)}
   <div class="lane"><div>主流程</div><div>例外路線</div></div>
   <div class="flow pflow">
     <div class="row">
-      <div class="box u"><span class="tag t-prop">提案待確認</span><b>① 選擇方案</b><span>月費／年費／單次加購</span></div>
+      <div class="box u"><b>① 選擇方案</b><span>月費／年費／單次加購</span></div>
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
@@ -267,7 +261,7 @@ figcaption b{color:var(--ink)}
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
-      <div class="box p"><span class="tag t-prop">提案待確認</span><b>③ 導到金流商付款頁</b><span>綠界／藍新／LINE Pay；信用卡、ATM 等</span></div>
+      <div class="box p"><b>③ 導到金流商付款頁</b><span>綠界／藍新／LINE Pay；信用卡、ATM 等</span></div>
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
@@ -288,13 +282,9 @@ figcaption b{color:var(--ink)}
     <b>一定要照做：</b>付費權限只能在第 ④⑤ 步，由金流商的 Webhook 通知、後台驗證過後才開通。
     不要用「付完款跳回網站」當成付款成功，這個跳轉可以被偽造，也可能因為斷線根本沒回來。
   </div>
-  <figcaption>
-    <b>還沒決定的：</b>方案種類與價格、要串哪一家金流商、是否要支援自動續訂。
-    這三項定下來後，第 ① ③ 步的內容和串接方式才會確定。
-  </figcaption>
 </figure>
 
-<footer style="font-size:13px;color:var(--ink3)">依目前已定案的規則整理（2026 年 12 月）；標「提案待確認」的項目是建議，尚未拍板。</footer>
+<footer style="font-size:13px;color:var(--ink3)">依目前已定案的流程整理（2026 年 12 月）。</footer>
 </div>
 </body>
 </html>
