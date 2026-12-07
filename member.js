@@ -82,6 +82,8 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")document.que
 var NAV=[["","首頁"],["account","個人帳號設置"],["login","登入方式"],["plan","我的方案"],["pay","付款紀錄"],["invoice","發票／載具設定"],["notice","通知"]];
 var ICON={"":'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',notice:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/>'};
 window.__member=function(){var box=$("mBody"),nav=$("mNav");if(!box)return;var m=mem();if(!m||!isMember()){box.innerHTML="";return;}
+  /* 付費會員且已有報告：右上按鈕直接開報告，不用再回對話多按一步 */
+  var go=$("mGo"),d=dbGet(),hasRep=!!(d.report||(d.front&&d.front.done));if(go){var toRep=m.plan&&m.plan!=="free"&&hasRep;go.textContent=toRep?"查看我的風格概念報告":"繼續與 AI 大師對話";go.setAttribute("href",toRep?"#result":"#consult");}
   var sub=(location.hash.split("-")[1]||""),n=unread();
   nav.innerHTML='<a href="#member" class="'+(sub===""?"on":"")+'"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'+ICON[""]+'</svg>首頁</a>'
    +'<span class="grp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5a6.5 6.5 0 0 1 11 0"/></svg>個人中心</span>'
