@@ -248,12 +248,12 @@ figcaption b{color:var(--ink)}
 .warn b{color:var(--badL)}
 </style>
 <figure>
-  <h2>4. 金流走法：付費一次會經過哪些地方</h2>
+  <h2>4. 金流走法：付費一次會經過哪些地方 <span class="tag t-prop">待討論</span></h2>
   <p class="sub">錢從使用者付出去，到網站開通權限，中間經過金流商與後台驗證。</p>
   <div class="lane"><div>主流程</div><div>例外路線</div></div>
   <div class="flow pflow">
     <div class="row">
-      <div class="box u"><b>① 選擇方案</b><span>月費／年費／單次加購</span></div>
+      <div class="box u"><span class="tag t-prop">待討論</span><b>① 選擇方案</b><span>月費／年費／單次加購</span></div>
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
@@ -261,7 +261,7 @@ figcaption b{color:var(--ink)}
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
-      <div class="box p"><b>③ 導到金流商付款頁</b><span>綠界／藍新／LINE Pay；信用卡、ATM 等</span></div>
+      <div class="box p"><span class="tag t-prop">待討論</span><b>③ 導到金流商付款頁</b><span>綠界／藍新／LINE Pay；信用卡、ATM 等</span></div>
       <div class="link blank"></div><div class="blank"></div>
     </div>
     <div class="row">
@@ -282,9 +282,13 @@ figcaption b{color:var(--ink)}
     <b>一定要照做：</b>付費權限只能在第 ④⑤ 步，由金流商的 Webhook 通知、後台驗證過後才開通。
     不要用「付完款跳回網站」當成付款成功，這個跳轉可以被偽造，也可能因為斷線根本沒回來。
   </div>
+  <figcaption>
+    <b>待討論：</b>方案種類與價格、要串哪一家金流商、是否要支援自動續訂。
+    這三項定下來後，第 ① ③ 步的內容和串接方式才會確定。
+  </figcaption>
 </figure>
 
-<footer style="font-size:13px;color:var(--ink3)">依目前已定案的流程整理（2026 年 12 月）。</footer>
+<footer style="font-size:13px;color:var(--ink3)">依目前已定案的流程整理（2026 年 12 月）；金流走法仍待討論。</footer>
 </div>
 </body>
 </html>
