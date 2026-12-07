@@ -276,7 +276,7 @@ button:hover{filter:brightness(0.96)}
     <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; padding: 36px 40px; border-radius: 20px; background: #1F1D1A; color: #F7F4EF">
       <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 420px">
         <span style="font-family: 'Noto Serif TC', serif; font-size: 26px; font-weight: 700">先把方向想清楚，再開始花錢。</span>
-        <span style="font-size: 15px; color: #CFC7BA">第一階段完全免費。註冊會員後，對話紀錄會自動保存，隨時回來接著聊。</span>
+        <span style="font-size: 15px; color: #CFC7BA">第一階段完全免費。用 LINE 或 Google 註冊會員就能開始，對話紀錄會自動保存，隨時回來接著聊。</span>
       </div>
       <a href="#consult" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 10px; background: #E8743F; color: #1F1D1A; font-size: 17px; font-weight: 700; text-decoration: none">免費開始</a>
     </div>
@@ -466,7 +466,7 @@ button:hover{filter:brightness(0.96)}
 <button type="button" class="sso line" data-sso="line"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3z"/><path fill="#06C755" d="M6.6 13.4h2v-.9H7.6V9h-.9v4.4zm2.6 0h.9V9h-.9v4.4zm1.8 0h.9v-2.7l1.9 2.7h.8V9h-.9v2.7L11.8 9H11v4.4zm4.4 0h2.1v-.9h-1.2v-.9h1.2v-.9h-1.2v-.8h1.2V9h-2.1v4.4z"/></svg>使用 LINE 繼續</button>
 <button type="button" class="sso google" data-sso="google"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>使用 Google 繼續</button>
 <p class="fine">杰初只會取得你的名稱、大頭貼（Google 另含 Email），不會用你的帳號發文。</p>
-<div class="acts"><button type="button" class="btn-ghost" data-auth="close">先不要</button></div>
+<div class="acts"><button type="button" class="btn-ghost" data-auth="close">先逛逛</button></div>
 </section>
 <section data-step="oauth" hidden>
 <div class="op-h" id="opHead"></div>
@@ -500,8 +500,9 @@ function route(){
   var base=h.split("-")[0];
   if(base==="studio"){location.href="studio.html";return;}
   if(["home","consult","result","member"].indexOf(base)<0) base="home";
-  if(base==="result"&&!isMember()){history.replaceState(null,"","#consult");base=h="consult";openReg("#result");}
-  if(base==="member"&&!isMember()){history.replaceState(null,"","#home");base=h="home";openLogin("#member");}
+  /* 進入 AI 設計引導前就要註冊／登入；註冊完成後直接回到對話 */
+  if((base==="consult"||base==="result")&&!isMember()){var nx="#"+base;history.replaceState(null,"","#home");base=h="home";setTimeout(function(){openReg(nx);},0);}
+  if(base==="member"&&!isMember()){history.replaceState(null,"","#home");base=h="home";setTimeout(function(){openLogin("#member");},0);}
   if(base==="member"&&window.__member)window.__member();
   if(base==="result"&&window.__report)window.__report();
   document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+base);});
@@ -579,8 +580,8 @@ var SSO={line:{n:"LINE",c:"#06C755",scope:"名稱與大頭貼"},google:{n:"Googl
 function authStep(s){document.querySelectorAll("#authModal [data-step]").forEach(function(x){x.hidden=x.getAttribute("data-step")!==s;});
   var f=document.querySelector('#authModal [data-step="'+s+'"] input:not([type=checkbox]),#authModal [data-step="'+s+'"] button');setTimeout(function(){if(f&&!f.closest("[hidden]"))f.focus();},50);}
 function openAuth(mode,next){regNext=next||regNext||null;AUTH.mode=mode;
-  $("authTitle").textContent=mode==="reg"?"註冊會員，查看你的風格概念報告":"登入／註冊";
-  $("authSub").textContent=mode==="reg"?"用 LINE 或 Google 帳號一鍵註冊。註冊後，我們才會開始保存你的對話與需求，報告也會留著；註冊前的對話只暫存在這個分頁。":"用 LINE 或 Google 帳號就能登入，接著上次的對話與報告。第一次使用會自動建立會員，不用記密碼。";
+  $("authTitle").textContent=mode==="reg"?"先註冊會員，再開始 AI 設計引導":"登入／註冊";
+  $("authSub").textContent=mode==="reg"?"用 LINE 或 Google 帳號一鍵註冊，免費、不用記密碼。註冊後邱大師 AI 才會開始引導你，對話與需求會自動保存，隨時回來接著聊；已經是會員的話，選同一種帳號就會直接登入。":"用 LINE 或 Google 帳號就能登入，接著上次的對話與報告。第一次使用會自動建立會員，不用記密碼。";
   $("authModal").classList.add("on");authStep("pick");}
 function openReg(next){openAuth("reg",next);}
 function openLogin(next){openAuth("login",next);}
@@ -618,23 +619,23 @@ $("finForm").onsubmit=function(e){e.preventDefault();var p=AUTH.p,prof=AUTH.prof
   var links={};links[p]={uid:prof.uid,name:prof.name,email:prof.email||"",at:Date.now()};
   dbJoin({name:nm,email:prof.email||"",phone:"",mkt:$("regMkt").checked,via:SSO[p].n,links:links,joinedAt:Date.now()});saveAll();saveState();renderWho();
   $("bookForm").querySelectorAll("input")[0].value=nm;
-  var go=regNext;closeAuth();toast("已用 "+SSO[p].n+" 完成註冊，開始保存你的對話與需求。");if(go)location.hash=go;};
+  var go=regNext;closeAuth();toast("已用 "+SSO[p].n+" 完成註冊，邱大師 AI 開始引導你。");if(go){if(location.hash===go)route();location.hash=go;}maybeStart();};
 function afterLogin(){var d=dbGet(),F=(d.front&&d.front.kind==="qiu")?d.front:{};A=F.A||{};qi=F.qi||0;QA=F.qa||[];PHOTO=F.photo||null;DB=d;
   var mb=d.member,bf=$("bookForm").querySelectorAll("input");bf[0].value=mb.name;if(mb.phone)bf[1].value=mb.phone;
   var go=regNext;$("authModal").classList.remove("on");regNext=null;saveState();renderWho();renderStages();renderProfile();
   if(started){$("chat").innerHTML="";replay();ask();}
-  toast("歡迎回來，"+mb.name+"。");if(go)location.hash=go;}
+  toast("歡迎回來，"+mb.name+"。");if(go){if(location.hash===go)route();location.hash=go;}maybeStart();}
 window.__sso=startSSO;
 (function(){var m=dbShared().member;if(m&&!m.out){var bf=$("bookForm").querySelectorAll("input");bf[0].value=m.name;if(m.phone)bf[1].value=m.phone;}})();
 saveState();
 var started=false;
 function replay(){for(var i=0;i<Math.min(qi,Q.length);i++){var v=A[Q[i].key];if(!v)continue;aiSay(esc(Q[i].ask));meSay(esc(v.join("、")));}}
-function maybeStart(){if(location.hash==="#consult"&&!started){started=true;replay();ask();}}
+function maybeStart(){if(location.hash==="#consult"&&!started&&isMember()){started=true;replay();ask();}}
 window.addEventListener("hashchange",maybeStart);
 renderStages();renderProfile();maybeStart();
 
 </script>
-<script src="front.js?v=20261204i"></script>
-<script src="member.js?v=20261204i"></script>
+<script src="front.js?v=20261207a"></script>
+<script src="member.js?v=20261207a"></script>
 </body>
 </html>

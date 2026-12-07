@@ -75,7 +75,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-who]
   else if(k==="login")openLogin(null);
   else if(k==="checkin")checkin();
   else if(k==="refer"){var u=location.href.split("#")[0]+"#home";if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast("推薦連結已複製。好友註冊後，你會得到 10 點（示範）。");},function(){toast("示範版：正式版會產生你的專屬推薦連結。");});else toast("示範版：正式版會產生你的專屬推薦連結。");}
-  else if(k==="logout"){dbLogout();window.renderWho();saveState();toast("已登出。再次登入就能接著上次的對話。");if(/^#(result|member)/.test(location.hash))location.hash="#home";}});
+  else if(k==="logout"){dbLogout();window.renderWho();saveState();toast("已登出。再次登入就能接著上次的對話。");if(/^#(consult|result|member)/.test(location.hash))location.hash="#home";}});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll(".who.open").forEach(function(w){w.classList.remove("open");});});
 
 /* ---------- 會員中心 ---------- */
