@@ -493,7 +493,7 @@ button:hover{filter:brightness(0.96)}
 </section>
 </div></div>
 <script>window.FRONT_DRAFT=true;</script>
-<script src="kb.js?v=20261204f"></script>
+<script src="kb.js?v=20261207c"></script>
 <script>
 function route(){
   var h=(location.hash||"#home").slice(1);
@@ -617,8 +617,11 @@ $("finForm").onsubmit=function(e){e.preventDefault();var p=AUTH.p,prof=AUTH.prof
   if(!nm){$("regErr").textContent="請填寫稱呼。";$("finName").focus();return;}
   if(!$("regAgree").checked){$("regErr").textContent="需要同意保存資料，才能為你產出並保留報告。";return;}
   var links={};links[p]={uid:prof.uid,name:prof.name,email:prof.email||"",at:Date.now()};
-  dbJoin({name:nm,email:prof.email||"",phone:"",mkt:$("regMkt").checked,via:SSO[p].n,links:links,joinedAt:Date.now()});saveAll();saveState();renderWho();
-  $("bookForm").querySelectorAll("input")[0].value=nm;
+  var dj=dbJoin({name:nm,email:prof.email||"",phone:"",mkt:$("regMkt").checked,via:SSO[p].n,links:links,joinedAt:Date.now()});
+  /* 新會員從空白開始：清掉畫面上前一個帳號的回答、對話與報告 */
+  var F=(dj.front&&dj.front.kind==="qiu")?dj.front:{};A=F.A||{};qi=F.qi||0;QA=F.qa||[];PHOTO=F.photo||null;DB=dj;editing=false;started=false;$("chat").innerHTML="";$("chips").innerHTML="";
+  saveAll();saveState();renderWho();renderStages();renderProfile();
+  var bfi=$("bookForm").querySelectorAll("input");bfi[0].value=nm;bfi[1].value="";
   var go=regNext;closeAuth();toast("已用 "+SSO[p].n+" 完成註冊，邱大師 AI 開始引導你。");if(go){if(location.hash===go)route();location.hash=go;}maybeStart();};
 function afterLogin(){var d=dbGet(),F=(d.front&&d.front.kind==="qiu")?d.front:{};A=F.A||{};qi=F.qi||0;QA=F.qa||[];PHOTO=F.photo||null;DB=d;
   var mb=d.member,bf=$("bookForm").querySelectorAll("input");bf[0].value=mb.name;if(mb.phone)bf[1].value=mb.phone;

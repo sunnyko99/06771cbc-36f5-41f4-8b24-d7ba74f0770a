@@ -22,8 +22,11 @@ var draftMode=function(){return !!window.FRONT_DRAFT&&!window.isMember();};
 window.dbGet=function(){if(draftMode()){try{return JSON.parse(sessionStorage.getItem(DRAFT))||{};}catch(e){return {};}}return shared();};
 window.dbPut=function(d){try{if(draftMode())sessionStorage.setItem(DRAFT,JSON.stringify(d));else localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}};
 window.dbSet=function(patch){var d=window.dbGet();Object.keys(patch).forEach(function(k){d[k]=patch[k];});window.dbPut(d);return d;};
+/* 新會員註冊：先清掉這台瀏覽器上前一個會員的個人資料（對話、報告、預約、設計與施工紀錄），
+   後台共用的資料（題庫、線稿、工班、CRM 等）保留。 */
+var MEMBER_KEYS=["front","report","case","studio","final","s2","asked"];
 window.dbJoin=function(member){var dr={};try{dr=JSON.parse(sessionStorage.getItem(DRAFT))||{};}catch(e){}
-  var d=shared();Object.keys(dr).forEach(function(k){d[k]=dr[k];});d.member=member;delete d.member.out;
+  var d=shared();MEMBER_KEYS.forEach(function(k){delete d[k];});Object.keys(dr).forEach(function(k){d[k]=dr[k];});d.member=member;delete d.member.out;
   try{localStorage.setItem(STORE,JSON.stringify(d));sessionStorage.removeItem(DRAFT);}catch(e){}return d;};
 
 /* 內建題目：前台需求訪談的提問、大師提醒與常見問題（後台已不提供編輯，需修改請直接改這裡） */
