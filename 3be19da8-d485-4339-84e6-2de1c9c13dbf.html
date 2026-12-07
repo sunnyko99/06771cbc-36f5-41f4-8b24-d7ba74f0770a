@@ -52,7 +52,7 @@ h2{font-size:20px;margin:0 0 4px;font-weight:700}
 <h1>杰初 AI 大師設計師：會員與金流流程</h1>
 <p class="lede">
   網站分三種身分：<b>訪客、免費會員、付費會員</b>。
-  免費會員用 AI 對話和黑白線稿吸引留下，想看彩色渲染才需要付費。
+  免費會員用 AI 對話和黑白線稿（資料庫預設）吸引留下，想看彩色渲染才需要付費。
   下面先列三種身分各看得到什麼，再畫整體架構、使用者從進站到付費的路線，最後拆開付款時金流怎麼跑。
 </p>
 <div class="legend">
@@ -114,7 +114,7 @@ figcaption b{color:var(--ink)}
     <tbody>
       <tr><td>首頁、風格介紹、案例</td><td class="y">可以</td><td class="y">可以</td><td class="y">可以</td></tr>
       <tr><td>與 AI 大師對話</td><td class="n">要先註冊</td><td class="y">可以</td><td class="y">可以</td></tr>
-      <tr><td>依風格的黑白線稿</td><td class="n">不行</td><td class="y">可以</td><td class="y">可以</td></tr>
+      <tr><td>依風格的黑白線稿（資料庫預設）</td><td class="n">不行</td><td class="y">可以</td><td class="y">可以</td></tr>
       <tr><td>AI 彩色實景渲染</td><td class="n">不行</td><td class="n">要付費</td><td class="y">可以</td></tr>
       <tr><td>修改次數、高解析下載</td><td class="n">不行</td><td class="n">不行</td><td class="y">可以</td></tr>
       <tr><td>工程承包<span class="tag t-p2">第二階段</span></td><td class="n">—</td><td class="n">—</td><td class="n">待訪談</td></tr>
@@ -164,7 +164,7 @@ figcaption b{color:var(--ink)}
     <rect class="r-s" x="420" y="140" width="190" height="96" rx="9"/>
     <text class="tt" x="515" y="172" text-anchor="middle">後端</text>
     <text class="st" x="515" y="194" text-anchor="middle">會員、訂單、付費權限</text>
-    <text class="st" x="515" y="214" text-anchor="middle">＋ 資料庫</text>
+    <text class="st" x="515" y="214" text-anchor="middle">＋ 資料庫（含預設線稿）</text>
 
     <rect class="r-u" x="20" y="366" width="150" height="60" rx="9"/>
     <text class="tt" x="95" y="392" text-anchor="middle">杰初業務</text>
@@ -183,7 +183,7 @@ figcaption b{color:var(--ink)}
 
     <rect class="r-x" x="690" y="114" width="210" height="58" rx="9"/>
     <text class="tt" x="795" y="139" text-anchor="middle">AI 服務</text>
-    <text class="st" x="795" y="159" text-anchor="middle">對話、黑白線稿、彩色渲染</text>
+    <text class="st" x="795" y="159" text-anchor="middle">對話、彩色渲染</text>
 
     <rect class="r-p" x="690" y="194" width="210" height="58" rx="9"/>
     <text class="tt" x="795" y="219" text-anchor="middle">金流商</text>
@@ -228,7 +228,7 @@ figcaption b{color:var(--ink)}
     <div class="row">
       <div class="box okb"><b>免費會員</b><span>用來吸引用戶留下</span></div>
       <div class="link"></div>
-      <div class="box see"><small>看得到</small>AI 對話、依風格預設的黑白線稿（例如選日式就看日式線稿）</div>
+      <div class="box see"><small>看得到</small>AI 對話、依風格的黑白線稿（資料庫預設，例如選日式就看日式線稿）</div>
     </div>
     <div class="row">
       <div class="box s"><b>時機二：付費牆</b><span>點線稿上的「看彩色版」時跳出方案</span></div>
