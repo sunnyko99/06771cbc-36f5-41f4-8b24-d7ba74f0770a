@@ -91,6 +91,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .back{justify-self:start;background:none;border:0;color:var(--green);cursor:pointer;padding:0;min-height:32px}
 .mh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
 .mh .ctl{display:flex;flex-wrap:wrap;gap:8px}
+.edh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.edh h2{margin:0}
+.edf{display:grid;gap:10px}.edon{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass) inset}
+.ederr{color:#b3412e;font-size:13px;margin:6px 0 0;min-height:0}.ederr:empty{display:none}
+.edtag{display:inline-block;font-size:11.5px;line-height:1;padding:3px 6px;border-radius:999px;background:color-mix(in srgb,var(--brass) 16%,transparent);color:var(--brass);font-weight:600;vertical-align:1px;cursor:help;white-space:nowrap}
+.delbox{border-color:color-mix(in srgb,#b3412e 35%,var(--line))}.delbtn{background:#b3412e;border-color:#b3412e;color:#fff}.delbtn-o{color:#b3412e;border-color:#b3412e}
 .fld{display:grid;gap:4px;font-size:13px;color:var(--mute)}
 .fld select,.fld textarea,.fld input{color:var(--ink)}
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -350,9 +355,11 @@ M.sort((a,b)=>b.joined-a.joined);
 const CRM_KEY=m=>m.live?'LIVE-'+((dbGet().case||{}).at||''):m.id;
 {const C=dbGet().crm||{};M.forEach(m=>{const o=C[CRM_KEY(m)];if(!o)return;
   if(o.status)m.status=o.status;if(o.owner)m.owner=o.owner;if(o.bst&&m.booking)m.booking.st=o.bst;
-  if(o.add&&o.add.length){m.notes=m.notes.concat(o.add);m.last=Math.max(m.last,...o.add.map(n=>n.t));}});}
+  if(o.add&&o.add.length){m.notes=m.notes.concat(o.add);m.last=Math.max(m.last,...o.add.map(n=>n.t));}
+  if(o.ed){m.orig={};Object.keys(o.ed).forEach(k=>{m.orig[k]=m[k];m[k]=o.ed[k];});}if(o.edlog)m.edlog=o.edlog.slice();if(o.del)m.deleted=true;});
+  for(let i=M.length-1;i>=0;i--)if(M[i].deleted)M.splice(i,1);}
 function CRM_save(m,note){const d=dbGet(),C=d.crm||{},k=CRM_KEY(m),o=C[k]||{};
-  o.status=m.status;o.owner=m.owner;if(m.booking)o.bst=m.booking.st;if(note)(o.add=o.add||[]).push(note);C[k]=o;const patch={crm:C};
+  o.status=m.status;o.owner=m.owner;if(m.booking)o.bst=m.booking.st;if(note)(o.add=o.add||[]).push(note);if(m.orig){o.ed={};Object.keys(m.orig).forEach(f=>o.ed[f]=m[f]);}if(m.edlog)o.edlog=m.edlog;if(m.deleted)o.del=true;C[k]=o;const patch={crm:C};
   if(m.live&&d.case&&m.booking&&(d.case.st||'待聯絡')!==m.booking.st){const c=d.case;c.st=m.booking.st;(c.hist=c.hist||[]).push({st:c.st,t:Date.now()});patch.case=c;}
   dbSet(patch);}
 const VIS=Math.round(M.length*3.6);
@@ -622,20 +629,47 @@ function members(){const L=filtered(),per=15,pages=Math.max(1,Math.ceil(L.length
   <div class="box"><div class="scroll">${mtable(L.slice(A.page*per,A.page*per+per))}</div>
   <div class="pager"><span>第 ${A.page+1} / ${pages} 頁</span><button class="btn ghost sm" data-a="pg:-1" ${A.page?'':'disabled'}>上一頁</button><button class="btn ghost sm" data-a="pg:1" ${A.page<pages-1?'':'disabled'}>下一頁</button></div></div>`;}
 
+/* ---------- 會員資料編輯：業務／管理員可改；手機與刪除限管理員；每次修改記錄人與時間 ---------- */
+const ED_F={contact:[['name','姓名','text'],['phone','手機','tel'],['city','縣市',['—',...CITY]],['mkt','行銷訊息',['同意','未同意']]],
+  house:[['house','屋況',PQ[0][2]],['size','室內坪數',PQ[1][2]],['budget','裝修預算',PQ[2][2]],['movein','交屋時間',PQ[3][2]]]};
+const ED_WHO=()=>A.role==='管理員'?'Sunny':A.role==='業務'?'Amy 林':'王設計師';
+const edVal=(m,k)=>k==='mkt'?(m.mkt?'同意':'未同意'):String(m[k]??'—');
+function edMark(m,k){const L=(m.edlog||[]).filter(e=>e.f===k);if(!L.length)return '';const e=L[L.length-1];
+  return ` <span class="edtag" title="${esc(`原本：${k==='phone'?maskP((m.orig&&k in m.orig)?m.orig[k]:e.from):(m.orig&&k in m.orig)?(k==='mkt'?(m.orig.mkt?'同意':'未同意'):m.orig[k]):e.from}　${e.who} 於 ${fmtT(e.t)} 修改`)}">後台修改</span>`;}
+function edBox(m,sec,title,view){const can_=can(3),on=A.edit===sec;
+  const hd=`<div class="edh"><h2>${title}</h2>${can_&&!on&&!A.edit?`<button class="btn ghost sm" data-a="edit:${sec}">編輯</button>`:''}</div>`;
+  if(!on)return `<div class="box">${hd}${view}</div>`;
+  const fl=ED_F[sec].map(([k,lab,t])=>{const v=edVal(m,k),lock=k==='phone'&&A.role!=='管理員';
+    if(lock)return `<label class="fld">${lab}<input value="${esc(maskP(m.phone))}" disabled><span class="note">手機只有管理員能改</span></label>`;
+    return `<label class="fld">${lab}${Array.isArray(t)?`<select id="ed-${k}">${(t.includes(v)?t:[v,...t]).map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input id="ed-${k}" type="${t}" value="${esc(m[k])}" ${k==='phone'?'inputmode="numeric" maxlength="10" placeholder="09xxxxxxxx"':''}>`}</label>`;}).join('');
+  return `<div class="box edon">${hd}<div class="edf">${fl}</div><p class="note" style="margin:10px 0 0">這些資料原本是屋主自己在前台填的。儲存後會標示「後台修改」，並記錄修改人與時間。</p>
+  <p class="ederr" id="ederr" role="alert"></p><div class="tools" style="margin-top:8px"><button class="btn sm" data-a="edsave:${sec}">儲存</button><button class="btn ghost sm" data-a="edcancel">取消</button></div></div>`;}
+function edSave(sec){const m=M.find(y=>y.id===A.cur),ch=[],err=$('ederr');
+  for(const [k] of ED_F[sec]){const el=$('ed-'+k);if(!el)continue;let v=el.value.trim();
+    if(k==='name'&&!v){err.textContent='姓名不能空白';el.focus();return;}
+    if(k==='phone'){v=v.replace(/\D/g,'');if(!/^09\d{8}$/.test(v)){err.textContent='手機要是 09 開頭的 10 碼數字';el.focus();return;}}
+    const old=edVal(m,k);if(v===old)continue;ch.push([k,old,v]);}
+  A.edit=null;if(!ch.length){render();toast('沒有變更');return;}
+  m.orig=m.orig||{};m.edlog=m.edlog||[];const t=Date.now(),who=ED_WHO(),lab=Object.fromEntries(ED_F[sec].map(x=>[x[0],x[1]]));
+  ch.forEach(([k,old,v])=>{if(!(k in m.orig))m.orig[k]=m[k];m[k]=k==='mkt'?v==='同意':v;m.edlog.push({t,who,f:k,lab:lab[k],from:old,to:v});});
+  CRM_save(m);log(`修改會員 ${m.id}：${ch.map(c=>lab[c[0]]).join('、')}`);render();toast(`已儲存 ${ch.length} 項修改`);}
+function edDel(){const m=M.find(y=>y.id===A.cur);if(!m||A.role!=='管理員')return;m.deleted=true;CRM_save(m);M.splice(M.indexOf(m),1);log(`刪除會員 ${m.id}（${m.name}）`);A.delAsk=false;A.view='members';A.cur=null;render();scrollTo(0,0);toast(`已刪除會員 ${m.name}`);}
+
 /* ---------- member detail ---------- */
 function member(){const m=M.find(x=>x.id===A.cur);if(!m)return '';
   const ev=[[m.joined,`用 ${m.via} 註冊，${m.mkt?'同意':'未同意'}行銷訊息`],[m.joined+6e4,'完成房屋資料 4 題'],...m.gens.map((g,i)=>[g.t,`生成 v${i+1}：${STY[g.k].n} · ${g.tone}${g.liked===true?'，按喜歡':g.liked===false?'，按不太對':''}${g.saved?'，保存這一版':''}`]),...m.gens.flatMap((g,i)=>g.plan?[[Math.min(TODAY,g.t+12e4),`v${i+1} 生成 AI 平面配置圖`]]:[]),...m.vev.map(e=>[e.t,e.type==='cmp'?`兩版比較 v${e.a} ↔ v${e.b}`:`回到 v${e.a}`])];
-  if(m.booking)ev.push([m.booking.t,`送出預約：${m.booking.slot}`]);ev.sort((a,b)=>b[0]-a[0]);
+  if(m.booking)ev.push([m.booking.t,`送出預約：${m.booking.slot}`]);(m.edlog||[]).forEach(e=>{const d=x=>e.f==='phone'?maskP(x):x;ev.push([e.t,`${e.who} 修改${e.lab}：${d(e.from)} → ${d(e.to)}`]);});ev.sort((a,b)=>b[0]-a[0]);
   return `<button class="back" data-a="go:members">← 回到會員名單</button>${m.live?`<a class="btn" href="studio.html#studio-client" style="float:right;text-decoration:none">交給設計師（開啟工作台）</a>`:''}
   <div class="mh"><div><h1>${esc(m.name)}</h1><p class="note" style="margin-top:6px">${m.id} · ${fmt(m.joined)} 註冊 · 最後活動 ${ago(m.last)}</p></div>
   <div class="ctl"><label class="fld">跟進狀態<select data-m="status" ${can(3)?'':'disabled'}>${STATUS.map(s=>`<option ${s===m.status?'selected':''}>${s}</option>`).join('')}</select></label><label class="fld">負責業務<select data-m="owner" ${can(3)?'':'disabled'}>${OWN.map(s=>`<option ${s===m.owner?'selected':''}>${s}</option>`).join('')}</select></label></div></div>
   ${m.status==='已成交'?`<div class="box" style="border-color:var(--brass);background:color-mix(in srgb,var(--brass) 6%,var(--card))"><div class="vh"><div><h2 style="margin:0">已成交｜已委託平台</h2><p class="note">此會員已自動納入工程承包案件，工程進度會連結回這筆會員資料。</p></div><button class="btn brass" data-a="openContract:${m.id}">查看工程案件</button></div></div>`:''}
-  <div class="cols3"><div class="box"><h2>聯絡</h2><dl><dt>手機</dt><dd>${maskP(m.phone)}</dd><dt>註冊方式</dt><dd>${m.via}</dd><dt>個資同意</dt><dd>已同意</dd><dt>行銷訊息</dt><dd>${m.mkt?'同意':'未同意，勿主動行銷'}</dd><dt>縣市</dt><dd>${m.city}</dd></dl></div>
-  <div class="box"><h2>房屋與預算</h2><dl><dt>屋況</dt><dd>${m.house}</dd><dt>室內坪數</dt><dd>${m.size}</dd><dt>裝修預算</dt><dd>${m.budget}</dd><dt>交屋時間</dt><dd>${m.movein}</dd></dl></div>
+  <div class="cols3">${edBox(m,'contact','聯絡',`<dl><dt>姓名</dt><dd>${esc(m.name)}${edMark(m,'name')}</dd><dt>手機</dt><dd>${maskP(m.phone)}${edMark(m,'phone')}</dd><dt>註冊方式</dt><dd>${m.via}</dd><dt>個資同意</dt><dd>已同意</dd><dt>行銷訊息</dt><dd>${m.mkt?'同意':'未同意，勿主動行銷'}${edMark(m,'mkt')}</dd><dt>縣市</dt><dd>${esc(m.city)}${edMark(m,'city')}</dd></dl>`)}
+  ${edBox(m,'house','房屋與預算',`<dl><dt>屋況</dt><dd>${esc(m.house)}${edMark(m,'house')}</dd><dt>室內坪數</dt><dd>${esc(m.size)}${edMark(m,'size')}</dd><dt>裝修預算</dt><dd>${esc(m.budget)}${edMark(m,'budget')}</dd><dt>交屋時間</dt><dd>${esc(m.movein)}${edMark(m,'movein')}</dd></dl>`)}
   <div class="box"><h2>AI 了解到的他</h2><div>${m.styles.map(k=>`<span class="tg">${STY[k].n}</span>`).join('')}<span class="tg">${m.tone}色調</span>${m.answers.map(a=>`<span class="tg">${esc(a)}</span>`).join('')}</div>${m.booking?`<h2 style="margin-top:14px">預約</h2><dl><dt>時段</dt><dd>${m.booking.slot}</dd><dt>想聊</dt><dd>${esc(m.booking.note)}</dd><dt>狀態</dt><dd><span class="st ${bsc(m.booking.st)}">${m.booking.st}</span></dd></dl>`:''}</div></div>
   ${m.gens.length?verBox(m):'<div class="box"><h2>版本紀錄</h2><p class="note">還沒有生成。</p></div>'}
   <div class="grid2"><div class="box"><h2>跟進紀錄</h2><ul class="tl">${m.notes.slice().reverse().map(n=>`<li><time>${fmtT(n.t)}</time><span><b>${esc(n.who)}</b>：${esc(n.txt)}</span></li>`).join('')||'<li class="note">還沒有紀錄。</li>'}</ul>${can(3)?`<label class="fld" style="margin-top:14px">新增紀錄<textarea id="nt" rows="3" placeholder="例如：已致電，約 12/5 晚上再談估價"></textarea></label><button class="btn sm" style="margin-top:8px" data-a="note">儲存紀錄</button>`:''}</div>
-  <div class="box"><h2>操作紀錄</h2><ul class="tl">${ev.map(([t,x])=>`<li><time>${fmtT(t)}</time><span>${esc(x)}</span></li>`).join('')}</ul></div></div>`;}
+  <div class="box"><h2>操作紀錄</h2><ul class="tl">${ev.map(([t,x])=>`<li><time>${fmtT(t)}</time><span>${esc(x)}</span></li>`).join('')}</ul></div></div>
+  ${A.role==='管理員'?`<div class="box delbox"><div class="vh"><div><h2 style="margin:0">刪除會員</h2><p class="note">只有管理員能刪除。刪除後會從會員名單移除，並留下操作紀錄。</p></div>${A.delAsk?`<div class="tools"><span style="color:var(--red,#b3412e);font-weight:600">確定刪除「${esc(m.name)}」？</span><button class="btn sm delbtn" data-a="eddel">確定刪除</button><button class="btn ghost sm" data-a="delno">取消</button></div>`:`<button class="btn ghost sm delbtn-o" data-a="delask">刪除這位會員</button>`}</div></div>`:''}`;}
 
 
 function cmp(before,after,lb,la){return `<div class="cmp"><div class="b">${before}</div><div class="a">${after}</div><div class="h"></div><span class="tag l">${lb}</span><span class="tag r">${la}</span><input type="range" min="0" max="100" value="50" aria-label="拖曳比較兩版"></div>`;}
@@ -727,12 +761,12 @@ function modal(){$('modal').innerHTML=A.modal?`<div class="modal" data-a="close"
 function render(){side();const v=A.view;$('main').innerHTML=v==='dash'?dash():v==='members'?members():v==='member'?member():v==='book'?book():v==='contracting'?contracting():v==='ai'?ai():v==='styles'?styles():acct();modal();if(v==='dash')drawTrend();}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const [a,v]=t.dataset.a.split(/:(.*)/s);
   if(a==='close'&&e.target!==t)return;
-  if(a==='go'){A.view=v;render();scrollTo(0,0);}
+  if(a==='go'){A.view=v;A.edit=null;A.delAsk=false;render();scrollTo(0,0);}
   if(a==='leadlist'){A.view='members';A.f.status='新名單';A.page=0;render();scrollTo(0,0);}
   if(a==='pendingbook'){A.view='book';A.bf='待聯絡';render();scrollTo(0,0);}
   if(a==='contractToggle'){A.contractOpen=!A.contractOpen;A.view='contracting';A.ctView='board';A.ctJob=null;render();}
   if(a==='openContract'){const m=M.find(x=>x.id===v);const j=m&&ensureProject(m);A.contractOpen=true;A.view='contracting';A.ctView='job';A.ctJob=j&&j.id;A.ctTab='now';render();}
-  if(a==='open'){A.vi=null;A.vm='one';A.cur=v;A.view='member';log(`查看會員 ${v} 詳細資料`);render();scrollTo(0,0);}
+  if(a==='open'){A.vi=null;A.vm='one';A.cur=v;A.edit=null;A.delAsk=false;A.view='member';log(`查看會員 ${v} 詳細資料`);render();scrollTo(0,0);}
   if(a==='sort'){A.sort=[v,A.sort[0]===v?-A.sort[1]:-1];render();}
   if(a==='pg'){A.page+=+v;render();}
   if(a==='clear'){A.q='';Object.keys(A.f).forEach(k=>A.f[k]='');A.page=0;render();}
@@ -742,6 +776,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   if(a==='vm'){const m=M.find(y=>y.id===A.cur),G=m.gens;A.vm=v;if(v==='cmp'){const sv=G.map((g,i)=>g.saved?i:-1).filter(i=>i>=0);A.vb=A.vi;A.va=sv.find(i=>i!==A.vi)??(A.vi>0?A.vi-1:1);}render();}
   if(a==='vpick'){const i=+v;if(A.vm==='cmp'){if(i!==A.va&&i!==A.vb){A.va=A.vb;A.vb=i;}}else A.vi=i;render();}
   if(a==='bf'){A.bf=v;render();}
+  if(a==='edit'){A.edit=v;A.delAsk=false;render();const f=document.querySelector('.edon input:not([disabled]),.edon select');if(f)f.focus();return;}
+  if(a==='edcancel'){A.edit=null;render();return;}
+  if(a==='edsave'){edSave(v);return;}
+  if(a==='delask'){A.delAsk=true;render();return;}
+  if(a==='delno'){A.delAsk=false;render();return;}
+  if(a==='eddel'){edDel();return;}
   if(a==='note'){const x=$('nt').value.trim();if(!x)return;const m=M.find(y=>y.id===A.cur);m.notes.push({t:TODAY+Math.floor((Date.now()/1000)%3600)*1000,who:A.role==='設計師'?'王設計師':'Amy 林',txt:x});if(m.status==='新名單')m.status='已聯絡';CRM_save(m,m.notes[m.notes.length-1]);render();toast('已儲存跟進紀錄');}
   if(a&&a.indexOf('sk')===0&&can(4)){const [k0,img]=v.split('|'),k=decodeURIComponent(k0),[st,sp]=k.split('|'),o=SK()[k];
     if(a==='skUp'){A.skKey=k;$('skFile').click();return;}
@@ -755,7 +795,7 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){A.q=e.target.value;A
 document.addEventListener('input',e=>{if(e.target.matches('.cmp input'))e.target.closest('.cmp').style.setProperty('--x',e.target.value+'%');});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='va'||t.id==='vb'){A[t.id]=+t.value;render();return;}
-  if(t.id==='role'){A.role=t.value;if(A.view==='ai'&&!can(5))A.view='dash';render();toast(`已切換為「${t.value}」身分`);}
+  if(t.id==='role'){A.role=t.value;A.edit=null;A.delAsk=false;if(A.view==='ai'&&!can(5))A.view='dash';render();toast(`已切換為「${t.value}」身分`);}
   if(t.dataset.f!==undefined){A.f[t.dataset.f]=t.value;A.page=0;render();}
   if(t.dataset.m){const m=M.find(y=>y.id===A.cur),field=t.dataset.m;m[field]=t.value;CRM_save(m);if(field==='status'&&t.value==='已成交'){ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);A.contractOpen=true;}render();toast(field==='status'&&t.value==='已成交'?'已標記為已成交，並帶入工程承包案件':'已更新');}
   if(t.dataset.b){const m=M.find(y=>y.id===t.dataset.b);m.booking.st=t.value;if(t.value==='成交'){m.status='已成交';ensureProject(m);log(`會員 ${m.id} 已成交並轉入工程承包`);}CRM_save(m);render();toast(`${m.name} 的預約改為「${t.value}」`);}
