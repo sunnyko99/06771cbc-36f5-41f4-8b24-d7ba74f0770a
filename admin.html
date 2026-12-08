@@ -268,6 +268,7 @@ dt{color:var(--mute)}dd{margin:0}
  .ptitle{gap:10px}.ptitle-r{width:100%}.ptitle-r .btn{flex:1}
 }
 .rdk-annot .rdn.rdbox{display:grid!important;padding:10px!important;color:var(--ink)!important;align-items:start}.rdk-annot .rdn.rdbox::before{grid-column:1/-1;justify-self:start;margin-bottom:2px}
+.pend{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,#b45309 12%,transparent);color:light-dark(#b45309,#e8b46b);font:700 12px/1.5 "Noto Sans TC",sans-serif;vertical-align:3px}
 .rdn{display:none!important}
 </style>
 </head>
@@ -877,7 +878,7 @@ function ai(){if(!can(5))return '<div class="box empty">目前身分不能查看
   return `${PT('AI 用量與成本',{desc:`本月 AI 成本約 <b>NT$ ${Math.round(cost).toLocaleString()}</b> · ${all.length} 張風格圖、${pl} 次平面圖 · 單價為假設值，PoC 實測後更新`})}
   <div class="kpis"><div class="kpi"><span>風格圖生成</span><b>${all.length}</b><small class="rdn">成本假設 NT$ ${IMG} / 張（示意）</small><small>約 NT$ ${Math.round(all.length*IMG).toLocaleString()}</small></div><div class="kpi"><span>平面配置圖</span><b>${pl}</b><small class="rdn">成本假設 NT$ ${PL} / 次（示意）</small><small>約 NT$ ${Math.round(pl*PL).toLocaleString()}</small></div><div class="kpi"><span>每位會員成本</span><b>NT$ ${(cost/M.length).toFixed(1)}</b><small>預約一筆約 NT$ ${Math.round(cost/Math.max(1,M.filter(m=>m.booking).length))}</small></div><div class="kpi act"><span>用完贈點的會員</span><b>${full}</b><small class="rdn">註冊送 ${quota} 點，用完即計入</small><small>佔會員 ${Math.round(full/Math.max(1,M.length)*100)}%</small></div></div>
   <div class="grid2"><div class="box"><h2>每日生成張數</h2><p class="sub">最近 14 天</p><div class="bars">${d.map(([t,v])=>`<div class="br"><span>${t}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><span class="n">${v}</span></div>`).join('')}</div></div>
-  <div class="box fqbox"><h2>免費會員設定</h2><p class="sub">免費會員看依風格挑選的預設線稿，不呼叫 AI；只有用點數試生彩色圖時才產生成本</p><div class="fqs"><div class="fqf"><label for="qt">註冊贈送點數</label><div class="fqr"><span class="fqi"><input type="number" id="qt" min="0" max="50" value="${quota}" ${A.role==='管理員'?'':'disabled'}><em>點</em></span><button class="btn sm" data-a="quota" ${A.role==='管理員'?'':'disabled'}>儲存</button></div><small>1 點可試生 1 張彩色圖</small></div>
+  <div class="box fqbox"><h2>免費會員設定<span class="pend">待討論</span></h2><p class="sub">免費會員看依風格挑選的預設線稿，不呼叫 AI；只有用點數試生彩色圖時才產生成本</p><div class="fqs"><div class="fqf"><label for="qt">註冊贈送點數</label><div class="fqr"><span class="fqi"><input type="number" id="qt" min="0" max="50" value="${quota}" ${A.role==='管理員'?'':'disabled'}><em>點</em></span><button class="btn sm" data-a="quota" ${A.role==='管理員'?'':'disabled'}>儲存</button></div><small>1 點可試生 1 張彩色圖</small></div>
   <div class="fqk"><span>用完贈點的會員</span><b>${full} 位</b><small>佔會員 ${Math.round(full/Math.max(1,M.length)*100)}%</small></div>
   <div class="fqk"><span>每多送 1 點</span><b>+NT$ ${Math.round(full*IMG).toLocaleString()}</b><small>最多增加的成本</small></div></div>
   <p class="note rdn">「每多送 1 點」＝用完贈點的會員數 × 每張成本 NT$ ${IMG}（示意單價），假設這些會員都會用完；付費會員每期 100／300 張另計，不在此估算。</p>
