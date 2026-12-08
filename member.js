@@ -101,7 +101,7 @@ function pHome(m){var u=used(),L=notes().slice(0,5);
   var mx=Math.max(10,QQ());
   return '<p class="hi"><b>'+esc(m.name)+'</b>，歡迎回來。選擇適合你的方案，享受更多專屬服務！</p>'
    +'<div class="mgrid"><div class="mcol">'
-   +'<div class="two">'+card('<h2>'+planName(m.plan)+'</h2><span class="nm">◎ '+esc(m.name)+'</span>'+(m.plan==="free"?'<span class="lb">渲染圖</span><span class="ct">預設線稿，不計用量</span>':'<span class="lb">當期渲染用量</span><div class="bar"><i style="width:'+(u/QQ()*100)+'%"></i></div><span class="ct">'+u+' / '+QQ()+' 張</span>'),"pcard")
+   +'<div class="two">'+card('<h2>'+planName(m.plan)+'</h2><span class="nm">◎ '+esc(m.name)+'</span>'+(m.plan==="free"?'':'<span class="lb">當期渲染用量</span><div class="bar"><i style="width:'+(u/QQ()*100)+'%"></i></div><span class="ct">'+u+' / '+QQ()+' 張</span>'),"pcard")
    +card('<h2>點數 <small>（1 點＝1 張 AI 彩色渲染圖）</small></h2><p class="mute">'+(m.plan==="free"?'點數需付費購買，升級方案後可用點數生成彩色渲染圖。':'當期張數用完後，可以用點數繼續生成。')+'點數無期限，靈感不中斷！</p><div class="pt"><span>Ⓟ <b>'+m.points+'</b> 點</span><button class="ob" data-m="buy">購買點數</button></div>')+'</div>'
    +planCards(m)
    +card('<div class="ch"><h2>每月使用量</h2><span class="lgd"><i class="c1"></i>渲染張數<i class="c2"></i>點數</span></div><div class="chart">'+months.map(function(x){return '<div class="cc"><div class="bars"><i class="c1" style="height:'+(x.v/mx*100)+'%" title="渲染 '+x.v+' 張"></i><i class="c2" style="height:'+(x.p/mx*100)+'%" title="點數 '+x.p+'"></i></div><span>'+x.l+'</span></div>';}).join("")+'</div>')
@@ -122,7 +122,7 @@ function pLogin(m){var L=m.links||{},on=links(m);
    +Object.keys(SSO_N).map(function(k){var x=L[k];return '<li style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0"><span><b>'+SSO_N[k]+'</b><br><span class="mute">'+(x?'已綁定：'+esc(x.name||m.name)+(x.email?'（'+esc(x.email)+'）':''):'尚未綁定')+'</span></span>'
      +(x?(on.length>1?'<button class="ob ghost" data-m="unbind:'+k+'">解除綁定</button>':'<span class="mute">目前的登入方式</span>'):'<button class="ob" data-m="bind:'+k+'">綁定 '+SSO_N[k]+'</button>')+'</li>';}).join("")
    +'</ul><p class="mute">至少要保留一種登入方式。示範版的綁定只在這台瀏覽器模擬；正式版會跳轉到 LINE／Google 授權。</p>');}
-function pPlan(m){return card('<h2>我的方案</h2><p>目前方案：<b>'+planName(m.plan)+'</b>　'+(m.plan==="free"?'渲染圖：預設線稿（不計用量）':'當期渲染用量 '+used()+' / '+QQ()+' 張')+'　剩餘點數 '+m.points+' 點</p>')+planCards(m);}
+function pPlan(m){return card('<h2>我的方案</h2><p>目前方案：<b>'+planName(m.plan)+'</b>　'+(m.plan==="free"?'':'當期渲染用量 '+used()+' / '+QQ()+' 張　')+'剩餘點數 '+m.points+' 點</p>')+planCards(m);}
 function pPay(m){return card('<h2>付款紀錄</h2>'+(m.pays.length?'<table class="tb"><thead><tr><th>日期</th><th>項目</th><th>金額</th><th>狀態</th></tr></thead><tbody>'+m.pays.map(function(p){return '<tr><td>'+p.d+'</td><td>'+esc(p.t)+'</td><td>NT$'+p.a.toLocaleString()+'</td><td>'+p.s+'</td></tr>';}).join("")+'</tbody></table>':'<div class="empty">目前沒有付款紀錄。第一階段完全免費。</div>'));}
 function pInvoice(m){var v=m.inv||{type:"手機條碼",code:""};return card('<h2>發票／載具設定</h2><form id="mInv" class="fm"><label>發票類型<select id="mInvT">'+["手機條碼","自然人憑證","公司統編","捐贈發票"].map(function(t){return '<option'+(v.type===t?" selected":"")+'>'+t+'</option>';}).join("")+'</select></label><label>載具號碼／統編／捐贈碼<input id="mInvC" value="'+esc(v.code||"")+'" placeholder="例如 /ABC1234"></label><div><button class="ob">儲存</button></div></form><p class="mute">付費方案開通後，電子發票會依這裡的設定開立。</p>');}
 function pNotice(m){var L=notes();return card('<div class="ch"><h2>通知中心</h2><button class="ob ghost" data-m="readall">全部標為已讀</button></div><ul class="nl big">'+L.map(nItem).join("")+'</ul>');}
