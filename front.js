@@ -100,7 +100,7 @@ function renderFig(x,i,fresh,r){
     return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw lock"><img src="'+esc(sk.src)+'" alt="'+esc(x.style)+'・'+esc(x.space)+' 預設線稿" style="filter:'+sk.fx+'"><span class="rlk">'+esc(x.style)+'預設線稿</span><span class="rchip">'+esc(x.space)+'・'+esc(x.style)+'</span></div>'
      +'<figcaption class="rsk"><span><b>依你的回答挑選</b>　'+esc(x.style)+'・'+esc(x.space)+'</span>'
      +(pal.length?'<span class="rsw">'+pal.map(function(p){return '<i title="'+esc(p.name)+'" style="background:'+p.hex+'"></i>';}).join("")+'<small>你的色票</small></span>':'')
-     +'<span class="rbt"><a href="#member-plan">升級看你家的彩色渲染</a><button type="button" data-trial="'+i+'">用 1 點試生這張彩色</button></span></figcaption></figure>';}
+     +'<span class="rbt"><a href="#member-plan">升級看你家的彩色渲染</a></span></figcaption></figure>';}
   var fx=x.fx||"none",src=x.img||(SPACE_IMG[x.space]?SPACE_IMG[x.space]+"_3d":["living","dining","bed"][i%3]+"_3d");
   return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw'+(fresh?' gen':'')+'" style="--d:'+(i*900+1400)+'ms"><img src="img/'+src+'.jpg" alt="'+esc(x.space)+' AI 彩色渲染圖" style="--f:'+esc(fx)+';filter:'+esc(fx)+'">'+(x.trial&&!isPaid()?'<span class="rlk">點數試生</span>':'')+'<span class="rchip">'+esc(x.space)+'・'+esc(x.style)+(x.tone?'・'+esc(x.tone):'')+'</span><div class="rgen"><b>AI 依你的回答渲染中…</b><i></i><small>'+esc(x.space)+'・'+esc(x.style)+'</small></div></div>'
    +'<figcaption style="font-size:13px;line-height:1.7;color:#4A4540"><b style="color:#1F1D1A">提示詞</b>　'+esc(x.prompt)+'<br><span style="color:#6B655C">精準度 '+(Number(x.accuracy)||0.65).toFixed(2)+'・材質鎖定 '+esc(x.lock||"無")+'</span></figcaption></figure>';}
