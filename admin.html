@@ -358,7 +358,7 @@ const VIS=Math.round(M.length*3.6);
 let quota=3; /* 註冊贈送點數：免費會員只看預設線稿，用點數才會試生 AI 彩色圖 */const off=new Set();const LOG=[{t:TODAY-2*36e5,who:'Amy 林',act:'匯出會員名單（篩選：預算 151–200 萬，18 筆）'},{t:TODAY-DAY-5*36e5,who:'Kevin 陳',act:'查看會員 '+M[3].id+' 詳細資料'}];
 const STAFF=[['Sunny','管理員','sunny@…'],['Amy 林','業務','amy@…'],['Kevin 陳','業務','kevin@…'],['王設計師','設計師','design@…']];
 const PERM={'管理員':[1,1,1,1,1,1],'業務':[1,1,1,1,0,0],'設計師':[1,0,0,0,1,0]};
-const A={view:'dash',role:'管理員',q:'',f:{budget:'',size:'',movein:'',style:'',status:'',book:'',mkt:''},sort:['joined',-1],page:0,cur:null,bf:'待聯絡',pf:'',modal:null,toast:'',contractOpen:false,ctView:'board',ctJob:null,ctTab:'now'};
+const A={view:'dash',role:'管理員',q:'',f:{budget:'',size:'',movein:'',style:'',status:'',book:'',mkt:''},sort:['joined',-1],page:0,cur:null,bf:'待聯絡',modal:null,toast:'',contractOpen:false,ctView:'board',ctJob:null,ctTab:'now'};
 const can=i=>PERM[A.role][i];
 function planFor(m,g){const bak=[S.profile,S.answers,S.cur,S.styles];S.profile={size:m.size};S.answers=m.answers;S.cur={k:g?g.k:m.styles[0]};S.styles=m.styles;const P=makePlan(g?g.flip:m.planFlip);[S.profile,S.answers,S.cur,S.styles]=bak;return P;}
 const maskP=p=>can(1)?`${p.slice(0,4)}-${p.slice(4,7)}-${p.slice(7)}`:`${p.slice(0,4)}-***-${p.slice(7)}`;
@@ -566,7 +566,7 @@ M.filter(m=>m.status==='已成交').forEach(ensureProject);
 
 /* ---------- sidebar ---------- */
 function side(){const pend=M.filter(m=>m.booking&&m.booking.st==='待聯絡').length,newc=M.filter(m=>m.status==='新名單').length;
-  const N=[['dash','數據總覽',''],['members','會員名單',newc],['book','預約管理',pend],['ai','AI 用量與成本',''],['pay','金流與訂單',PAY_ORDERS().filter(o=>o.st==='付款失敗'||o.st==='待付款').length],['styles','風格圖庫',''],['acct','帳號與權限','']];
+  const N=[['dash','數據總覽',''],['members','會員名單',newc],['book','預約管理',pend],['ai','AI 用量與成本',''],['styles','風格圖庫',''],['acct','帳號與權限','']];
   const inContract=A.view==='contracting';
   $('side').innerHTML=`<div class="brand">杰初 AI 設計師<small>後台 · 第一階段</small></div>${N.map(([k,t,c])=>`<button class="nv ${A.view===k||(k==='members'&&A.view==='member')?'on':''}" data-a="go:${k}"><span>${t}</span>${c?`<b>${c}</b>`:''}</button>`).join('')}
   <div class="navgroup"><button class="nv navtoggle ${inContract?'on':''}" data-a="contractToggle" aria-expanded="${A.contractOpen?'true':'false'}" aria-controls="contractSub"><span>工程承包<small style="display:block;font-size:11px;opacity:.75;font-weight:400">第二階段・待後續訪談</small></span>${CT_DB.jobs.length?`<b>${CT_DB.jobs.length}</b>`:''}<span class="chev">▶</span></button></div><div class="subnav" id="contractSub" ${A.contractOpen?'':'hidden'}>${CT_nav()}</div>
@@ -708,28 +708,6 @@ function styles(){const c={};M.forEach(m=>m.styles.forEach(k=>c[k]=(c[k]||0)+1))
   <div class="box"><h2>邱德光設計・實際案例</h2><p class="sub">3D 效果圖與完工實景對照，前台首頁與預約頁會用來說明第二階段。拖曳把手比較。</p><div class="cases">${[['living','客廳'],['green','電視主牆'],['dining','餐廚'],['bed','主臥']].map(([k,t])=>`<figure>${cmp(`<img src="img/${k}_3d.jpg" alt="${t} 3D 效果圖">`,`<img src="img/${k}_real.jpg" alt="${t} 完工實景">`,'3D 效果圖','完工實景')}<figcaption class="note">${t}</figcaption></figure>`).join('')}</div><p class="note" style="margin-top:8px">照片取自 TK 設計流程簡報（邱德光設計）。</p></div>`;}
 
 /* ---------- accounts ---------- */
-/* ---------- 金流與訂單（示意，方案與金流商待討論） ---------- */
-let PAY_CACHE=null;
-function PAY_ORDERS(){if(PAY_CACHE)return PAY_CACHE;
-  const PL=[['點數包 100 點',300],['點數包 300 點',800],['月費',490],['年費',4900]];
-  const MT=['信用卡','LINE Pay','ATM 轉帳'];
-  const ST=['已付款','已付款','已付款','已付款','已付款','待付款','付款失敗','已退款'];
-  const O=[];M.forEach((m,i)=>{const h=(i*7919+13)%97;if(h%3)return;
-    const pl=PL[h%PL.length],st=ST[(h*5+3)%ST.length],t=TODAY-((h*37)%(20*24))*36e5;
-    O.push({no:'JC'+String(20261200+O.length+1).slice(-6)+String(h).padStart(2,'0'),m,plan:pl[0],amt:pl[1],via:MT[h%MT.length],st,t,inv:st==='已付款'||st==='已退款'?'AB-'+String(10000000+(h+11)*104729%9e6).slice(0,8):''});});
-  return PAY_CACHE=O.sort((a,b)=>b.t-a.t);}
-function pay(){if(!can(5))return '<div class="box empty">目前身分不能查看金流與訂單。</div>';
-  const O=PAY_ORDERS(),paid=O.filter(o=>o.st==='已付款'),rev=paid.reduce((a,o)=>a+o.amt,0),refund=O.filter(o=>o.st==='已退款');
-  const payers=new Set(paid.map(o=>o.m.id)).size,todo=O.filter(o=>o.st==='待付款'||o.st==='付款失敗');
-  const SC={'已付款':'s2','待付款':'s0','付款失敗':'s1','已退款':'s4'};
-  const L=A.pf?O.filter(o=>o.st===A.pf):O;
-  return `<div class="head"><div><h1>近 30 天營收約 NT$ ${rev.toLocaleString()}</h1><p>已付款 ${paid.length} 筆 · 付費會員 ${payers} 位 · <b style="color:var(--brass)">待處理 ${todo.length}</b>（待付款 ${O.filter(o=>o.st==='待付款').length}・付款失敗 ${O.filter(o=>o.st==='付款失敗').length}） · 已退款 ${refund.length} 筆 NT$ ${refund.reduce((a,o)=>a+o.amt,0).toLocaleString()}<br><span class="note">方案、價格與金流商仍待討論，以下為示意資料</span></p></div></div>
-  <div class="box"><div class="vh"><div><h2 style="margin:0">訂單紀錄</h2><p class="sub">每筆付款都對應一張訂單；只有金流商回傳並經後台驗證，狀態才會變成「已付款」並開立電子發票。</p></div>
-  <div class="tools">${['','已付款','待付款','付款失敗','已退款'].map(s=>`<button class="btn ${A.pf===s?'':'ghost'} sm" data-a="pf:${s}">${s||'全部'} ${s?O.filter(o=>o.st===s).length:O.length}</button>`).join('')}</div></div>
-  ${L.length?`<div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>訂單編號</th><th>會員</th><th>方案</th><th style="text-align:right">金額</th><th>付款方式</th><th>狀態</th><th>電子發票</th><th>時間</th></tr></thead><tbody>${L.map(o=>`<tr class="rw" data-a="open:${o.m.id}" tabindex="0"><td data-l="訂單編號">${o.no}</td><td class="nm" data-l="會員"><b>${esc(o.m.name)}</b><span>${maskP(o.m.phone)}</span></td><td data-l="方案">${o.plan}</td><td data-l="金額" style="text-align:right;white-space:nowrap">NT$ ${o.amt.toLocaleString()}</td><td data-l="付款方式">${o.via}</td><td data-l="狀態"><span class="st ${SC[o.st]}">${o.st}</span></td><td data-l="電子發票">${o.inv||'—'}</td><td data-l="時間" style="white-space:nowrap">${fmtT(o.t)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">這個狀態目前沒有訂單。</div>'}</div>
-  <div class="grid2"><div class="box"><h2>待討論事項</h2><p class="sub">定案後再接上真正的金流商</p><ul style="margin:8px 0 0;padding-left:20px;line-height:1.9"><li>方案：月費／年費／點數包</li><li>金流帳號由杰初或新達開立</li><li>金流商：綠界／藍新／LINE Pay</li><li>是否支援自動續訂、退款規則</li></ul></div>
-  <div class="box"><h2>開通規則</h2><p class="sub">避免付款結果被偽造或漏接</p><ul style="margin:8px 0 0;padding-left:20px;line-height:1.9"><li>付費權限只在金流商 Webhook 回傳、後台核對簽章與金額後開通</li><li>付款失敗或逾時：訂單失效，會員維持免費</li><li>退款：收回付費權限並作廢或折讓發票</li></ul></div></div>`;}
-
 function acct(){const P=['看會員名單','看完整手機','匯出名單','改跟進狀態','管理風格圖庫','看 AI 成本'];
   return `<div class="head"><div><h1>帳號與權限</h1><p>查看會員資料與匯出都會留下紀錄</p></div></div>
   <div class="grid2"><div class="box scroll"><h2>後台人員</h2><table class="stack"><thead><tr><th>姓名</th><th>角色</th><th>帳號</th></tr></thead><tbody>${STAFF.map(s=>`<tr><td>${s[0]}</td><td data-l="角色">${s[1]}</td><td data-l="帳號">${s[2]}</td></tr>`).join('')}</tbody></table>
@@ -745,7 +723,7 @@ function exportCSV(){const L=filtered();const head=['會員編號','姓名','手
   A.modal=csv;render();}
 function modal(){$('modal').innerHTML=A.modal?`<div class="modal" data-a="close"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">已匯出 ${A.modal.split('\n').length-1} 筆會員</h2><p class="note">未同意行銷訊息的會員，手機欄位不匯出。若瀏覽器沒有自動下載，可複製下方內容貼到 Excel。</p><textarea readonly id="csv">${esc(A.modal)}</textarea><div class="tools"><button class="btn" data-a="copy">複製內容</button><button class="btn ghost" data-a="close">關閉</button></div></div></div>`:'';}
 
-function render(){side();const v=A.view;$('main').innerHTML=v==='dash'?dash():v==='members'?members():v==='member'?member():v==='book'?book():v==='contracting'?contracting():v==='ai'?ai():v==='pay'?pay():v==='styles'?styles():acct();modal();if(v==='dash')drawTrend();}
+function render(){side();const v=A.view;$('main').innerHTML=v==='dash'?dash():v==='members'?members():v==='member'?member():v==='book'?book():v==='contracting'?contracting():v==='ai'?ai():v==='styles'?styles():acct();modal();if(v==='dash')drawTrend();}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const [a,v]=t.dataset.a.split(/:(.*)/s);
   if(a==='close'&&e.target!==t)return;
   if(a==='go'){A.view=v;render();scrollTo(0,0);}
@@ -763,7 +741,6 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   if(a==='vm'){const m=M.find(y=>y.id===A.cur),G=m.gens;A.vm=v;if(v==='cmp'){const sv=G.map((g,i)=>g.saved?i:-1).filter(i=>i>=0);A.vb=A.vi;A.va=sv.find(i=>i!==A.vi)??(A.vi>0?A.vi-1:1);}render();}
   if(a==='vpick'){const i=+v;if(A.vm==='cmp'){if(i!==A.va&&i!==A.vb){A.va=A.vb;A.vb=i;}}else A.vi=i;render();}
   if(a==='bf'){A.bf=v;render();}
-  if(a==='pf'){A.pf=v;render();}
   if(a==='note'){const x=$('nt').value.trim();if(!x)return;const m=M.find(y=>y.id===A.cur);m.notes.push({t:TODAY+Math.floor((Date.now()/1000)%3600)*1000,who:A.role==='設計師'?'王設計師':'Amy 林',txt:x});if(m.status==='新名單')m.status='已聯絡';CRM_save(m,m.notes[m.notes.length-1]);render();toast('已儲存跟進紀錄');}
   if(a&&a.indexOf('sk')===0&&can(4)){const [k0,img]=v.split('|'),k=decodeURIComponent(k0),[st,sp]=k.split('|'),o=SK()[k];
     if(a==='skUp'){A.skKey=k;$('skFile').click();return;}
@@ -785,7 +762,7 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.id==='skFile'&&t.files&&t.files[0]&&A.skKey){const k=A.skKey,[st,sp]=k.split('|');SK_shrink(t.files[0]).then(u=>{if(!u){toast('這個檔案讀不出來，請換一張圖片');return;}
     try{SK_save(k,{st:'review',src:u,by:'upload',t:Date.now(),who:SK_who()});}catch(err){toast('瀏覽器空間不夠，請換小一點的圖');return;}log(`上傳「${st}・${sp}」預設線稿（待審）`);render();toast(`已上傳「${st}・${sp}」線稿，審核後才會上架`);});t.value='';}
 });
-function fromHash(){const h=location.hash.slice(1);if(['dash','members','book','ai','pay','styles','acct'].includes(h)){A.view=h;return true;}if(h==='contracting'){A.view='contracting';A.contractOpen=true;A.ctView='board';return true;}return false;}
+function fromHash(){const h=location.hash.slice(1);if(['dash','members','book','ai','styles','acct'].includes(h)){A.view=h;return true;}if(h==='contracting'){A.view='contracting';A.contractOpen=true;A.ctView='board';return true;}return false;}
 fromHash();addEventListener('hashchange',()=>{if(fromHash()){render();scrollTo(0,0);}});
 render();
 }
