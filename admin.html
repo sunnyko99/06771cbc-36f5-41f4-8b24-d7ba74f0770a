@@ -292,6 +292,19 @@ body.need-login .app,body.need-login .mbar{display:none!important}
 .lgdemo button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--ink)}.lgdemo button:hover{border-color:var(--brass)}
 .ubar .uout{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px;font-size:13px;cursor:pointer;color:var(--ink);margin-left:4px}.ubar .uout:hover{border-color:var(--brass)}
 .fe0{display:grid;gap:6px;justify-items:center;text-align:center;padding:40px 16px;color:var(--mute)}.fe0 svg{opacity:.55;margin-bottom:4px}.fe0 b{font-size:16px;color:var(--ink)}.fe0 span{font-size:14px}
+.acpc{font-variant-numeric:tabular-nums}.acct-cus{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:color-mix(in srgb,var(--brass) 14%,transparent);color:var(--brass);font-size:12px}
+td[data-l="權限"] .lnk{margin-left:8px;background:none;border:0;padding:0;color:var(--deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-size:14px}
+tr.acprow td{background:var(--tint);padding:14px!important}
+.acpbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.acpbox b{display:block;margin-bottom:4px}
+.acpck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:10px 0}.acpck label{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}.acpck input{width:17px;height:17px;accent-color:var(--deep)}
+.acppl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.acppl span{border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:13px}.acppl span.cus{border-color:var(--brass);color:var(--brass)}
+@media(max-width:700px){.acpbox{grid-template-columns:minmax(0,1fr)}.acpck{grid-template-columns:minmax(0,1fr)}table.stack tr.acprow td{padding-left:4px!important}}
+.ack{display:inline-block;min-width:2.6em;text-align:center;margin-right:8px;padding:0 6px;border-radius:6px;font-size:12px;font-weight:600;line-height:20px}
+.ack.k1{background:color-mix(in srgb,var(--green) 12%,transparent);color:var(--green)}.ack.k2{background:color-mix(in srgb,var(--brass) 16%,transparent);color:var(--brass)}.ack.k3{background:color-mix(in srgb,#2f6fb0 14%,transparent);color:#2f6fb0}
+tr.acgh td{background:var(--tint);font-weight:700;font-size:13px;color:var(--mute);text-align:left!important;padding:6px 12px!important}
+.acpck{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}.acpg{display:grid;gap:6px}.acpgh{font-size:12px;font-weight:700;color:var(--mute)}
+.acact{white-space:nowrap}.acact .btn{margin-left:6px}
+.lnk{background:none;border:0;padding:0;color:var(--deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
 .rdn{display:none!important}
 </style>
 </head>
@@ -301,7 +314,7 @@ body.need-login .app,body.need-login .mbar{display:none!important}
 <label class="fld">帳號（Email）<input id="lgMail" type="email" autocomplete="username" placeholder="name@jiechu.tw"></label>
 <label class="fld">密碼<input id="lgPw" type="password" autocomplete="current-password" placeholder="請輸入密碼"></label>
 <p class="err" id="lgErr" role="alert"></p><button class="btn" type="submit" style="width:100%">登入</button>
-<p class="note lghelp">忘記密碼或沒有帳號，請聯絡管理員。</p>
+<p class="note lghelp"><button type="button" class="lnk" id="lgForgot">忘記密碼？</button>　沒有帳號請聯絡管理員。</p>
 <div class="lgdemo"><span class="note">示範帳號（點一下帶入）</span><div id="lgDemo"></div></div></form></div>
 <div class="app">
 <aside id="side"></aside>
@@ -484,12 +497,15 @@ function CRM_save(m,note){const d=dbGet(),C=d.crm||{},k=CRM_KEY(m),o=C[k]||{};
 const VIS=Math.round(M.length*3.6);
 let quota=3; /* 註冊贈送點數：免費會員只看預設線稿，用點數才會試生 AI 彩色圖 */const off=new Set();const LOG=[{t:TODAY-2*36e5,who:'Amy 林',act:'匯出會員名單（篩選：預算 151–200 萬，18 筆）'},{t:TODAY-DAY-5*36e5,who:'Kevin 陳',act:'查看會員 '+M[3].id+' 詳細資料'}];
 const STAFF=[['Sunny','管理員','sunny@jiechu.tw',1],['Amy 林','業務','amy@jiechu.tw',1],['Kevin 陳','業務','kevin@jiechu.tw',1],['王設計師','設計師','design@partner.tw',1]];
-const PERM={'管理員':[1,1,1,1,1,1],'業務':[1,1,1,1,0,0],'設計師':[1,0,0,0,1,0]};
+const PERM={'管理員':[1,1,1,1,1,1,1],'業務':[1,1,1,1,0,0,1],'設計師':[1,0,0,0,1,0,1]};
+const N_P=7,PERM0=JSON.parse(JSON.stringify(PERM)),padP=(a,d)=>Array.from({length:N_P},(_,i)=>a&&a[i]!==undefined?a[i]:d[i]);
 /* 帳號與權限：人員與角色權限存在共用資料（acct），重新整理不會消失；管理員固定全部可用 */
-{const ac=dbGet().acct;if(ac){if(Array.isArray(ac.staff)&&ac.staff.length){STAFF.length=0;ac.staff.forEach(x=>STAFF.push(x));}if(ac.perm)['業務','設計師'].forEach(r=>{if(Array.isArray(ac.perm[r]))PERM[r]=ac.perm[r].slice(0,6);});}}
+{const ac=dbGet().acct;if(ac){if(Array.isArray(ac.staff)&&ac.staff.length){STAFF.length=0;ac.staff.forEach(x=>STAFF.push(x));}if(ac.perm)['業務','設計師'].forEach(r=>{if(Array.isArray(ac.perm[r]))PERM[r]=padP(ac.perm[r],PERM0[r]);});}}
 const AC_save=()=>dbSet({acct:{staff:STAFF,perm:{'業務':PERM['業務'],'設計師':PERM['設計師']}}});
 const A={view:'dash',role:'管理員',q:'',f:{budget:'',size:'',movein:'',style:'',status:'',book:'',mkt:''},sort:['joined',-1],page:0,cur:null,bf:'待聯絡',pf:'',modal:null,toast:'',navOpen:'data',navView:'dash',ctView:'board',ctJob:null,ctTab:'now'};
-const can=i=>PERM[A.role][i];
+/* 權限跟人走：STAFF[i][4] 是這個人的權限（6 碼陣列）；null＝跟著角色預設。管理員固定全開 */
+const PP=s=>!s?Array(N_P).fill(0):s[1]==='管理員'?Array(N_P).fill(1):(Array.isArray(s[4])?padP(s[4],PERM[s[1]]||PERM0['業務']):PERM[s[1]]);
+const can=i=>A.me?PP(A.me)[i]:PERM[A.role][i];
 function planFor(m,g){const bak=[S.profile,S.answers,S.cur,S.styles];S.profile={size:m.size};S.answers=m.answers;S.cur={k:g?g.k:m.styles[0]};S.styles=m.styles;const P=makePlan(g?g.flip:m.planFlip);[S.profile,S.answers,S.cur,S.styles]=bak;return P;}
 const maskP=p=>can(1)?`${p.slice(0,4)}-${p.slice(4,7)}-${p.slice(7)}`:`${p.slice(0,4)}-***-${p.slice(7)}`;
 const ago=t=>{const d=Math.floor((TODAY-t)/DAY);return d<=0?'今天':d===1?'昨天':d+' 天前';};
@@ -698,7 +714,7 @@ M.filter(m=>m.status==='已成交').forEach(ensureProject);
 /* 左側選單一次只展開一個群組：A.navOpen = 'data'|'mem'|'acct'|'contract'|null；切換頁面時自動展開該頁所屬群組 */
 
 /* ===== 依「角色權限」決定看得到哪些頁面：選單只出現有權限的項目，沒權限的頁面導到第一個可用頁 ===== */
-const V_PERM={dash:0,ana:0,members:0,member:0,book:0,bkv:0,feed:0,mlog:0,contracting:0,ai:5,pay:5,pov:5,styles:4};
+const V_PERM={dash:0,ana:0,members:0,member:0,book:0,bkv:0,feed:0,mlog:0,contracting:0,ai:5,pay:5,pov:5,styles:6};
 function VOK(v){if(['acct','roles','audit'].includes(v))return A.role==='管理員';const i=V_PERM[v];return i===undefined?true:!!can(i);}
 const V_HOME=['dash','members','book','feed','ai','styles','contracting','acct'];
 function VFIRST(){return V_HOME.find(VOK)||null;}
@@ -1002,27 +1018,35 @@ function pay(){if(!can(5))return '<div class="box empty">目前身分不能查�
   <div class="grid2 rdn rdbox"><div class="box"><h2>待討論事項</h2><p class="sub">定案後再接上真正的金流商</p><ul style="margin:8px 0 0;padding-left:20px;line-height:1.9"><li>方案：月費／年費／點數包</li><li>金流帳號由杰初或新達開立</li><li>金流商：綠界／藍新／LINE Pay</li><li>是否支援自動續訂、退款規則</li></ul></div>
   <div class="box"><h2>開通規則</h2><p class="sub">避免付款結果被偽造或漏接</p><ul style="margin:8px 0 0;padding-left:20px;line-height:1.9"><li>付費權限只在金流商 Webhook 回傳、後台核對簽章與金額後開通</li><li>付款失敗或逾時：訂單失效，會員維持免費</li><li>退款：收回付費權限並作廢或折讓發票</li></ul></div></div>`;}
 
-const AC_P=[['看會員名單','會員名單、會員明細、預約管理、會員紀錄（姓名、房屋、預算、風格、版本紀錄）'],['看完整手機','完整手機號碼（沒有這項會顯示 0912-***-678）'],['匯出名單','依篩選結果匯出會員 CSV'],['改跟進狀態','改會員狀態、預約進度、負責業務、跟進紀錄與會員資料'],['管理風格圖庫','風格上下架、上傳與審核預設線稿'],['看 AI 成本','AI 用量與成本、訂單記錄']];
+const AC_P=[['看會員名單','會員名單、會員明細、預約管理、會員紀錄（姓名、房屋、預算、風格、版本紀錄）'],['看完整手機','完整手機號碼（沒有這項會顯示 0912-***-678）'],['匯出名單','依篩選結果匯出會員 CSV'],['改跟進狀態','改會員狀態、預約進度、負責業務、跟進紀錄與會員資料'],['管理風格圖庫','風格上下架、上傳與審核預設線稿'],['看 AI 成本','AI 用量與成本、訂單記錄'],['看風格圖庫','風格與預設線稿（只能看）']];
+const AC_K=['看','看','匯出','改','管理','看','看'];
+const AC_G=[['會員與預約',[0,3,1,2]],['風格圖庫',[6,4]],['AI 用量與訂單',[5]]];
+const AC_DEP={1:0,2:0,3:0,4:6};/* 開「改／匯出／完整手機」會一併開「看會員名單」；開「管理風格圖庫」會一併開「看風格圖庫」 */
+function AC_set(p,j,on){p[j]=on?1:0;if(on&&AC_DEP[j]!==undefined)p[AC_DEP[j]]=1;if(!on)Object.keys(AC_DEP).forEach(k=>{if(AC_DEP[k]===j)p[+k]=0;});return p;}
+const AC_admins=()=>STAFF.filter(x=>x[1]==='管理員'&&x[3]!==0).length;
+const AC_KC={'看':'k1','改':'k2','匯出':'k3','管理':'k2'};
+const acLbl=i=>`<span class="ack ${AC_KC[AC_K[i]]}">${AC_K[i]}</span>${AC_P[i][0]}`;
 const AC_ROLE={'管理員':'全部功能，含帳號與權限、刪除會員、改會員手機','業務':'杰初業務：聯絡與跟進會員','設計師':'外部合作設計師'};
 
 /* 右上角：歡迎光臨（依目前身分顯示該角色第一位啟用中的人員） */
 function ME(){if(A.me)return {name:A.me[0],role:A.me[1],mail:A.me[2]};const s=STAFF.find(x=>x[1]===A.role&&x[3]!==0)||[A.role,A.role];return {name:s[0],role:A.role};}
 function UBAR(){const me=ME();return `<div class="ubar"><span class="uav" aria-hidden="true">${esc(me.name.slice(0,1))}</span><span>歡迎光臨，<b>${esc(me.name)}</b></span><span class="urole">${esc(me.role)}</span><button type="button" class="uout" data-a="logout">登出</button></div>`;}
-function acSee(r){const p=PERM[r],L=AC_P.map(([n,d],i)=>[p[i],d]);
+function acSee(r,pp){const p=pp||PERM[r],L=AC_P.map(([n,d],i)=>[p[i],d]);
   if(!p[0])L[0]=[0,'會員名單、會員明細、預約管理、會員紀錄'];
   if(p[0]&&!p[1])L[1]=[1,'手機只看得到部分號碼（0912-***-678）'];
+  if(p[4])L[6]=[0,''];
   if(r==='管理員')L.push([1,'帳號與權限設定、刪除會員、改會員手機']);
-  return `<ul class="acsee">${L.filter(x=>x[0]).map(x=>`<li class="y">${x[1]}</li>`).join('')}${L.filter(x=>!x[0]).map(x=>`<li class="n">${x[1]}</li>`).join('')}</ul>`;}
+  return `<ul class="acsee">${L.filter(x=>x[0]&&x[1]).map(x=>`<li class="y">${x[1]}</li>`).join('')}${L.filter(x=>!x[0]&&x[1]).map(x=>`<li class="n">${x[1]}</li>`).join('')}</ul>`;}
 function acct(){const adm=A.role==='管理員',R=Object.keys(PERM);
-  const form=A.acAdd&&adm?`<div class="box acform"><h2>新增人員</h2><div class="acf"><label class="fld">姓名<input id="acName" maxlength="20" placeholder="例如：陳小美"></label><label class="fld">登入帳號（Email）<input id="acMail" type="email" maxlength="60" placeholder="name@jiechu.tw"></label><label class="fld">角色<select id="acRole">${R.map(r=>`<option ${r==='業務'?'selected':''}>${r}</option>`).join('')}</select></label></div>${A.acErr?`<p class="err">${esc(A.acErr)}</p>`:''}<div class="tools" style="margin-top:12px;justify-content:flex-end"><button class="btn ghost" data-a="acCancel">取消</button><button class="btn" data-a="acSave">新增</button></div></div>`:'';
-  return `${PT('後台人員',{desc:`可登入後台的人員與角色；各角色能看什麼請到「角色權限」設定`,right:adm&&!A.acAdd?`<button class="btn" data-a="acAdd">＋ 新增人員</button>`:''})}
+  const form=A.acAdd&&adm?`<div class="box acform"><h2>新增人員</h2><div class="acf"><label class="fld">姓名<input id="acName" maxlength="20" placeholder="例如：陳小美"></label><label class="fld">登入帳號（Email）<input id="acMail" type="email" maxlength="60" placeholder="name@jiechu.tw"></label><label class="fld">角色<select id="acRole">${R.map(r=>`<option ${r==='業務'?'selected':''}>${r}</option>`).join('')}</select></label></div><p class="note" style="margin:8px 0 0">新增後會寄「設定密碼」信到這個 Email，本人設定密碼後即可登入。</p>${A.acErr?`<p class="err">${esc(A.acErr)}</p>`:''}<div class="tools" style="margin-top:12px;justify-content:flex-end"><button class="btn ghost" data-a="acCancel">取消</button><button class="btn" data-a="acSave">新增</button></div></div>`:'';
+  return `${PT('後台人員',{desc:`每個人的角色與權限；新增或改角色時套用「角色權限」的預設，再可個別調整`,right:adm&&!A.acAdd?`<button class="btn" data-a="acAdd">＋ 新增人員</button>`:''})}
   ${form}
-  <div class="box scroll"><h2>人員名單 <span class="note">${STAFF.filter(s=>s[3]!==0).length} 位啟用</span></h2><table class="stack"><thead><tr><th>姓名</th><th>登入帳號</th><th>角色</th><th>狀態</th><th></th></tr></thead><tbody>${STAFF.map((s,i)=>{const on=s[3]!==0,self=s===A.me||(A.me&&s[2]===A.me[2]);return `<tr class="${on?'':'acoff'}"><td class="nm"><b>${esc(s[0])}</b>${s[1]==='設計師'?'<span>外部合作</span>':''}</td><td data-l="登入帳號">${esc(s[2])}</td><td data-l="角色">${adm&&!self?`<select data-acrole="${i}" aria-label="${esc(s[0])} 的角色">${R.map(r=>`<option ${r===s[1]?'selected':''}>${r}</option>`).join('')}</select>`:s[1]}</td><td data-l="狀態"><span class="st ${on?'s2':'s4'}">${on?'啟用':'停用'}</span></td><td>${adm&&!self?`<button class="btn ghost sm" data-a="acOn:${i}">${on?'停用':'啟用'}</button>`:''}</td></tr>`;}).join('')}</tbody></table>${adm?'':'<p class="note">目前身分只能查看；新增人員與設定權限限管理員。</p>'}</div>`;}
+  <div class="box scroll"><h2>人員名單 <span class="note">${STAFF.filter(s=>s[3]!==0).length} 位啟用</span></h2><table class="stack"><thead><tr><th>姓名</th><th>登入帳號</th><th>角色</th><th>權限</th><th>最後登入</th><th>狀態</th><th></th></tr></thead><tbody>${STAFF.map((s,i)=>{const on=s[3]!==0,self=s===A.me||(A.me&&s[2]===A.me[2]),pp=PP(s),cus=Array.isArray(s[4])&&s[1]!=='管理員',op=A.acP===i;return `<tr class="${on?'':'acoff'}"><td class="nm"><b>${esc(s[0])}</b>${s[1]==='設計師'?'<span>外部合作</span>':''}</td><td data-l="登入帳號">${esc(s[2])}</td><td data-l="角色">${adm&&!self?`<select data-acrole="${i}" aria-label="${esc(s[0])} 的角色">${R.map(r=>`<option ${r===s[1]?'selected':''}>${r}</option>`).join('')}</select>`:s[1]}</td><td data-l="權限"><span class="acpc">${s[1]==='管理員'?'全部':`${pp.filter(Boolean).length} / ${N_P} 項`}</span>${cus?'<span class="acct-cus">個人調整</span>':''}${adm&&s[1]!=='管理員'?`<button class="lnk" data-a="acP:${i}" aria-expanded="${op}">${op?'收合':'設定'}</button>`:''}</td><td data-l="最後登入" class="note">${s[5]?fmtT(s[5]):'尚未登入'}</td><td data-l="狀態"><span class="st ${on?'s2':'s4'}">${on?'啟用':'停用'}</span></td><td class="acact">${adm?`<button class="btn ghost sm" data-a="acPw:${i}">重設密碼</button>`:''}${adm&&!self?`<button class="btn ghost sm" data-a="acOn:${i}">${on?'停用':'啟用'}</button>`:''}</td></tr>${op?`<tr class="acprow"><td colspan="7"><div class="acpbox"><div><b>${esc(s[0])} 的權限</b><span class="note">${cus?'已個人調整':'目前跟著「'+s[1]+'」預設'}</span><div class="acpck">${AC_G.map(([g,ix])=>`<div class="acpg"><span class="acpgh">${g}</span>${ix.map(j=>`<label><input type="checkbox" data-pp="${i}|${j}" ${pp[j]?'checked':''}> ${acLbl(j)}</label>`).join('')}</div>`).join('')}</div>${cus?`<button class="btn ghost sm" data-a="acPReset:${i}">改回「${s[1]}」預設</button>`:''}</div><div><b>看得到的資料</b>${acSee(s[1],pp)}</div></div></td></tr>`:''}`;}).join('')}</tbody></table>${adm?'':'<p class="note">目前身分只能查看；新增人員與設定權限限管理員。</p>'}</div>`;}
 function roles(){const adm=A.role==='管理員',R=Object.keys(PERM);
-  return `${PT('角色權限',{desc:'勾選業務、設計師能做的事；下方即時列出各角色看得到的資料'})}
-  <div class="box scroll"><h2>權限設定</h2><table class="mx acmx"><thead><tr><th>權限</th>${R.map(r=>`<th>${r}</th>`).join('')}</tr></thead><tbody>${AC_P.map(([p],i)=>`<tr><td>${p}</td>${R.map(r=>`<td>${r==='管理員'||!adm?`<span class="${PERM[r][i]?'y':'n'}">${PERM[r][i]?'✓':'—'}</span>`:`<input type="checkbox" data-perm="${r}|${i}" ${PERM[r][i]?'checked':''} aria-label="${r}：${p}">`}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="note rdn">管理員固定全部可用；業務、設計師勾選後立即生效並存檔，用該角色的帳號登入即可預覽。</p>${adm?'':'<p class="note">目前身分只能查看；設定權限限管理員。</p>'}</div>
-  <h2 class="ach">各角色看得到的資料</h2>
-  <div class="acgrid">${R.map(r=>`<div class="box accard"><h3>${r} <span class="note">${STAFF.filter(s=>s[1]===r&&s[3]!==0).length} 位</span></h3><p class="note">${AC_ROLE[r]}</p>${acSee(r)}</div>`).join('')}</div>`;}
+  return `${PT('角色權限',{desc:'各角色的預設權限：新增人員或改角色時帶入；個人權限到「後台人員」調整'})}
+  <div class="box scroll"><h2>角色預設權限</h2><table class="mx acmx"><thead><tr><th>權限</th>${R.map(r=>`<th>${r}</th>`).join('')}</tr></thead><tbody>${AC_G.map(([g,ix])=>`<tr class="acgh"><td colspan="${R.length+1}">${g}</td></tr>`+ix.map(i=>`<tr><td>${acLbl(i)}</td>${R.map(r=>`<td>${r==='管理員'||!adm?`<span class="${PERM[r][i]?'y':'n'}">${PERM[r][i]?'✓':'—'}</span>`:`<input type="checkbox" data-perm="${r}|${i}" ${PERM[r][i]?'checked':''} aria-label="${r}：${AC_P[i][0]}">`}</td>`).join('')}</tr>`).join('')).join('')}<tr class="acgh"><td colspan="${R.length+1}">帳號與權限</td></tr><tr><td><span class="ack k2">管理</span>後台人員、角色權限、操作紀錄</td>${R.map(r=>`<td><span class="${r==='管理員'?'y':'n'}">${r==='管理員'?'✓':'—'}</span></td>`).join('')}</tr></tbody></table><p class="note rdn">管理員固定全部可用；勾「改／匯出／完整手機」會一併開「看會員名單」，取消「看」會一併取消依賴它的項目。</p>${adm?'':'<p class="note">目前身分只能查看；設定權限限管理員。</p>'}</div>
+  <h2 class="ach">各角色預設看得到的資料</h2>
+  <div class="acgrid">${R.map(r=>{const P=STAFF.filter(s=>s[1]===r&&s[3]!==0);return `<div class="box accard"><h3>${r} <span class="note">${P.length} 位</span></h3><p class="note">${AC_ROLE[r]}</p><div class="acppl">${P.map(s=>`<span class="${Array.isArray(s[4])&&r!=='管理員'?'cus':''}" title="${Array.isArray(s[4])&&r!=='管理員'?'已個人調整權限':'跟著角色預設'}">${esc(s[0])}${Array.isArray(s[4])&&r!=='管理員'?' ✎':''}</span>`).join('')||'<span class="note">目前沒有人員</span>'}</div>${acSee(r)}</div>`;}).join('')}</div>`;}
 function auditAll(){const C=dbGet().crm||{},delIds=new Set(Object.entries(C).filter(([k,o])=>o.del&&o.delAt).map(([k])=>k.startsWith('LIVE-')?'M-LIVE':k));
   /* LOG 只留查看、匯出等；修改與刪除改由會員資料上的紀錄產生，重新整理也不會消失 */
   const L=LOG.filter(l=>!l.act.startsWith('修改會員')&&!(l.act.startsWith('刪除會員')&&delIds.has(l.act.split(/[ （]/)[1]))).map(l=>({t:l.t,who:l.who,act:l.act}));
@@ -1064,6 +1088,7 @@ function render(){
   if(keep.length&&DF_LAST&&DF_KEY()!==DF_LAST.key){if(confirm('這頁有未存檔的變更，確定要離開嗎？\n按「取消」留在原頁繼續編輯。')){restore=[];}else Object.assign(A,DF_LAST.st);}
   else if(DF_LAST&&DF_KEY()!==DF_LAST.key)restore=[];
   DF_LAST={key:DF_KEY(),st:{view:A.view,po:A.po,cur:A.cur,navOpen:A.navOpen,navView:A.navView,ctView:A.ctView,ctJob:A.ctJob,ctTab:A.ctTab,edit:A.edit,delAsk:A.delAsk}};
+  if(A.me&&A.me[3]===0&&window.LG_kick){window.LG_kick();return;}
   if(A.me&&!VOK(A.view)){const f=VFIRST();if(f){A.view=f;if(f==='contracting'){A.ctView='board';A.ctJob=null;}}}
   side();NAV_FILTER();const v=A.view;$('main').innerHTML=UBAR()+(!VFIRST()?`${PT('沒有可用的功能')}<div class="box empty">這個帳號目前沒有任何權限，請聯絡管理員到「角色權限」設定。</div>`:(!can(0)&&['members','member','book','bkv','feed','mlog'].includes(v))?`${PT('會員')}<div class="box empty">目前身分不能查看會員資料。</div>`:v==='dash'||v==='ana'?dash():v==='members'?members():v==='member'?member():v==='book'?book():v==='contracting'?contracting():v==='ai'?ai():v==='styles'?styles():v==='feed'?feed():v==='bkv'?bkView():v==='mlog'?mlog():v==='audit'?audit():v==='roles'?roles():acct());modal();if(v==='ana')drawTrend();
   restore.forEach(([id,v])=>{const el=document.getElementById(id);if(!el)return;if(el.type==='checkbox'||el.type==='radio')el.checked=v;else el.value=v;});DF_mark();}
@@ -1156,11 +1181,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
   if(a==='acCancel'){A.acAdd=false;A.acErr='';DF_SUBMIT=document.querySelector('.acform');render();}
   if(a==='acSave'){const n=$('acName').value.trim(),m=$('acMail').value.trim(),r=$('acRole').value;
     A.acErr=!n?'請填姓名':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'請填正確的 Email':STAFF.some(s=>s[2].toLowerCase()===m.toLowerCase())?'這個帳號已經存在':'';
-    if(A.acErr){render();return;}STAFF.push([n,r,m,1]);AC_save();log(`新增後台人員 ${n}（${r}）`);A.acAdd=false;DF_SUBMIT=document.querySelector('.acform');render();toast(`已新增 ${n}（${r}）`);}
-  if(a==='acOn'){const s=STAFF[+v];if(!s)return;s[3]=s[3]===0?1:0;AC_save();log(`${s[3]?'啟用':'停用'}後台人員 ${s[0]}`);render();toast(`${s[0]} 已${s[3]?'啟用':'停用'}`);}});
+    if(A.acErr){render();return;}STAFF.push([n,r,m,1,null,0]);AC_save();log(`新增後台人員 ${n}（${r}），寄出設定密碼信`);A.acAdd=false;DF_SUBMIT=document.querySelector('.acform');render();toast(`已新增 ${n}（${r}），並寄出設定密碼信（示範）`);}
+  if(a==='acP'){A.acP=A.acP===+v?null:+v;render();return;}
+  if(a==='acPReset'){const s=STAFF[+v];if(!s)return;s[4]=null;AC_save();log(`把 ${s[0]} 的權限改回「${s[1]}」預設`);render();toast(`${s[0]} 已改回「${s[1]}」預設權限`);return;}
+  if(a==='acPw'){const s=STAFF[+v];if(!s)return;log(`寄出重設密碼信給 ${s[0]}`);toast(`已寄出重設密碼信到 ${s[2]}（示範）`);return;}
+  if(a==='acOn'){const s=STAFF[+v];if(!s)return;if(s[1]==='管理員'&&s[3]!==0&&AC_admins()<=1){toast('至少要保留一位啟用中的管理員');return;}s[3]=s[3]===0?1:0;AC_save();log(`${s[3]?'啟用':'停用'}後台人員 ${s[0]}`);render();toast(`${s[0]} 已${s[3]?'啟用':'停用'}`);}});
 document.addEventListener('change',e=>{const t=e.target;if(A.role!=='管理員')return;
-  if(t.dataset.acrole!==undefined){const s=STAFF[+t.dataset.acrole];if(!s)return;const from=s[1];s[1]=t.value;AC_save();log(`把 ${s[0]} 的角色從「${from}」改為「${t.value}」`);render();toast(`${s[0]} 改為「${t.value}」`);}
-  if(t.dataset.perm){const [r,i]=t.dataset.perm.split('|');if(r==='管理員')return;PERM[r][+i]=t.checked?1:0;AC_save();log(`${t.checked?'開啟':'關閉'}「${r}」的「${AC_P[+i][0]}」權限`);render();toast(`「${r}」${t.checked?'可以':'不能'}${AC_P[+i][0]}`);}});
+  if(t.dataset.acrole!==undefined){const s=STAFF[+t.dataset.acrole];if(!s)return;const from=s[1];if(from==='管理員'&&t.value!=='管理員'&&s[3]!==0&&AC_admins()<=1){t.value=from;toast('至少要保留一位啟用中的管理員');return;}s[1]=t.value;s[4]=null;AC_save();log(`把 ${s[0]} 的角色從「${from}」改為「${t.value}」，權限套用角色預設`);render();toast(`${s[0]} 改為「${t.value}」，權限已套用預設`);}
+  if(t.dataset.pp){const [i,j]=t.dataset.pp.split('|').map(Number),s=STAFF[i];if(!s||s[1]==='管理員')return;const p=AC_set(PP(s).slice(),j,t.checked);s[4]=p;AC_save();log(`${t.checked?'開啟':'關閉'} ${s[0]} 的「${AC_P[j][0]}」權限`);render();toast(`${s[0]}：${t.checked?'可以':'不能'}${AC_P[j][0]}`);}
+  if(t.dataset.perm){const [r,i]=t.dataset.perm.split('|');if(r==='管理員')return;AC_set(PERM[r],+i,t.checked);AC_save();log(`${t.checked?'開啟':'關閉'}「${r}」的「${AC_P[+i][0]}」權限`);render();toast(`「${r}」${t.checked?'可以':'不能'}${AC_P[+i][0]}`);}});
 
 /* ===== 說明文字（RD 註解）：正式版不顯示 ===== */
 {const mark=()=>{document.querySelectorAll('#main .pdesc,#main p.sub,#side .side-foot').forEach(el=>el.classList.add('rdn'));
@@ -1186,10 +1215,12 @@ function LG_show(on){document.body.classList.toggle('need-login',on);$('login').
 {let m='';try{m=localStorage.getItem('jc_admin_login')||'';}catch(e){}
  const s=LG_EMBED?STAFF.find(x=>x[1]==='管理員'):STAFF.find(x=>x[2].toLowerCase()===m.toLowerCase()&&x[3]!==0);
  if(s)LG_set(s);else LG_show(true);}
+window.LG_kick=()=>{const n=A.me?A.me[0]:'';A.me=null;try{localStorage.removeItem('jc_admin_login');}catch(e){}LG_show(true);$('lgErr').textContent='這個帳號已被停用，請聯絡管理員';if(n)toast(`${n} 的帳號已停用，已登出`);};
+$('lgForgot').addEventListener('click',()=>{const m=$('lgMail').value.trim(),s=STAFF.find(x=>x[2].toLowerCase()===m.toLowerCase());$('lgErr').textContent=!m?'請先輸入帳號（Email）':!s?'找不到這個帳號':'';if(s)toast(`已寄出重設密碼信到 ${s[2]}（示範）`);});
 $('lgForm').addEventListener('submit',e=>{e.preventDefault();const m=$('lgMail').value.trim(),pw=$('lgPw').value,s=STAFF.find(x=>x[2].toLowerCase()===m.toLowerCase());
   const err=!m?'請輸入帳號':!pw?'請輸入密碼':!s?'找不到這個帳號':s[3]===0?'這個帳號已停用，請聯絡管理員':'';
   if(err){$('lgErr').textContent=err;return;}
-  LG_set(s);$('lgPw').value='';LG_show(false);A.view=VFIRST()||'dash';log(`登入後台`);render();scrollTo(0,0);toast(`歡迎光臨，${s[0]}`);});
+  s[5]=Date.now();AC_save();LG_set(s);$('lgPw').value='';LG_show(false);A.view=VFIRST()||'dash';log(`登入後台`);render();scrollTo(0,0);toast(`歡迎光臨，${s[0]}`);});
 document.addEventListener('click',e=>{const d=e.target.closest('[data-lgmail]');if(d){$('lgMail').value=d.dataset.lgmail;$('lgPw').value='demo';$('lgErr').textContent='';return;}
   const o=e.target.closest('[data-a="logout"]');if(o){log('登出後台');const n=ME().name;A.me=null;try{localStorage.removeItem('jc_admin_login');}catch(err){}LG_show(true);toast(`${n} 已登出`);}});
 fromHash();addEventListener('hashchange',()=>{if(fromHash()){render();scrollTo(0,0);}});
