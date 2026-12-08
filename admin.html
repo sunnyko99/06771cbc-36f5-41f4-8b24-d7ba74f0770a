@@ -49,6 +49,7 @@ main{padding:28px clamp(16px,3vw,40px) 48px;display:grid;gap:24px;align-content:
 .kpi.act small{color:var(--brass)}
 .grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
 .box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.fbar{margin:18px 0 12px}
 .box .sub{font-size:13px;color:var(--mute);margin:-6px 0 12px}
 .fn{display:grid;gap:8px}
 .fr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4.5em 3.6em;gap:10px;align-items:center;font-size:14px}
@@ -617,8 +618,8 @@ function mtable(list,sortable=true){
 function members(){const L=filtered(),per=15,pages=Math.max(1,Math.ceil(L.length/per));if(A.page>=pages)A.page=pages-1;const sel=(k,lab,opts)=>`<select data-f="${k}" aria-label="${lab}"><option value="">${lab}：全部</option>${opts.map(o=>`<option ${A.f[k]===o?'selected':''} value="${o}">${o in STY?STY[o].n:o}</option>`).join('')}</select>`;
   const on=Object.values(A.f).some(Boolean)||A.q;
   return `<div class="head"><div><h1>會員名單</h1><p>${L.length} 位符合 · 共 ${M.length} 位 · 點一列看完整資料</p></div><div class="tools"><button class="btn ghost" data-a="export" ${can(2)?'':'disabled title="目前身分不能匯出"'}>匯出 CSV</button></div></div>
-  <div class="box"><div class="tools"><input type="search" id="q" placeholder="搜尋姓名、手機或會員編號" value="${esc(A.q)}" aria-label="搜尋會員">${sel('status','狀態',STATUS)}${sel('budget','預算',PQ[2][2])}${sel('size','坪數',PQ[1][2])}${sel('movein','交屋',PQ[3][2])}${sel('style','風格',Object.keys(STY))}${sel('book','預約',['有','無'])}${sel('mkt','行銷同意',['同意','未同意'])}${on?'<button class="btn ghost sm" data-a="clear">清除篩選</button>':''}</div>
-  <div class="scroll" style="margin-top:14px">${mtable(L.slice(A.page*per,A.page*per+per))}</div>
+  <div class="tools fbar" role="search" aria-label="篩選會員"><input type="search" id="q" placeholder="搜尋姓名、手機或會員編號" value="${esc(A.q)}" aria-label="搜尋會員">${sel('status','狀態',STATUS)}${sel('budget','預算',PQ[2][2])}${sel('size','坪數',PQ[1][2])}${sel('movein','交屋',PQ[3][2])}${sel('style','風格',Object.keys(STY))}${sel('book','預約',['有','無'])}${sel('mkt','行銷同意',['同意','未同意'])}${on?'<button class="btn ghost sm" data-a="clear">清除篩選</button>':''}</div>
+  <div class="box"><div class="scroll">${mtable(L.slice(A.page*per,A.page*per+per))}</div>
   <div class="pager"><span>第 ${A.page+1} / ${pages} 頁</span><button class="btn ghost sm" data-a="pg:-1" ${A.page?'':'disabled'}>上一頁</button><button class="btn ghost sm" data-a="pg:1" ${A.page<pages-1?'':'disabled'}>下一頁</button></div></div>`;}
 
 /* ---------- member detail ---------- */
