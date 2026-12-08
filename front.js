@@ -87,7 +87,7 @@ window.__regen=function(){if(!isPaid()){toast("免費方案看的是預設線稿
     m.points-=need;var d=dbShared();d.member=m;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}toast("本期 "+Q+" 張已用完，這次使用 "+need+" 點。");}}
   var nr=window.__demoReport(((r&&r.round)||0)+1);nr.gen=u+n;dbSet({report:nr});window.__report();if(window.renderWho)window.renderWho();};
 /* 免費會員：依「風格 × 空間」顯示預設線稿，不打 AI、不計用量。
-   付費方案（或免費會員用 1 點試生）才由 AI 依屋主的回答生成彩色渲染圖。 */
+   付費方案才由 AI 依屋主的回答生成彩色渲染圖；點數一律付費購買。 */
 function isPaid(){var m=(window.dbShared&&dbShared().member)||null;return !!(m&&!m.out&&m.plan&&m.plan!=="free");}
 window.__isPaid=isPaid;
 /* 預設線稿庫：由業務後台「風格圖庫 › 預設線稿」管理，存在共用資料 sketch["風格|空間"]，只用已上架（live）的圖。
@@ -104,11 +104,11 @@ function renderFig(x,i,fresh,r){
   var fx=x.fx||"none",src=x.img||(SPACE_IMG[x.space]?SPACE_IMG[x.space]+"_3d":["living","dining","bed"][i%3]+"_3d");
   return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw'+(fresh?' gen':'')+'" style="--d:'+(i*900+1400)+'ms"><img src="img/'+src+'.jpg" alt="'+esc(x.space)+' AI 彩色渲染圖" style="--f:'+esc(fx)+';filter:'+esc(fx)+'">'+(x.trial&&!isPaid()?'<span class="rlk">點數試生</span>':'')+'<span class="rchip">'+esc(x.space)+'・'+esc(x.style)+(x.tone?'・'+esc(x.tone):'')+'</span><div class="rgen"><b>AI 依你的回答渲染中…</b><i></i><small>'+esc(x.space)+'・'+esc(x.style)+'</small></div></div>'
    +'<figcaption style="font-size:13px;line-height:1.7;color:#4A4540"><b style="color:#1F1D1A">提示詞</b>　'+esc(x.prompt)+'<br><span style="color:#6B655C">精準度 '+(Number(x.accuracy)||0.65).toFixed(2)+'・材質鎖定 '+esc(x.lock||"無")+'</span></figcaption></figure>';}
-/* 免費會員用 1 點試生一張彩色（註冊送 3 點，簽到、推薦好友可再拿） */
+/* （已停用）免費會員用點數試生彩色：目前點數一律付費購買，報告頁已無試生按鈕 */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-trial]");if(!b)return;
   var k=+b.getAttribute("data-trial"),r=DB.report||dbGet().report,d=dbShared(),m=d.member;if(!r||!r.renders||!r.renders[k])return;
   if(!m||m.out){toast("請先登入。");return;}if(m.points==null)m.points=3;
-  if(m.points<1){toast("點數不夠了。可以到會員中心簽到、推薦好友拿點數，或直接升級方案。");return;}
+  if(m.points<1){toast("點數不夠了。可以到會員中心購買點數，或直接升級方案。");return;}
   m.points-=1;d.member=m;try{localStorage.setItem(STORE,JSON.stringify(d));}catch(err){}
   r.renders[k].trial=true;r.renders[k].justGen=true;r.gen=(r.gen||0)+1;DB.report=r;dbSet({report:r});window.__report();if(window.renderWho)window.renderWho();
   toast("已用 1 點，AI 依你的回答生成這張彩色渲染圖（示範）。剩 "+m.points+" 點。");});
