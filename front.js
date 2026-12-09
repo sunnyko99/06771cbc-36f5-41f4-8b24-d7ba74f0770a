@@ -97,7 +97,7 @@ function sketchOf(x){var o=((window.dbGet&&dbGet().sketch)||{})[x.style+"|"+x.sp
   return {src:"img/"+(SPACE_IMG[x.space]||"living")+"_3d.jpg",fx:"url(#jcSketch)"};}
 function renderFig(x,i,fresh,r){
   if(!isPaid()&&!x.trial){var sk=sketchOf(x),pal=((r&&r.palette)||[]).filter(function(p){return p&&/^#[0-9a-f]{6}$/i.test(p.hex);}).slice(0,5);
-    return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw lock"><img src="'+esc(sk.src)+'" alt="'+esc(x.style)+'・'+esc(x.space)+' 預設線稿" style="filter:'+sk.fx+'"><span class="rlk">'+esc(x.style)+'預設線稿</span><span class="rchip">'+esc(x.space)+'・'+esc(x.style)+'</span></div>'
+    return '<figure class="rfig" style="margin:0;display:flex;flex-direction:column;gap:10px"><div class="rimgw lock"><img src="'+esc(sk.src)+'" alt="'+esc(x.style)+'・'+esc(x.space)+' 預設線稿" style="filter:'+sk.fx+'"><span class="rlk">'+esc(x.style)+' 範例圖</span><span class="rchip">'+esc(x.space)+'・'+esc(x.style)+'</span></div>'
      +'<figcaption class="rsk"><span><b>依你的回答挑選</b>　'+esc(x.style)+'・'+esc(x.space)+'</span>'
      +(pal.length?'<span class="rsw">'+pal.map(function(p){return '<i title="'+esc(p.name)+'" style="background:'+p.hex+'"></i>';}).join("")+'<small>你的色票</small></span>':'')
      +'<span class="rbt"><a href="#member-plan">升級看你家的彩色渲染</a></span></figcaption></figure>';}
