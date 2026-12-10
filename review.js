@@ -132,8 +132,37 @@ function twoCol(rv,d){var r=rv.rv;
      +'<div>'+lab('設計師意見')+'<p style="margin:0;font-size:15px;line-height:1.8">'+esc(r.note)+'</p></div>'
      +(r.adjust?'<div>'+lab('建議調整')+'<p style="margin:0;font-size:15px;line-height:1.8">'+esc(r.adjust)+'</p></div>':'')
      +'</div></div></div>';
-    var two=rv.paid?'<style>@media(max-width:640px){.rv-dzp{grid-template-columns:1fr!important}.rv-dzr{border-left:0!important;padding-left:0!important;border-top:1px solid #E4DED4;padding-top:16px}}</style><div style="display:flex;flex-direction:column;gap:32px">'+qb+dzP+'</div>':'<div class="rv-two">'+dz+qb+'</div>';
+    var two=rv.paid?'<style>@media(max-width:640px){.rv-dzp{grid-template-columns:1fr!important}.rv-dzr{border-left:0!important;padding-left:0!important;border-top:1px solid #E4DED4;padding-top:16px}}</style><div style="display:flex;flex-direction:column;gap:32px">'+qb+dzP+'</div>':unpaid(rv,d);
     return two;}
+/* 未付款：左邊設計師與意見、右邊報價卡（品項→合計→付款按鈕） */
+var RQ_CSS='<style>.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}'
+ +'.rq-lab{font-size:12.5px;color:#8A8378;letter-spacing:.06em;margin-bottom:8px}'
+ +'.rq-dz{display:flex;flex-direction:column;gap:20px;padding:4px 0}'
+ +'.rq-who{display:flex;gap:16px;align-items:center}.rq-who b{display:block;font:700 21px \'Noto Serif TC\',serif;margin-bottom:2px}'
+ +'.rq-intro{margin:0;font-size:14.5px;line-height:1.8;color:#4A4540}'
+ +'.rq-pill{display:inline-block;padding:4px 14px;border-radius:999px;background:#F7F4EF;border:1px solid #E4DED4;font-size:14px;font-weight:600}'
+ +'.rq-note{margin:0;padding:14px 18px;border-left:3px solid #C4521F;background:#FBF8F3;border-radius:0 10px 10px 0;font-size:15px;line-height:1.85;white-space:pre-wrap}'
+ +'.rq-q{background:#FAF7F2;border:1px solid #E4DED4;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}'
+ +'.rq-qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.rq-qh b{font:700 17px \'Noto Serif TC\',serif}'
+ +'.rq-it{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}'
+ +'.rq-it li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px dashed #DDD5C8;font-size:15px}.rq-it li:first-child{border-top:1px solid #E4DED4}'
+ +'.rq-it small{display:block;color:#8A8378;font-size:12.5px;margin-top:3px}.rq-it .v{text-align:right;white-space:nowrap}'
+ +'.rq-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rq-tot span{font-weight:600}.rq-tot b{font:700 30px \'Noto Serif TC\',serif;color:#1F1D1A;letter-spacing:.01em}'
+ +'.rq-q .rv-btn{width:100%;min-height:52px;font-size:16px}.rq-fine{margin:0;font-size:12.5px;color:#8A8378;line-height:1.7}'
+ +'@media(max-width:760px){.rq{grid-template-columns:1fr;gap:22px}.rq-q{padding:18px}}</style>';
+function unpaid(rv,d){var r=rv.rv;
+  var dz='<div class="rq-dz"><div class="rq-who"><div class="rv-av">'+esc(d.name.slice(0,1))+'</div><div><span class="rv-mute" style="font-size:12.5px">負責設計師</span><b>'+esc(d.name)+'</b><span class="rv-mute" style="font-size:13px">'+esc(d.firm)+'・'+d.yrs+' 年經驗・杰初合作設計師</span></div></div>'
+   +(d.intro?'<p class="rq-intro">'+esc(d.intro)+'</p>':'')
+   +'<div><div class="rq-lab">確認風格</div><span class="rq-pill">'+esc(rv.style)+'</span></div>'
+   +'<div><div class="rq-lab">設計師意見</div><p class="rq-note">'+esc(r.note)+'</p></div>'
+   +(r.adjust?'<div><div class="rq-lab">建議調整</div><p class="rq-note">'+esc(r.adjust)+'</p></div>':'')+'</div>';
+  var act=rv.accepted?'<div class="rv-ban" style="background:#E6F3EA;color:#1C4D31"><b>您已於 '+esc(rv.accepted)+' 接受報價</b>，杰初業務會聯絡您安排現場丈量。</div>'
+   :(SHOW_BOOK?'<button class="rv-btn g" data-rv="accept">接受報價，預約丈量</button>':'')+'<button class="rv-btn" data-rv="pay">接受報價，前往付款</button>';
+  var q='<div class="rq-q"><div class="rq-qh"><b>設計費報價</b><span class="rv-mute" style="font-size:12.5px">'+esc(r.at)+' 報價・'+r.valid+' 天內有效</span></div>'
+   +'<ul class="rq-it">'+r.items.map(function(i){return '<li><span>'+esc(i.n)+'<small>'+money(i.p)+' / '+esc(i.u)+'</small></span><span class="v">'+money(i.q*i.p)+'<small>'+esc(i.q)+' '+esc(i.u)+'</small></span></li>';}).join("")+'</ul>'
+   +'<div class="rq-tot"><span>合計（含稅）</span><b>'+money(total(r))+'</b></div>'+act
+   +'<p class="rq-fine">初步報價，實際金額以現場丈量後的正式報價單為準。付款後設計師開始製作彩色渲染圖。</p></div>';
+  return RQ_CSS+'<div class="rq">'+dz+q+'</div>';}
 /* 設計師作品：3D 效果圖 ↔ 完工實景（設計師後台「我的公開資料」上傳 d.works；沒有時用示範圖） */
 var DEMO_WORKS={d1:[["living","客廳・中古屋翻新"],["dining","餐廳・收納整合"]],d2:[["bed","主臥・自然療癒"],["green","客廳・植物與木質"]],d3:[["green","客廳・大理石主牆"],["living","客廳・老屋改造"]]};
 function works(d){var W=(d.works&&d.works.length)?d.works.map(function(w){return {b:w.img3d,a:w.real,t:w.title||"",ds:w.desc||""};}):(DEMO_WORKS[d.id]||DEMO_WORKS.d1).map(function(w){return {b:"img/"+w[0]+"_3d.jpg",a:"img/"+w[0]+"_real.jpg",t:w[1],demo:true};});
