@@ -82,7 +82,7 @@ window.__clientReview=function(){var box=document.getElementById("rReview");if(!
       /* 付款後：依流程把「現在要做的事」（和設計師約丈量）放最上面，報價與付款收進明細 */
       var bk=rv.bookOk;h='<div class="rv-card">'+steps(stepOf(rv))+'<div class="rv-row rv-sp"><h3 class="rv-h">'+(bk?'已約好現場丈量：'+esc(bk.when):!rv.rend?'付款完成，'+dn+'設計師正在準備彩色渲染圖':rv.bookReq?'已送出丈量時間，等'+dn+'設計師確認':rv.bookNo?dn+'設計師請您改選丈量時間':'彩色渲染圖出來了，請預約丈量')+'</h3><span style="display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="rv-chip" style="background:#E6F3EA;color:#2F7A4F">'+(bk?'已約丈量':!rv.rend?'彩色渲染圖準備中':rv.bookReq?'等待確認丈量':'待約丈量')+'</span><a href="#member-pay" title="報價與付款明細'+(rv.order?'（訂單 '+esc(rv.order.no)+'）':'')+'" style="color:#C4521F;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap">付款明細 ›</a></span></div>'
        +handoff(rv,d)+'</div>';}
-    else h='<div class="rv-card">'+steps(rv.accepted?3:2)+'<div class="rv-row rv-sp"><h3 class="rv-h">設計師回報了：審核結果與報價</h3>'+chip("approved")+'</div>'+two+works(d)+'</div>';}
+    else h='<div class="rv-card">'+steps(rv.accepted?3:2)+'<div class="rv-row rv-sp"><h3 class="rv-h">設計師回報了：審核結果與報價</h3>'+chip("approved")+'</div>'+rqStack(rv,d)+'</div>';}
   box.innerHTML=h;};
 /* 會員中心「付款紀錄」：設計費訂單（報價與付款明細） */
 window.__rvOrder=function(){loadDz();var rv=get();if(!rv||!rv.paid||!rv.rv||!DN[rv.reviewer])return null;var d=DN[rv.reviewer],o=rv.order||{};
@@ -132,7 +132,7 @@ function twoCol(rv,d){var r=rv.rv;
      +'<div>'+lab('設計師意見')+'<p style="margin:0;font-size:15px;line-height:1.8">'+esc(r.note)+'</p></div>'
      +(r.adjust?'<div>'+lab('建議調整')+'<p style="margin:0;font-size:15px;line-height:1.8">'+esc(r.adjust)+'</p></div>':'')
      +'</div></div></div>';
-    var two=rv.paid?'<style>@media(max-width:640px){.rv-dzp{grid-template-columns:1fr!important}.rv-dzr{border-left:0!important;padding-left:0!important;border-top:1px solid #E4DED4;padding-top:16px}}</style><div style="display:flex;flex-direction:column;gap:32px">'+qb+dzP+'</div>':unpaid(rv,d);
+    var two=rv.paid?'<style>@media(max-width:640px){.rv-dzp{grid-template-columns:1fr!important}.rv-dzr{border-left:0!important;padding-left:0!important;border-top:1px solid #E4DED4;padding-top:16px}}</style><div style="display:flex;flex-direction:column;gap:32px">'+qb+dzP+'</div>':(function(u){return RQ_CSS+'<div class="rq">'+u.dz+u.q+'</div>';})(unpaid(rv,d));
     return two;}
 /* 未付款：左邊設計師與意見、右邊報價卡（品項→合計→付款按鈕） */
 var RQ_CSS='<style>.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}'
@@ -149,20 +149,28 @@ var RQ_CSS='<style>.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0
  +'.rq-it small{display:block;color:#8A8378;font-size:12.5px;margin-top:3px}.rq-it .v{text-align:right;white-space:nowrap}'
  +'.rq-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rq-tot span{font-weight:600}.rq-tot b{font:700 30px \'Noto Serif TC\',serif;color:#1F1D1A;letter-spacing:.01em}'
  +'.rq-q .rv-btn{width:100%;min-height:52px;font-size:16px}.rq-fine{margin:0;font-size:12.5px;color:#8A8378;line-height:1.7}'
- +'@media(max-width:760px){.rq{grid-template-columns:1fr;gap:22px}.rq-q{padding:18px}}</style>';
+ +'.rq-l,.rq-r{display:flex;flex-direction:column;gap:20px;min-width:0}'
+ +'.rq-st{display:flex;flex-direction:column;gap:26px}.rq-st .rq-dz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 36px;padding:0}'
+ +'.rq-wk{margin-top:-8px}.rq-pay{border-top:1px solid #E4DED4;padding-top:24px}'
+ +'.rq-pay .rq-q{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:14px 32px;align-items:start}.rq-pay .rq-qh,.rq-pay .rq-it{grid-column:1}.rq-pay .rq-tot,.rq-pay .rv-btn,.rq-pay .rv-ban,.rq-pay .rq-fine{grid-column:2}'
+ +'.rq-pay .rq-qh{grid-row:1}.rq-pay .rq-it{grid-row:2 / span 3}.rq-pay .rq-tot{grid-row:1 / span 2;align-self:end}.rq-pay .rq-tot{flex-direction:column;align-items:flex-end;gap:2px}'
+ +'@media(max-width:760px){.rq{grid-template-columns:1fr;gap:22px}.rq-q{padding:18px}.rq-st .rq-dz,.rq-pay .rq-q{display:flex;flex-direction:column;align-items:stretch}.rq-pay .rq-tot{flex-direction:row;align-items:baseline;justify-content:space-between;align-self:stretch}}</style>';
 function unpaid(rv,d){var r=rv.rv;
-  var dz='<div class="rq-dz"><div class="rq-who"><div class="rv-av">'+esc(d.name.slice(0,1))+'</div><div><span class="rv-mute" style="font-size:12.5px">負責設計師</span><b>'+esc(d.name)+'</b><span class="rv-mute" style="font-size:13px">'+esc(d.firm)+'・'+d.yrs+' 年經驗・杰初合作設計師</span></div></div>'
-   +(d.intro?'<p class="rq-intro">'+esc(d.intro)+'</p>':'')
+  var dz='<div class="rq-dz"><div class="rq-l"><div class="rq-who"><div class="rv-av">'+esc(d.name.slice(0,1))+'</div><div><span class="rv-mute" style="font-size:12.5px">負責設計師</span><b>'+esc(d.name)+'</b><span class="rv-mute" style="font-size:13px">'+esc(d.firm)+'・'+d.yrs+' 年經驗・杰初合作設計師</span></div></div>'
+   +(d.intro?'<p class="rq-intro">'+esc(d.intro)+'</p>':'')+'</div><div class="rq-r">'
    +'<div><div class="rq-lab">確認風格</div><span class="rq-pill">'+esc(rv.style)+'</span></div>'
    +'<div><div class="rq-lab">設計師意見</div><p class="rq-note">'+esc(r.note)+'</p></div>'
-   +(r.adjust?'<div><div class="rq-lab">建議調整</div><p class="rq-note">'+esc(r.adjust)+'</p></div>':'')+'</div>';
+   +(r.adjust?'<div><div class="rq-lab">建議調整</div><p class="rq-note">'+esc(r.adjust)+'</p></div>':'')+'</div></div>';
   var act=rv.accepted?'<div class="rv-ban" style="background:#E6F3EA;color:#1C4D31"><b>您已於 '+esc(rv.accepted)+' 接受報價</b>，杰初業務會聯絡您安排現場丈量。</div>'
    :(SHOW_BOOK?'<button class="rv-btn g" data-rv="accept">接受報價，預約丈量</button>':'')+'<button class="rv-btn" data-rv="pay">接受報價，前往付款</button>';
   var q='<div class="rq-q"><div class="rq-qh"><b>設計費報價</b><span class="rv-mute" style="font-size:12.5px">'+esc(r.at)+' 報價・'+r.valid+' 天內有效</span></div>'
    +'<ul class="rq-it">'+r.items.map(function(i){return '<li><span>'+esc(i.n)+'<small>'+money(i.p)+' / '+esc(i.u)+'</small></span><span class="v">'+money(i.q*i.p)+'<small>'+esc(i.q)+' '+esc(i.u)+'</small></span></li>';}).join("")+'</ul>'
    +'<div class="rq-tot"><span>合計（含稅）</span><b>'+money(total(r))+'</b></div>'+act
    +'<p class="rq-fine">初步報價，實際金額以現場丈量後的正式報價單為準。付款後設計師開始製作彩色渲染圖。</p></div>';
-  return RQ_CSS+'<div class="rq">'+dz+q+'</div>';}
+  return {dz:dz,q:q};}
+/* 報告頁：由上往下 設計師 → 設計師作品 → 報價與付款（先認識設計師，最後才引導付款） */
+function rqStack(rv,d){var u=unpaid(rv,d);
+  return RQ_CSS+'<div class="rq-st">'+u.dz+'<div class="rq-wk">'+works(d)+'</div><div class="rq-pay">'+u.q+'</div></div>';}
 /* 設計師作品：3D 效果圖 ↔ 完工實景（設計師後台「我的公開資料」上傳 d.works；沒有時用示範圖） */
 var DEMO_WORKS={d1:[["living","客廳・中古屋翻新"],["dining","餐廳・收納整合"]],d2:[["bed","主臥・自然療癒"],["green","客廳・植物與木質"]],d3:[["green","客廳・大理石主牆"],["living","客廳・老屋改造"]]};
 function works(d){var W=(d.works&&d.works.length)?d.works.map(function(w){return {b:w.img3d,a:w.real,t:w.title||"",ds:w.desc||""};}):(DEMO_WORKS[d.id]||DEMO_WORKS.d1).map(function(w){return {b:"img/"+w[0]+"_3d.jpg",a:"img/"+w[0]+"_real.jpg",t:w[1],demo:true};});
