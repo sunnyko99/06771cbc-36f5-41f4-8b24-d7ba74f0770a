@@ -149,7 +149,7 @@ var RQ_CSS='<style>.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0
  +'.rq-it small{display:block;color:#8A8378;font-size:12.5px;margin-top:3px}.rq-it .v{text-align:right;white-space:nowrap}'
  +'.rq-tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.rq-tot span{font-weight:600}.rq-tot b{font:700 30px \'Noto Serif TC\',serif;color:#1F1D1A;letter-spacing:.01em}'
  +'.rq-q .rv-btn{width:100%;min-height:52px;font-size:16px}.rq-fine{margin:0;font-size:12.5px;color:#8A8378;line-height:1.7}'
- +'.rq-l,.rq-r{display:flex;flex-direction:column;gap:20px;min-width:0}'
+ +'.rq-jump{align-self:flex-start;border:1px solid #E9C9B6;background:#FBF1EA;color:#9A3E14;border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}.rq-jump b{font-weight:700}.rq-jump:hover{background:#F7E4D7}.rq .rq-jump{display:none}'+'.rq-l,.rq-r{display:flex;flex-direction:column;gap:20px;min-width:0}'
  +'.rq-st{display:flex;flex-direction:column;gap:26px}.rq-st .rq-dz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 36px;padding:0}'
  +'.rq-wk{margin-top:-8px}.rq-pay{border-top:1px solid #E4DED4;padding-top:24px}'
  +'.rq-pay .rq-q{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:14px 32px;align-items:start}.rq-pay .rq-qh,.rq-pay .rq-it{grid-column:1}.rq-pay .rq-tot,.rq-pay .rv-btn,.rq-pay .rv-ban,.rq-pay .rq-fine{grid-column:2}'
@@ -157,7 +157,7 @@ var RQ_CSS='<style>.rq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0
  +'@media(max-width:760px){.rq{grid-template-columns:1fr;gap:22px}.rq-q{padding:18px}.rq-st .rq-dz,.rq-pay .rq-q{display:flex;flex-direction:column;align-items:stretch}.rq-pay .rq-tot{flex-direction:row;align-items:baseline;justify-content:space-between;align-self:stretch}}</style>';
 function unpaid(rv,d){var r=rv.rv;
   var dz='<div class="rq-dz"><div class="rq-l"><div class="rq-who"><div class="rv-av">'+esc(d.name.slice(0,1))+'</div><div><span class="rv-mute" style="font-size:12.5px">負責設計師</span><b>'+esc(d.name)+'</b><span class="rv-mute" style="font-size:13px">'+esc(d.firm)+'・'+d.yrs+' 年經驗・杰初合作設計師</span></div></div>'
-   +(d.intro?'<p class="rq-intro">'+esc(d.intro)+'</p>':'')+'</div><div class="rq-r">'
+   +(d.intro?'<p class="rq-intro">'+esc(d.intro)+'</p>':'')+'<button type="button" class="rq-jump" onclick="var e=document.querySelector(\'.rq-pay\');if(e)e.scrollIntoView({behavior:\'smooth\',block:\'center\'})">設計費 <b>'+money(total(r))+'</b>・看報價 ↓</button></div><div class="rq-r">'
    +'<div><div class="rq-lab">確認風格</div><span class="rq-pill">'+esc(rv.style)+'</span></div>'
    +'<div><div class="rq-lab">設計師意見</div><p class="rq-note">'+esc(r.note)+'</p></div>'
    +(r.adjust?'<div><div class="rq-lab">建議調整</div><p class="rq-note">'+esc(r.adjust)+'</p></div>':'')+'</div></div>';
