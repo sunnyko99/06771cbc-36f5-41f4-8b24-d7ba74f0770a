@@ -7,6 +7,22 @@ window.STORE=STORE;
 /* 會員註冊後才開始收集：屋主前台（FRONT_DRAFT）在註冊前只把對話暫存在這個分頁（sessionStorage），
    後台與設計師工作台看不到；註冊時才把暫存資料併入共用資料庫。 */
 var DRAFT=STORE+"-draft";
+/* 寫入共用資料：瀏覽器儲存空間（約 5MB）滿了時不再默默失敗，畫面上方顯示提示，可一鍵清掉上傳的大圖片後重存 */
+var BIG=40000;
+function slim(d){var n=0,cut=function(o,k){if(o&&typeof o[k]==="string"&&o[k].length>BIG&&o[k].indexOf("data:")===0){o[k]="";n++;}};
+  (d.designers||[]).forEach(function(x){(x.works||[]).forEach(function(w){cut(w,"img3d");cut(w,"real");});});
+  [].concat(d.dcases||[],d.review?[d.review]:[]).forEach(function(c){(c.rendImg||[]).forEach(function(_,i){cut(c.rendImg,i);});});
+  var F=d.front||{};cut(F,"photo");(F.photos||[]).forEach(function(_,i){cut(F.photos,i);});
+  return n;}
+function warnFull(str){if(typeof document==="undefined")return;var id="jcFull",b=document.getElementById(id);if(!b){b=document.createElement("div");b.id=id;
+  b.style.cssText="position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;max-width:560px;width:calc(100% - 24px);background:#FBEAE6;color:#6D2419;border:1px solid #E3A99B;border-radius:12px;padding:12px 14px;font:14px/1.6 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.15)";
+  (document.body||document.documentElement).appendChild(b);}
+  b.innerHTML='<b>這次的資料沒有存到：瀏覽器的儲存空間滿了</b><br>原型把資料和上傳的圖片都存在這台瀏覽器（約 5MB）。可以清掉之前上傳的大圖片（作品集、修改後的渲染圖、屋主照片），再重存一次。<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="jcSlim" style="padding:6px 12px;border-radius:8px;border:0;background:#6D2419;color:#fff;cursor:pointer">清掉大圖片並重存</button><button type="button" id="jcFullX" style="padding:6px 12px;border-radius:8px;border:1px solid #6D2419;background:none;color:#6D2419;cursor:pointer">關閉</button></div>';
+  document.getElementById("jcFullX").onclick=function(){b.remove();};
+  document.getElementById("jcSlim").onclick=function(){var d;try{d=JSON.parse(str);}catch(e){d=shared();}var n=slim(d);var cur=shared();slim(cur);
+    try{localStorage.setItem(STORE,JSON.stringify(cur));}catch(e){}
+    try{localStorage.setItem(STORE,JSON.stringify(d));b.innerHTML="<b>已清掉 "+n+" 張大圖片並重存成功。</b>請重新整理頁面。";}catch(e){b.innerHTML="<b>清掉 "+n+" 張大圖片後還是存不下。</b>請到瀏覽器清除這個網站的資料，或換一個瀏覽器測試。";}};}
+window.dbSave=function(str){try{localStorage.setItem(STORE,str);return true;}catch(e){warnFull(str);return false;}};
 var shared=function(){try{return JSON.parse(localStorage.getItem(STORE))||{};}catch(e){return {};}};
 window.dbShared=shared;
 window.isMember=function(){var m=shared().member;return !!(m&&!m.out);};
@@ -15,34 +31,36 @@ window.dbLogout=function(){var d=shared();if(d.member){d.member.out=true;try{loc
    尚未綁定任何服務的舊會員（手機註冊）第一次登入時自動綁定。 */
 window.dbLogin=function(provider,prof){var d=shared(),m=d.member;if(!m||!prof||!prof.uid)return false;var L=m.links||{};
   if(L[provider]){if(L[provider].uid!==prof.uid)return false;}
-  else if(!L.line&&!L.google){L[provider]={uid:prof.uid,name:prof.name||m.name,email:prof.email||"",at:Date.now()};m.links=L;if(!m.email&&prof.email)m.email=prof.email;}
+  else if(!Object.keys(L).length){L[provider]={uid:prof.uid,name:prof.name||m.name,email:prof.email||"",at:Date.now()};m.links=L;if(!m.email&&prof.email)m.email=prof.email;}
   else return false;
   delete m.out;m.lastLogin=Date.now();m.lastVia=provider;try{localStorage.setItem(STORE,JSON.stringify(d));sessionStorage.removeItem(DRAFT);}catch(e){}return true;};
 var draftMode=function(){return !!window.FRONT_DRAFT&&!window.isMember();};
 window.dbGet=function(){if(draftMode()){try{return JSON.parse(sessionStorage.getItem(DRAFT))||{};}catch(e){return {};}}return shared();};
-window.dbPut=function(d){try{if(draftMode())sessionStorage.setItem(DRAFT,JSON.stringify(d));else localStorage.setItem(STORE,JSON.stringify(d));}catch(e){}};
+window.dbPut=function(d){try{if(draftMode())sessionStorage.setItem(DRAFT,JSON.stringify(d));else window.dbSave(JSON.stringify(d));}catch(e){}};
 window.dbSet=function(patch){var d=window.dbGet();Object.keys(patch).forEach(function(k){d[k]=patch[k];});window.dbPut(d);return d;};
 /* 新會員註冊：先清掉這台瀏覽器上前一個會員的個人資料（對話、報告、預約、設計與施工紀錄），
    後台共用的資料（題庫、線稿、工班、CRM 等）保留。 */
-var MEMBER_KEYS=["front","report","case","studio","final","s2","asked"];
+var MEMBER_KEYS=["front","report","case","studio","final","s2","asked","review"];
 window.dbJoin=function(member){var dr={};try{dr=JSON.parse(sessionStorage.getItem(DRAFT))||{};}catch(e){}
   var d=shared();MEMBER_KEYS.forEach(function(k){delete d[k];});Object.keys(dr).forEach(function(k){d[k]=dr[k];});d.member=member;delete d.member.out;
-  try{localStorage.setItem(STORE,JSON.stringify(d));sessionStorage.removeItem(DRAFT);}catch(e){}return d;};
+  if(window.dbSave(JSON.stringify(d))){try{sessionStorage.removeItem(DRAFT);}catch(e){}}return d;};
 
 /* 內建題目：前台需求訪談的提問、大師提醒與常見問題（後台已不提供編輯，需修改請直接改這裡） */
 window.KB0={
-  persona:"你是杰初美學科技「邱大師」的數位學生，熟悉台灣住宅室內設計，說話親切、具體、不浮誇。",
+  persona:"你是杰初美學科技「邱大師」的數位學生，熟悉台灣住宅室內設計，說話親切、具體、不浮誇。稱呼使用者一律用「您」，不用「你」。",
   philosophy:"（範例，請由邱大師團隊替換）先問生活，再談風格；先定中心思想，再花錢。收納量看物品清單，不看感覺。看不到的水電與防水最不能省。",
   questions:[
-    {key:"成員",q:"你好，我是邱大師的數位學生。我先不問預算，想先認識住在這裡的人：家裡會有誰一起住？",opts:["一個人住","兩人小家庭","有小孩的家庭","三代同住"],multi:false},
-    {key:"生活重心",q:"平常回到家，你最常待在哪裡？在那裡做什麼？",opts:["客廳追劇","餐桌吃飯聊天","書房工作","陪小孩玩","廚房做菜"],multi:true},
-    {key:"主要困擾",q:"現在住起來，最讓你困擾的是什麼？可以多選，也可以上傳現況照片。",opts:["收納不足","玄關雜亂","採光偏暗","動線卡卡","空間太小"],multi:true},
+    {key:"成員",q:"您好，我是邱大師的數位學生。我先不問預算，想先認識住在這裡的人：家裡會有誰一起住？",opts:["一個人住","兩人小家庭","有小孩的家庭","三代同住"],multi:false},
+    {key:"生活重心",q:"平常回到家，您最常待在哪裡？在那裡做什麼？",opts:["客廳追劇","餐桌吃飯聊天","書房工作","陪小孩玩","廚房做菜"],multi:true},
+    {key:"主要困擾",q:"現在住起來，最讓您困擾的是什麼？可以多選，也可以上傳現況照片。",opts:["收納不足","玄關雜亂","採光偏暗","動線卡卡","空間太小"],multi:true},
     {key:"文化藝術",q:"家裡有想好好安排的收藏、藝術品，或有紀念意義的物件嗎？",opts:["畫作或版畫","雕塑擺件","大量藏書","佛堂或祖先牌位","旅行紀念品","沒有特別的"],multi:true},
     {key:"房屋",q:"房子是新成屋、中古屋，還是老屋翻新？",opts:["新成屋","10 年內中古屋","10–30 年中古屋","30 年以上老屋"],multi:false},
     {key:"喜歡的感覺",q:"想像理想的家，走進門的第一個感覺是？",opts:["溫暖放鬆","乾淨俐落","有質感的精緻","自然療癒","有個性"],multi:true},
-    {key:"風格偏好",q:"下面哪些風格你看了會心動？選直覺喜歡的就好。",opts:["新極簡","侘寂","日式北歐","現代奢華","新裝飾主義","自然療癒"],multi:true},
+    {key:"風格偏好",q:"下面哪些風格您看了會心動？選直覺喜歡的就好。",opts:["新極簡","侘寂","日式北歐","現代奢華","新裝飾主義","自然療癒"],multi:true},
     {key:"預算",q:"這次裝修大概的預算範圍？還沒想好也沒關係。",opts:["100 萬以下","101–150 萬","151–200 萬","201–250 萬","250 萬以上","還不確定"],multi:false},
-    {key:"時程",q:"希望什麼時候入住？",opts:["3 個月內","半年內","一年內","不急"],multi:false}
+    {key:"時程",q:"希望什麼時候入住？",opts:["3 個月內","半年內","一年內","不急"],multi:false},
+    {key:"地點坪數",q:"最後兩題，之後設計師丈量和估價會用到：房子在哪裡？室內大約幾坪、幾房幾廳？可以直接打字，例如「新北板橋，28 坪，3 房 2 廳」。",opts:["20 坪以下","20–30 坪","30–40 坪","40–50 坪","50 坪以上"],multi:false},
+    {key:"平面圖",q:"手邊有平面圖或現況照片嗎？按輸入框旁的上傳鈕傳給我，設計師丈量前就能先看。",opts:["已經上傳了","之後再補","沒有平面圖"],multi:false}
   ],
   tips:{
     "三代同住":"三代同住，先想好長輩的動線：玄關能坐著穿鞋，浴室預留扶手和夜燈。",
@@ -73,7 +91,7 @@ window.KB0={
     {q:"新成屋要不要做客變？",a:"（範例）如果確定要改格局，或移動衛浴、廚房的位置，趁客變做最省；只是換風格，就不一定需要。"},
     {q:"設計費怎麼算？",a:"（範例）常見有按坪數計價和按工程總價比例計價兩種。簽約前先問清楚包含哪些圖面、幾次修改，以及有沒有監工。"},
     {q:"系統櫃和木作怎麼選？",a:"（範例）系統櫃價格透明、工期短；木作造型彈性大。常見做法是收納用系統櫃，造型牆和特殊尺寸用木作。"},
-    {q:"裝修大概要多久？",a:"（範例）要看工程範圍和屋況，差異很大。預約設計諮詢時，設計師會依你的實際屋況估算。"}
+    {q:"裝修大概要多久？",a:"（範例）要看工程範圍和屋況，差異很大。預約設計諮詢時，設計師會依您的實際屋況估算。"}
   ]
 };
 window.getKB=function(){var k=shared().kb;return k&&k.questions&&k.questions.length&&k.questions[0].key?k:window.KB0;};
