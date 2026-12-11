@@ -447,10 +447,10 @@ function pProfile(me){var nW=(me.works||[]).length,tab='<div class="dtabs" role=
    +'<div style="display:grid;gap:10px"><b class="muted sm">屋主前台看到的樣子</b><div class="pv"><span class="muted sm">負責設計師</span><div class="who"><div class="av">'+esc(me.name.slice(0,1))+'</div><div><b style="font:700 18px \'Noto Serif TC\',serif">'+esc(me.name)+'</b><div class="muted sm">'+esc(me.firm)+'・'+esc(me.yrs)+' 年經驗・杰初合作設計師</div></div></div>'
    +(me.intro?'<p style="font-size:14.5px">'+esc(me.intro)+'</p>':"")+'<div>'+(me.styles||[]).map(function(s){return '<span class="tag">'+esc(s)+'</span>';}).join("")+'</div></div>'
    +rdn('姓名、事務所、年資在審核通過後顯示於前台報價區；修改後已公開的報價也會顯示最新資料。正式版加大頭照。')+'</div></div></div><div data-ppane="works"'+(PTAB==="works"?"":" hidden")+'>'+worksSection(me)+'</div>';}
-/* ---------- 作品集：每組 = 3D 效果圖＋完工實景＋說明；存進 designers.works，前台報價區自動顯示（最多前 4 組） ---------- */
+/* ---------- 作品集：每組 = 3D 效果圖＋完工實景＋說明；存進 designers.works，前台報價區左右切換顯示（最多 6 組，建議至少 3 組） ---------- */
 var wkDraft=null,wkEdit=null;
 function worksSection(me){var W=me.works||[];
-  var h='<div class="box" style="display:grid;gap:14px" id="worksBox"><div class="row between"><div><h2>作品集</h2><p class="muted sm" style="margin-top:4px">每組作品放同一個角度的 3D 效果圖和完工實景，屋主在前台可以左右拖曳比較。前台報價區顯示前 4 組。</p></div>'+(wkDraft?"":'<button class="btn brass" data-act="wkNew">＋ 上傳作品</button>')+'</div>';
+  var h='<div class="box" style="display:grid;gap:14px" id="worksBox"><div class="row between"><div><h2>作品集</h2><p class="muted sm" style="margin-top:4px">每組作品放同一個角度的 3D 效果圖和完工實景，屋主在前台可以左右拖曳比較。前台報價區一次顯示一組、左右切換，最多 6 組；建議至少上傳 3 組，屋主會比較安心。</p></div>'+(wkDraft?"":'<button class="btn brass" data-act="wkNew">＋ 上傳作品</button>')+'</div>';
   if(wkDraft)h+=wkForm();
   h+=W.length?'<div class="works">'+W.map(function(w,i){return '<div class="wk"><div class="pair"><figure><img src="'+esc(w.img3d)+'" alt=""><figcaption>3D</figcaption></figure><figure><img src="'+esc(w.real)+'" alt=""><figcaption>實景</figcaption></figure></div>'
      +'<div class="info"><b>'+esc(w.title)+'</b>'+(w.style||w.space?'<div>'+[w.space,w.style].filter(Boolean).map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join("")+'</div>':'')+'<p class="muted sm">'+esc(w.desc)+'</p>'+(i<4?'<span class="sm" style="color:var(--good)">● 前台顯示中</span>':'<span class="sm muted">排在第 5 組以後，前台不顯示</span>')+'</div>'
