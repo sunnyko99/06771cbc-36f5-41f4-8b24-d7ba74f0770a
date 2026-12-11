@@ -182,6 +182,16 @@ function homeMiss(ms){var fm=document.getElementById("mHome");if(!fm)return;var 
     go.onclick=function(){close(true);};bg.querySelector(".hmp-l").onclick=function(){close(false);};bg.onclick=function(e){if(e.target===bg)close(false);};}
   fm.addEventListener("input",function(e){var lb=e.target.closest(".hmiss");if(lb&&e.target.value)lb.classList.remove("hmiss");});
   fm.addEventListener("change",function(e){var lb=e.target.closest(".hmiss");if(lb&&e.target.value)lb.classList.remove("hmiss");});}
+/* 儲存成功後提示：是→前往我的報告的預約丈量；否→留在這一頁 */
+function bookAsk(){var old=document.querySelector(".hmp");if(old)old.remove();var back=document.activeElement;
+  var bg=document.createElement("div");bg.className="hmp";
+  bg.innerHTML='<div class="hmp-d" role="dialog" aria-modal="true" aria-labelledby="hmpT"><h3 id="hmpT">儲存成功</h3><p>資料都準備好了，要不要順便預約到府丈量？</p><div class="hmp-b"><button type="button" class="hmp-l">先不用</button><button type="button" class="hmp-go">好，前往預約</button></div></div>';
+  document.body.appendChild(bg);var go=bg.querySelector(".hmp-go");go.focus();
+  var close=function(yes){bg.remove();document.removeEventListener("keydown",k1);
+    if(!yes){if(back&&back.focus)back.focus();return;}
+    location.hash="#result";setTimeout(function(){var b=document.querySelector("#rReview .rv-bk");if(!b)return;b.scrollIntoView({behavior:"smooth",block:"center"});var w=document.getElementById("rvWhen");if(w)setTimeout(function(){w.focus({preventScroll:true});},400);},150);};
+  var k1=function(e){if(e.key==="Escape")close(false);};document.addEventListener("keydown",k1);
+  go.onclick=function(){close(true);};bg.querySelector(".hmp-l").onclick=function(){close(false);};bg.onclick=function(e){if(e.target===bg)close(false);};}
 window.__homeFill=function(){var A=((dbGet().front)||{}).A||{},f=0,a=0,lab={},miss=[];HOME_F.forEach(function(g){g[1].forEach(function(x){a++;lab[x[0]]=x[1].replace(/（.*$/,"");if(hv(A,x[0]))f++;});});
   MEAS.forEach(function(k){if(!hv(A,k))miss.push(lab[k]);});return {filled:f,all:a,miss:miss};};
 function pHome2(){var F=dbGet().front||{},A=F.A||{},g=String(hv(A,"格局")).match(/(\d)\D*房?\D*(\d)?\D*廳?\D*(\d)?/)||[],fl=String(hv(A,"樓層")).match(/(-?\d+)\D*(\d+)?/)||[],n=function(x){return x?+x:"";};
@@ -250,7 +260,9 @@ document.addEventListener("submit",function(e){var m=mem();if(!m)return;
     F.A=A;if(window.dbSet)dbSet({front:F});var rv=D.review;if(rv&&rv.status==="approved"){rv.log=rv.log||[];rv.log.push({at:new Date().toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}),t:"屋主在會員中心更新房子與需求"});dbSet({review:rv});}
     /* 只在付款後、丈量還沒確認前提醒（這時才要約丈量）；付款前照常儲存不提醒 */
     var needM=rv&&rv.paid&&!rv.bookOk,ms=needM?MEAS.filter(function(k){return !hv(A,k);}):[];
-    if(!ms.length)toast("已儲存，設計師看到的資料也更新了。");refresh();if(ms.length)setTimeout(function(){homeMiss(ms);},0);}
+    /* 資料齊了、渲染圖已發佈、還沒送出丈量時間：問要不要順便去報告預約丈量 */
+    var askB=!ms.length&&rv&&rv.paid&&rv.rend&&!rv.bookOk&&!rv.bookReq;
+    if(!ms.length&&!askB)toast("已儲存，設計師看到的資料也更新了。");refresh();if(ms.length)setTimeout(function(){homeMiss(ms);},0);if(askB)setTimeout(bookAsk,0);}
   else if(e.target.id==="mInv"){e.preventDefault();m.inv={type:$("mInvT").value,code:$("mInvC").value.trim()};saveMem(m);toast("已儲存發票設定。");}});
 addEventListener("storage",function(e){if(e.key===STORE)refresh();});
 window.renderWho();
