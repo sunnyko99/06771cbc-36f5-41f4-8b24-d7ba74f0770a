@@ -185,7 +185,7 @@ function homeMiss(ms){var fm=document.getElementById("mHome");if(!fm)return;var 
 /* 儲存成功後提示：是→前往我的報告的預約丈量；否→留在這一頁 */
 function bookAsk(){var old=document.querySelector(".hmp");if(old)old.remove();var back=document.activeElement;
   var bg=document.createElement("div");bg.className="hmp";
-  bg.innerHTML='<div class="hmp-d" role="dialog" aria-modal="true" aria-labelledby="hmpT"><h3 id="hmpT">儲存成功</h3><p>資料都準備好了，要不要順便預約到府丈量？</p><div class="hmp-b"><button type="button" class="hmp-l">先不用</button><button type="button" class="hmp-go">好，前往預約</button></div></div>';
+  bg.innerHTML='<div class="hmp-d" role="dialog" aria-modal="true" aria-labelledby="hmpT"><h3 id="hmpT">儲存成功</h3><p>您的房屋資料已完整，可以預約設計師到府丈量。</p><div class="hmp-b"><button type="button" class="hmp-l">稍後預約</button><button type="button" class="hmp-go">立即預約丈量</button></div></div>';
   document.body.appendChild(bg);var go=bg.querySelector(".hmp-go");go.focus();
   var close=function(yes){bg.remove();document.removeEventListener("keydown",k1);
     if(!yes){if(back&&back.focus)back.focus();return;}
